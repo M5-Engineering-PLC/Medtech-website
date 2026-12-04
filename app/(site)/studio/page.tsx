@@ -1,0 +1,29 @@
+// Launchpad Design Studio. The 3D tour is pending (work order 2026-12-04); photographs, the facilities and a visit link stand in.
+
+import type { Metadata } from "next";
+
+import { CallToAction } from "@/components/sections/CallToAction";
+import { FacilityList } from "@/components/sections/FacilityList";
+import { PageHero } from "@/components/sections/PageHero";
+import { PhotoGrid } from "@/components/sections/PhotoGrid";
+import { Section } from "@/components/sections/Section";
+import { facilities, studioHero, studioPhotos, studioVisit } from "@/content/studio";
+import { available } from "@/lib/photo";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({ title: "Launchpad Design Studio", description: studioHero.standfirst, path: "/studio" });
+
+export default function StudioPage() {
+  return (
+    <>
+      <PageHero {...studioHero} />
+      <Section>
+        <PhotoGrid photos={studioPhotos.flatMap((photo) => available(photo) ?? [])} />
+      </Section>
+      <Section tone="surface">
+        <FacilityList items={facilities} />
+        <CallToAction {...studioVisit} />
+      </Section>
+    </>
+  );
+}

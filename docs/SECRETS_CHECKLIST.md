@@ -15,6 +15,7 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 
 | Go-live | Name | Unlocks | Owner |
 |---|---|---|---|
+| Yes | `VERCEL_TOKEN` (GitHub Actions secret) | The Vercel deploy workflow: a preview per pull request, production on main. Make it at vercel.com/account/tokens, scoped to the nenemwaniki's projects team | nenemwaniki |
 | Yes | `NEXT_PUBLIC_SITE_URL` | Canonical links, share cards, robots, sitemap | Deployer |
 | Yes | `ADMIN_AUTH=on`, `ADMIN_PASSWORD` | Sign-in on `/admin` | MedTech programme lead |
 | Yes | One contact-form provider | The contact form sends | Owner of the receiving inbox |

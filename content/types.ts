@@ -1,0 +1,38 @@
+// Shared shapes for the content records. Routes read content and pass it down.
+
+export type NavItem = { label: string; href: string };
+
+/** A photograph. `src` is a path under public/. It renders only if the file exists. */
+export type Photo = { src: string; alt: string };
+
+export type Partner = { id: string; name: string; href: string; logo?: Photo };
+
+export type Person = {
+  id: string;
+  name: string;
+  role: string;
+  portrait?: Photo;
+  linkedin?: string;
+};
+
+export type ServiceCard = {
+  id: string;
+  title: string;
+  summary: string;
+  image?: Photo;
+  href: string;
+  action: string;
+};
+
+export type NewsletterPost = {
+  id: string;
+  title: string;
+  /** The month the story happened, from the post itself. */
+  date?: string;
+  summary: string;
+  image?: Photo;
+  /** Off until the full post is retyped onto this site. */
+  href?: string;
+};
+
+export type Value = { id: string; name: string; line: string; icon: string };

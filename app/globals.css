@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/*
+  The single token declaration. No hex value, font stack or spacing number
+  belongs anywhere else (AGENTS.md).
+
+  Work order 2026-12-04: the theme follows the MedTech logo, black, white,
+  green and blue, on buttons, accents, cards and containers. Gold is used
+  once, as the background of the mission and vision cards, as asked.
+  The values are a first pass taken by eye from the logo; they are checked
+  against the logo file once it is supplied.
+*/
+
+@theme {
+  --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body-face), "Segoe UI", system-ui, sans-serif;
+
+  --color-ink: #0e1311;
+  --color-ink-2: #34403b;
+  --color-ink-3: #66726d;
+
+  --color-paper: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-raise: #edf2ef;
+  --color-line: #cfd8d3;
+  --color-line-soft: #e3e9e6;
+
+  --color-green: #0b6b47;
+  --color-green-live: #12895c;
+  --color-green-wash: #e3f1ea;
+  --color-green-deep: #06402b;
+
+  --color-blue: #1d4f9c;
+  --color-blue-live: #2c68c4;
+  --color-blue-wash: #e5edf8;
+
+  --color-gold: #d9ad3c;
+  --color-gold-deep: #b98c1e;
+
+  --text-fine: 0.8125rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-sub: 1.375rem;
+  --text-title: 1.75rem;
+  --text-head: 2.25rem;
+  --text-hero: 3.25rem;
+
+  --spacing-gutter: 1.5rem;
+  --band-y: 3rem;
+
+  --radius-card: 1rem;
+
+  --motion-swift: 200ms;
+  --motion-glide: 480ms;
+  --ease-glide: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --band-y: 5rem;
+    --spacing-gutter: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  a {
+    text-decoration: none;
+    transition: color var(--motion-swift) var(--ease-glide);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-live);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-green);
+    color: var(--color-surface);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .band-y {
+    padding-block: var(--band-y);
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-green);
+  }
+
+  /* A container that holds a whole section, as the work order asks. */
+  .container-card {
+    border: 1px solid var(--color-line-soft);
+    border-radius: calc(var(--radius-card) * 1.5);
+    background: var(--color-surface);
+    box-shadow: 0 1.25rem 3rem -1.5rem rgb(14 19 17 / 0.18);
+  }
+
+  /* One clickable card: the stretched link covers the whole card. */
+  .card-hit {
+    position: relative;
+    transition: transform var(--motion-glide) var(--ease-glide), box-shadow var(--motion-glide) var(--ease-glide);
+  }
+
+  .card-hit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(14 19 17 / 0.35);
+  }
+
+  .card-hit:has(a:focus-visible) {
+    outline: 2px solid var(--color-blue-live);
+    outline-offset: 3px;
+  }
+
+  .card-hit a.stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .card-hit a.stretch:focus-visible {
+    outline: none;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color var(--motion-swift), color var(--motion-swift), border-color var(--motion-swift), transform var(--motion-swift);
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button-green {
+    background: var(--color-green);
+    color: var(--color-surface);
+  }
+
+  .button-green:hover {
+    background: var(--color-green-live);
+    color: var(--color-surface);
+  }
+
+  .button-blue {
+    background: var(--color-blue);
+    color: var(--color-surface);
+  }
+
+  .button-blue:hover {
+    background: var(--color-blue-live);
+    color: var(--color-surface);
+  }
+
+  .button-outline {
+    border: 1.5px solid currentColor;
+  }
+
+  .button-outline:hover {
+    border-color: var(--color-green-live);
+    color: var(--color-green-live);
+  }
+
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(6 64 43 / 0.92) 0%, rgb(6 64 43 / 0.7) 45%, rgb(14 19 17 / 0.25) 100%);
+  }
+
+  .brand-panel {
+    background:
+      radial-gradient(circle at 85% 15%, rgb(44 104 196 / 0.55), transparent 55%),
+      linear-gradient(135deg, var(--color-green-deep), var(--color-green) 60%, var(--color-blue));
+  }
+
+  .site-nav {
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 0.5rem 0.25rem;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-glide) var(--ease-glide);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: var(--color-green);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /*
+    Work order 2026-12-04, page transitions: the logo shows once, when the site
+    first opens, never on a link. The layout persists across client
+    navigation, so this overlay runs only on a full load; an inline script
+    skips it for the rest of the session. It never blocks a click.
+  */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    background: var(--color-surface);
+    pointer-events: none;
+    animation: splash-out 450ms var(--ease-glide) 550ms forwards;
+  }
+
+  .splash-mark {
+    animation: splash-mark 550ms var(--ease-glide) both;
+  }
+
+  html[data-splash="seen"] .splash {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .splash {
+      display: none;
+    }
+  }
+
+  @keyframes splash-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes splash-mark {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
