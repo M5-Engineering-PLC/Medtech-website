@@ -8,8 +8,18 @@ export type WordmarkProps = { name: string; institution: string; logo?: Photo; s
 
 export function Wordmark({ name, institution, logo, size = "nav" }: WordmarkProps) {
   if (logo) {
-    const height = size === "splash" ? 160 : 56;
-    return <Image src={logo.src} alt={logo.alt} width={height} height={height} priority={size === "nav"} className="h-auto w-auto" style={{ maxHeight: height }} />;
+    // The logo file is 412 x 382 after trimming its white margin.
+    return (
+      <Image
+        src={logo.src}
+        alt={logo.alt}
+        width={412}
+        height={382}
+        priority={size === "nav"}
+        sizes={size === "splash" ? "176px" : "64px"}
+        className={size === "splash" ? "h-40 w-auto" : "h-14 w-auto"}
+      />
+    );
   }
   return (
     <span className="flex flex-col leading-none">

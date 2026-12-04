@@ -2,6 +2,8 @@
 
 import type { Redirect } from "next/dist/lib/load-custom-routes";
 
+import { oldPostSlugs } from "../content/newsletter";
+
 export const legacyRedirects: Redirect[] = [
   { source: "/about-us", destination: "/about", permanent: true },
   { source: "/contact-us", destination: "/contact", permanent: true },
@@ -15,4 +17,5 @@ export const legacyRedirects: Redirect[] = [
   { source: "/medtech-accelerator-programs", destination: "/about#what-we-do", permanent: true },
   { source: "/medtech-accelerator-programs/:path*", destination: "/about#what-we-do", permanent: true },
   { source: "/eabapplications", destination: "/#fellowship", permanent: true },
+  ...oldPostSlugs.map(({ id, oldSlug }) => ({ source: `/${oldSlug}`, destination: `/newsletter/${id}`, permanent: true })),
 ];

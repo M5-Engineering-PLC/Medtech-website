@@ -1,8 +1,8 @@
 // The East Africa Biodesign Fellowship in its own container, with the two actions side by side.
 /*
   Work order 2026-12-04: the fellowship gets its own container. The 2025 call
-  is closed and is never shown as the main action. The eabiodesign.org link
-  moves here from the top bar, aligned with the application button.
+  is closed and is never shown. The eabiodesign.org link moves here from the
+  top bar as the main action (application status), aligned with an enquiry.
 */
 
 import Link from "next/link";
@@ -34,13 +34,13 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
           </p>
         ))}
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
-          <Link href={apply.href} className="button button-green text-center">
+          <a href={apply.href} target="_blank" rel="noreferrer" className="button button-green text-center">
             {apply.label}
-          </Link>
-          <a href={site.href} target="_blank" rel="noreferrer" className="button button-blue text-center">
-            {site.label}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
           </a>
+          <Link href={site.href} className="button button-blue text-center">
+            {site.label}
+          </Link>
         </div>
       </div>
     </div>

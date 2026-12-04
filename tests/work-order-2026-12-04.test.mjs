@@ -87,3 +87,19 @@ test("old WordPress addresses redirect", () => {
     assert.match(redirects, new RegExp(`source: "${old}"`));
   }
 });
+
+test("every newsletter post has its text and a read-more page, and old post addresses redirect", () => {
+  const newsletter = read("content/newsletter.ts");
+  const ids = [...newsletter.matchAll(/\{ id: "([a-z0-9-]+)", oldSlug: "([a-z0-9-]+)"/g)];
+  assert.equal(ids.length, 13);
+  for (const [, id] of ids) {
+    const text = read(`content/posts/${id}.md`);
+    assert.match(text, /^## Text/m, id);
+    assert.doesNotMatch(text, /casino|hacklink/i, id);
+  }
+  assert.match(read("lib/legacy-redirects.ts"), /oldPostSlugs/);
+});
+
+test("no held-back stock or product photo is used", () => {
+  for (const file of walk("public")) assert.doesNotMatch(file, /prusa|train__962/i);
+});

@@ -1,0 +1,72 @@
+# Deploys the site to Vercel with the Vercel CLI. Decision 2026-12-04: the
+# Vercel team is on the Hobby plan, which cannot link a private organisation
+# repository, so GitHub builds and uploads instead.
+#
+# - A pull request gets a preview deployment; its address is written to the
+#   run summary.
+# - A push to main deploys to production (medtech-website on Vercel).
+#
+# Needs one repository secret, VERCEL_TOKEN (see docs/SECRETS_CHECKLIST.md).
+# Without it the job says so and passes, so CI stays green.
+
+name: Vercel deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: team_2l9EVw0tZpn3m1gC4fziiIxa
+  VERCEL_PROJECT_ID: prj_E1jbHQQTZstWK1dovnWvfXYHLhnr
+  VERCEL_TELEMETRY_DISABLED: "1"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Pull requests from forks never see the token.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Is the token set
+        id: token
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::VERCEL_TOKEN is not set. Deploy skipped."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v7
+        if: steps.token.outputs.ready == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install the Vercel CLI
+        if: steps.token.outputs.ready == 'true'
+        run: npm install --global vercel@latest
+
+      - name: Pull project settings
+        if: steps.token.outputs.ready == 'true'
+        run: vercel pull --yes --environment=${{ github.event_name == 'push' && 'production' || 'preview' }} --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Build
+        if: steps.token.outputs.ready == 'true'
+        run: vercel build ${{ github.event_name == 'push' && '--prod' || '' }} --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Deploy
+        if: steps.token.outputs.ready == 'true'
+        run: |
+          url=$(vercel deploy --prebuilt ${{ github.event_name == 'push' && '--prod' || '' }} --token="${{ secrets.VERCEL_TOKEN }}")
+          echo "Deployed to $url"
+          echo "### Vercel deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"

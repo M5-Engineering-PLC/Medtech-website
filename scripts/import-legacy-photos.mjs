@@ -13,27 +13,35 @@ import path from "node:path";
 
 import sharp from "sharp";
 
+// Source file in the legacy-photos folder -> path under public/. As run on 2026-12-04.
+// prototype.avif, fellowship.jpg and train.jpg were held back: product and stock shots.
 const MAP = {
   "hero.jpg": "photos/hero.jpg",
-  "prototype.avif": "photos/prototype.jpg",
-  "train.jpg": "photos/train.jpg",
-  "fellowship.jpg": "photos/fellowship.jpg",
-  "logo.jpg": "brand/medtech-logo.png",
+  "studio-RSL5462.jpg": "photos/prototype.jpg",
+  "studio-RSL5453.jpg": "photos/train.jpg",
+  "clinical-immersions.png": "photos/fellowship.jpg",
+  "studio-RSL5448.jpg": "photos/studio-coworking.jpg",
+  "studio-RSL5460.jpg": "photos/studio-workbench.jpg",
+  "studio-RSL5469.jpg": "photos/studio-lounge.jpg",
+  "studio-RSL5471.jpg": "photos/studio-design-desks.jpg",
+  "studio-RSL5478.jpg": "photos/studio-office.jpg",
+  "studio-RSL5445.jpg": "photos/studio-sign.jpg",
   "eab-logo.png": "partners/east-africa-biodesign.png",
   "partner-ku.png": "partners/kenyatta-university.png",
   "partner-ur.jpg": "partners/university-of-rwanda.png",
-  "partner-stanford.png": "partners/stanford-biodesign.png",
-  "partner-ughe.png": "partners/ughe.png",
-  "otieno-graduates.png": "newsletter/otieno-graduates.png",
-  "otieno-starts.png": "newsletter/otieno-starts.png",
-  "stanford-visit.png": "newsletter/stanford-visit.png",
-  "invention-bootcamp.png": "newsletter/invention-bootcamp.png",
-  "clinical-immersions.png": "newsletter/clinical-immersions.png",
-  "first-bootcamp.png": "newsletter/first-bootcamp.png",
-  "fellowship-launch.png": "newsletter/fellowship-launch.png",
-  "lisa-externship.png": "newsletter/lisa-externship.png",
-  "susan-externship.png": "newsletter/susan-externship.png",
+  "otieno-graduates.png": "newsletter/otieno-graduates.jpg",
+  "otieno-starts.png": "newsletter/otieno-starts.jpg",
+  "stanford-visit.png": "newsletter/stanford-visit.jpg",
+  "invention-bootcamp.png": "newsletter/invention-bootcamp.jpg",
+  "clinical-immersions.png#news": "newsletter/clinical-immersions.jpg",
+  "fellowship-launch.png": "newsletter/fellowship-launch.jpg",
+  "lisa-externship.png": "newsletter/lisa-externship.jpg",
+  "susan-externship.png": "newsletter/susan-externship.jpg",
+  "graduation.png": "newsletter/graduation.jpg",
+  "stanford-meeting.png": "newsletter/stanford-meeting.jpg",
+  "externship.png": "newsletter/externship.jpg",
 };
+// The logo is trimmed separately: sharp("logo.jpg").trim({ threshold: 30 }) -> brand/medtech-logo.png.
 
 const source = process.argv[2];
 if (!source) {
@@ -42,15 +50,15 @@ if (!source) {
 }
 
 for (const [file, target] of Object.entries(MAP)) {
-  const from = path.join(source, file);
+  const from = path.join(source, file.split("#")[0]);
   if (!existsSync(from)) {
     console.log(`skip  ${file} (not in folder)`);
     continue;
   }
   const to = path.join("public", target);
   mkdirSync(path.dirname(to), { recursive: true });
-  const image = sharp(from).rotate().resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true });
-  const out = target.endsWith(".png") ? image.png({ compressionLevel: 9, palette: target.startsWith("newsletter/") }) : image.jpeg({ quality: 80, mozjpeg: true });
+  const image = sharp(from).rotate().resize({ width: target.startsWith("photos/hero") ? 2400 : 1600, withoutEnlargement: true });
+  const out = target.endsWith(".png") ? image.png({ compressionLevel: 9 }) : image.flatten({ background: "#ffffff" }).jpeg({ quality: 76, mozjpeg: true });
   const info = await out.toFile(to);
   console.log(`saved ${to} (${Math.round(info.size / 1024)} KB)`);
 }

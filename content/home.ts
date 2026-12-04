@@ -5,8 +5,8 @@
   - The Prototype, Train and Fellowship cards move to About Us ("What we do").
   - The About Us and Our Studio bands are removed from the home page.
   - The East Africa Biodesign Fellowship sits in its own container. The 2025
-    call is closed, so its button is never the main action; the 2026 button
-    leads to an enquiry until the team supplies the application link.
+    call is closed and is never shown; the main button sends readers to
+    eabiodesign.org to check the 2026 application status.
 */
 
 import type { Partner, Photo } from "./types";
@@ -29,15 +29,14 @@ export const fellowship = {
   ],
   image: { src: "/photos/fellowship.jpg", alt: "East Africa Biodesign fellows at work" } satisfies Photo,
   /*
-    The 2026 application link and dates are not yet supplied. Until they are,
-    the button asks for an enquiry rather than claiming the call is open.
-    Set `applyHref` to the live form and `applyLabel` to "Apply for 2026" once
-    the call opens.
+    Decision 2026-12-04 (M5): eabiodesign.org carries the application status
+    and details. This site does not repeat them; its main action sends the
+    reader there to check, and the second action opens an enquiry.
   */
-  applyLabel: "2026 applications: register interest",
-  applyHref: "/contact?topic=fellowship",
-  siteLabel: "Visit eabiodesign.org",
-  siteHref: "https://eabiodesign.org/",
+  applyLabel: "Check 2026 application status",
+  applyHref: "https://eabiodesign.org/",
+  siteLabel: "Ask us about the fellowship",
+  siteHref: "/contact?topic=fellowship",
 };
 
 export const partnersCopy = {

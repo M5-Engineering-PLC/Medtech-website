@@ -29,3 +29,13 @@ export const studioVisit = {
   body: "Book a walk-through of the studio or ask to use a facility. Tell us which space you need and what you plan to make.",
   action: { label: "Book a visit", href: "/contact?topic=facilities" },
 };
+
+/* Photographs from the 2026 shoot on the old site, checked by hand on 2026-12-04. */
+export const studioPhotos = [
+  { src: "/photos/studio-coworking.jpg", alt: "The co-working room with long timber tables and a screen" },
+  { src: "/photos/studio-workbench.jpg", alt: "Workbenches and machines in the prototyping space" },
+  { src: "/photos/studio-design-desks.jpg", alt: "Design desks with workstations" },
+  { src: "/photos/studio-lounge.jpg", alt: "The brainstorming lounge" },
+  { src: "/photos/train.jpg", alt: "The training room" },
+  { src: "/photos/studio-office.jpg", alt: "An office in the studio" },
+];
