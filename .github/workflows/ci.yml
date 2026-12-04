@@ -1,0 +1,66 @@
+# The checks AGENTS.md asks for before work is handed back, run on every pull
+# request and on main. Copied from M5-Engineering-PLC/CDIE. main stays
+# deployable because nothing merges red. No secrets are needed.
+#
+# Until the Next.js app is scaffolded there is no package.json, so the job
+# reports that and passes. The job name "checks" is the required status check
+# in scripts/protect-main.sh; do not rename it.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Is the app scaffolded
+        id: app
+        run: |
+          if [ -f package.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::No package.json yet. Checks skipped until the app is scaffolded."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v7
+        if: steps.app.outputs.ready == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        if: steps.app.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Lint
+        if: steps.app.outputs.ready == 'true'
+        run: npm run lint
+
+      - name: Route types
+        if: steps.app.outputs.ready == 'true'
+        run: npx next typegen
+
+      - name: Typecheck
+        if: steps.app.outputs.ready == 'true'
+        run: npm run typecheck
+
+      - name: Tests
+        if: steps.app.outputs.ready == 'true'
+        run: npm test
+
+      - name: Build
+        if: steps.app.outputs.ready == 'true'
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

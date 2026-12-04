@@ -1,0 +1,121 @@
+# MedTech website: build plan
+
+Repository: M5-Engineering-PLC/Medtech-website
+Date: 2026-12-04
+Status: draft for approval at Gate 0
+
+## 1. Goals
+
+The team agreed six recommendations after the site review of 30 November and
+2 December 2026:
+
+1. Move the site to Next.js on Vercel, the platform cdie.co.ke uses. This
+   removes the hacked WordPress install completely.
+2. Make every page fast, also on mobile data.
+3. Remove the demo text, the "photo pending" notes and the closed 2025 call.
+4. A new look, with a homepage dashboard of figures: people trained,
+   prototypes built, cohorts and partners.
+5. A virtual 3D tour of the space, and a new photo session of the facilities.
+6. Fix the search and share previews on Google, WhatsApp and LinkedIn.
+
+## 2. What CDIE already proves
+
+cdie.co.ke is M5's own build, in M5-Engineering-PLC/CDIE, deployed from the
+M5 Vercel team. This plan reuses its patterns rather than buying new tools.
+
+| Goal | How CDIE does it | Where in the CDIE repository |
+|---|---|---|
+| Platform | Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, on Vercel with a preview per pull request | `package.json`, `README.md` |
+| Speed | `next/image` serves every picture resized as WebP or AVIF; `next/font` self-hosts fonts; the 3D model warms up only when needed | `components/studio/warmStudio3D.ts`, `app/layout.tsx` |
+| No placeholder text | Claim-safety rule: a fact without a source goes in a `pending` array and renders as an enquiry line | `AGENTS.md`, `components/primitives/Pending.tsx` |
+| Figures and editable content | An admin dashboard at `/admin` writes to a Google Sheet; an hourly workflow copies the sheet into a committed snapshot the site falls back on | `lib/admin/sheets.ts`, `.github/workflows/sync-cms.yml` |
+| Visitor numbers | Vercel Web Analytics, shown back inside the admin overview | `components/chrome/SiteAnalytics.tsx`, `lib/admin/visitors.ts` |
+| 3D tour | A Three.js room model written in the repo: guided tour camera, 3D or photographs toggle, numbered stations, deep links `?service=` | `components/studio/design-studio-3js/`, `components/studio/atc-3js/` |
+| Search and share previews | One `pageMetadata()` helper gives every page a title, description, canonical link, Open Graph and Twitter card; `robots.ts` and `sitemap.ts` are generated | `lib/seo.ts`, `app/robots.ts`, `app/sitemap.ts` |
+| Old links keep working | A redirect table for retired WordPress URLs | `lib/legacy-redirects.ts` |
+| Security | Security headers (HSTS, frame, CSP base rules), `/admin` noindex and no-store, form honeypots and throttling | `next.config.ts`, `lib/security/throttle.ts` |
+| Contact form | Web3Forms, Google Apps Script or Resend, whichever is configured | `lib/enquiry/deliver.ts`, `docs/SECRETS_CHECKLIST.md` |
+
+## 3. Safeguards and workflow carried over
+
+From M5-Engineering-PLC/INTERNAL and the CDIE repository:
+
+- Branch rules from `BRANCHING.md`: `main` only, short `type/topic` branches,
+  every change by pull request, only nenemwaniki approves, branches deleted on
+  merge, large binaries in Releases.
+- `CODEOWNERS` makes nenemwaniki the reviewer of every change.
+- `main-guard.yml` (from INTERNAL) moves any unapproved push to main onto a
+  branch and resets main.
+- `protect-main.sh` (from CDIE) adds the ruleset: pull request, passing
+  `checks` job, branch up to date, no force push, no deletion. GitHub refuses
+  rulesets on a private repository on the free plan, so main-guard is the
+  protection in force until the organisation moves to GitHub Team.
+- CI runs lint, typecheck, tests and build on every pull request. Nothing
+  merges red.
+- Claim safety and source authority, as in `AGENTS.md`.
+- Secrets checklist with one owner per credential; nothing committed.
+- Plain-text style for `.md` and `.txt` files.
+- Work is split by the M5 orchestrator rules: one brief per task with owner,
+  write scope, acceptance test and evidence; status BLOCKED, READY,
+  IN_PROGRESS, REVIEW, APPROVED or FROZEN. A missing source is BLOCKED, not a
+  reason to guess.
+- Before launch, the de-vibecode check (30 tells of an AI-made page) and the
+  frontier-ui-design rule that the site must stay smooth on a low-end phone.
+- Copy is checked against the simple-english skill.
+
+## 4. Performance budget
+
+| Measure | Target, mobile on 4G |
+|---|---|
+| Homepage first load | Under 1 MB before the 3D tour is opened (today 39 MB) |
+| Largest contentful paint | Under 2.5 s (today 9.2 s first paint) |
+| Any single image | Under 300 KB as delivered |
+| 3D tour | Loads only after a tap, with a photo alternative |
+| Lighthouse mobile | 90 or more for performance, accessibility, SEO |
+
+Checked on every preview with Speed Insights and a Lighthouse run.
+
+## 5. Search and share previews
+
+- Title pattern "Page | MedTech Accelerator", one H1 per page.
+- A description of 150 to 160 characters per page.
+- Open Graph image 1200 x 630 JPEG under 300 KB on an absolute https address,
+  so WhatsApp shows it; `og:locale` en_KE; `twitter:card` summary_large_image.
+- JSON-LD for the organisation (EducationalOrganization, part of Kenyatta
+  University).
+- After cut-over: verify in Search Console, submit the sitemap, request a
+  security review, and remove the spam URLs. Check each page in LinkedIn Post
+  Inspector and the Facebook Sharing Debugger.
+
+## 6. Retiring the hacked site safely
+
+1. Take a full backup of the WordPress files and database for evidence. Keep
+   it offline. Do not import any of it.
+2. Copy the words that are still good into the Actual Copy document by hand.
+3. Map every old URL to its new page in the redirect table, including
+   `/contacts/` to `/contact`.
+4. Check MX records first, so email survives the DNS change.
+5. Point the domain at Vercel, check HTTPS, then shut the WordPress host down.
+6. Rotate every password the old site touched.
+
+## 7. Phases and gates
+
+| Gate | Phase | Done when | Rough time |
+|---|---|---|---|
+| 0 | Approve this plan and collect access | Repository, Vercel project, DNS access, Drive folder and the MedTech and CDIE decision are in place | Week 1 |
+| 1 | Site map and copy | Site map approved; Actual Copy document approved; dashboard figures sourced | Weeks 1 to 2 |
+| 2 | Scaffold | Next.js app with tokens, nav, footer, SEO helper, headers, redirects, CI green, preview live | Week 2 |
+| 3 | Pages | Home with figures dashboard, programmes, facilities, about, contact, news | Weeks 3 to 5 |
+| 4 | Photo session | Photos shot, consent signed, selection placed | Weeks 3 to 4, in parallel |
+| 5 | 3D tour | Room model from the plan and videos, guided tour, photo alternative | Weeks 4 to 6 |
+| 6 | Admin and content | Dashboard on the sheet, sign-in on, team trained | Week 6 |
+| 7 | Launch | Performance budget met, de-vibecode pass, previews checked, DNS cut over, WordPress shut down | Week 7 |
+
+## 8. Open decisions
+
+| Id | Question | Needed by |
+|---|---|---|
+| D1 | How do MedTech and CDIE relate: merge, two linked sites, or point facility pages to CDIE | Gate 0 |
+| D2 | 3D tour as a Three.js model like CDIE, or a photo-real 360 tour | Gate 4 |
+| D3 | Does MedTech have a brand guide, or is a new look part of this work | Gate 1 |
+| D4 | Who owns the site after launch and updates the figures | Gate 6 |

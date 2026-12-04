@@ -1,0 +1,23 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Next.js and Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Local dashboard data
+.data/
+
+# Raw photo shoots stay in Drive or GitHub Releases, never in git
+/raw-photos/
+
+.DS_Store
+Thumbs.db
