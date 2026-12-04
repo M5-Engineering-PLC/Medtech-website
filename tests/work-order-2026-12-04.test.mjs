@@ -1,0 +1,89 @@
+// Checks for the work order of 2026-12-04 and the code rules in AGENTS.md. Read as text: no build needed.
+
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import test from "node:test";
+
+const read = (file) => readFileSync(file, "utf8");
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const full = path.join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+
+const site = read("content/site.ts");
+const home = read("content/home.ts");
+const about = read("content/about.ts");
+
+test("the bar has no What we do and no East Africa Biodesign link, and keeps the studio", () => {
+  const nav = site.slice(site.indexOf("export const nav"), site.indexOf("];", site.indexOf("export const nav")));
+  assert.doesNotMatch(nav, /What we do/);
+  assert.doesNotMatch(nav, /eabiodesign/);
+  assert.match(nav, /\/studio/);
+});
+
+test("the home page has the fellowship container and no About or studio band", () => {
+  const page = read("app/(site)/page.tsx");
+  assert.match(page, /FellowshipPanel/);
+  assert.doesNotMatch(page, /ServiceCards|TeamGrid|Gallery/);
+  assert.match(home, /eabiodesign\.org/);
+});
+
+test("no closed call is the main action", () => {
+  const label = home.match(/applyLabel: "([^"]+)"/)[1];
+  assert.doesNotMatch(label, /closed|2025/i);
+});
+
+test("About lists all six core values and moves What we do in", () => {
+  for (const value of ["Inclusivity", "Diligence", "Integrity", "Innovation", "Commitment", "Sustainability"]) {
+    assert.match(about, new RegExp(`name: "${value}"`));
+  }
+  const page = read("app/(site)/about/page.tsx");
+  assert.match(page, /id="what-we-do"/);
+  assert.doesNotMatch(page, /PartnerStrip/);
+});
+
+test("the three CDIE portraits are in place", () => {
+  for (const id of ["june-madete", "kenneth-iloka", "jacqueline-muitungu"]) {
+    assert.ok(statSync(`public/team/${id}.jpg`).size < 300_000);
+  }
+});
+
+test("newsletters page carries no events label", () => {
+  assert.doesNotMatch(read("content/newsletter.ts"), /title: ".*Events/);
+});
+
+test("contact page drops the separate support blocks and Get started band", () => {
+  const page = read("app/(site)/contact/page.tsx") + read("content/contact.ts");
+  assert.doesNotMatch(page, /"Technical Support"|"Get started"|Book A Demo|ContactCards/);
+});
+
+test("there is no Turnstile anywhere", () => {
+  for (const file of [...walk("app"), ...walk("components")]) assert.doesNotMatch(read(file), /challenges\.cloudflare\.com|cf-turnstile/i);
+});
+
+test("no component file is over 150 lines", () => {
+  for (const file of walk("components")) assert.ok(read(file).split("\n").length <= 150, file);
+});
+
+test("no hex colour outside globals.css", () => {
+  for (const file of [...walk("app"), ...walk("components")].filter((f) => /\.(tsx?|css)$/.test(f) && !f.endsWith("globals.css"))) {
+    assert.doesNotMatch(read(file), /#[0-9a-f]{3,8}\b(?![\w-])/i, file);
+  }
+});
+
+test("no component imports content directly, except types", () => {
+  for (const file of walk("components")) {
+    for (const line of read(file).split("\n").filter((l) => l.includes("@/content/"))) {
+      assert.match(line, /^import type /, `${file}: ${line}`);
+    }
+  }
+});
+
+test("old WordPress addresses redirect", () => {
+  const redirects = read("lib/legacy-redirects.ts");
+  for (const old of ["/about-us", "/contact-us", "/contacts", "/newsletter-events", "/accelerator-facilities"]) {
+    assert.match(redirects, new RegExp(`source: "${old}"`));
+  }
+});

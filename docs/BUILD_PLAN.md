@@ -119,3 +119,15 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | D2 | 3D tour as a Three.js model like CDIE, or a photo-real 360 tour | Gate 4 |
 | D3 | Does MedTech have a brand guide, or is a new look part of this work | Gate 1 |
 | D4 | Who owns the site after launch and updates the figures | Gate 6 |
+
+## 9. Source conflicts and decisions recorded
+
+| Date | Item | What was found | What the site does now |
+|---|---|---|---|
+| 2026-12-04 | Contact email | The old site showed stanfordbiodesignproject@ku.ac.ke, but its mail link sent to sales@medtech.co.ke | Shows and links stanfordbiodesignproject@ku.ac.ke. The team confirms which inbox is right |
+| 2026-12-04 | Phone numbers | Two numbers in use, +254 723 525 361 and +254 725 385 688, one marked enquiries and one technical support | Both shown once, in the footer and on Contact |
+| 2026-12-04 | News dates | Every post was dated 10 September 2026; the posts themselves name months in 2025 | Shows the month written inside each post |
+| 2026-12-04 | Ken Iloka LinkedIn | The old link pointed to Noel Waithaka's profile | Link left out |
+| 2026-12-04 | East Africa Biodesign in the bar | It opened eabiodesign.org, a separate site | Removed from the bar; linked from the home page fellowship container |
+| 2026-12-04 | Cloudflare Turnstile | The old site put it on every page with the newsletter box | Not used. The one form has a honeypot and a rate limit, as on CDIE |
+| 2026-12-04 | Branch name | BRANCHING.md asks for `type/topic` | The first iteration was pushed from `claude/project-thread-3p1ion`, the branch the Claude session was allowed to push |

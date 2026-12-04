@@ -9,7 +9,11 @@ cdie.co.ke.
 
 ## Status
 
-Planning. The app is not scaffolded yet. Read these first:
+First iteration built from the work order of 2026-12-04: Home, About Us,
+Launchpad Design Studio (holding page), Newsletters and Contact. Photographs
+from the old site are imported by hand with
+`node scripts/import-legacy-photos.mjs <folder>`; a page shows a photo as
+soon as its file is in `public/`. Read these first:
 
 - `AGENTS.md`: the working rules for people and agents.
 - `BRANCHING.md`: the M5 branch rules.
@@ -28,3 +32,13 @@ Planning. The app is not scaffolded yet. Read these first:
   force push, no deletion). GitHub only offers rulesets on a private repository
   on a paid plan (GitHub Team), so on the current free plan main-guard is the
   protection in force. Run the script if the organisation upgrades.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Checks before handing work back: `npm run lint`, `npm run typecheck`,
+`npm test`, `npm run build`.
