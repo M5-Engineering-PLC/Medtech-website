@@ -103,3 +103,15 @@ test("every newsletter post has its text and a read-more page, and old post addr
 test("no held-back stock or product photo is used", () => {
   for (const file of walk("public")) assert.doesNotMatch(file, /prusa|train__962/i);
 });
+
+test("app/ declares no styles of its own", () => {
+  for (const file of walk("app").filter((f) => f.endsWith(".tsx") && f !== path.join("app", "layout.tsx"))) {
+    assert.doesNotMatch(read(file), /className=/, file);
+  }
+});
+
+test("only the hero image gets priority", () => {
+  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
+    assert.doesNotMatch(read(file), /\bpriority\b(?!\?)(?=[\s=}])/, file);
+  }
+});

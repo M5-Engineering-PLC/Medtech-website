@@ -15,7 +15,6 @@ export function Wordmark({ name, institution, logo, size = "nav" }: WordmarkProp
         alt={logo.alt}
         width={412}
         height={382}
-        priority={size === "nav"}
         sizes={size === "splash" ? "176px" : "64px"}
         className={size === "splash" ? "h-40 w-auto" : "h-14 w-auto"}
       />

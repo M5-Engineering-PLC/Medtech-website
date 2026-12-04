@@ -10,19 +10,22 @@ import { allow, clientAddress, isHoneypotFilled } from "@/lib/security/throttle"
 
 const MAX = { name: 120, email: 200, reason: 60, message: 5000 } as const;
 
-function clean(value: unknown, limit: number): string {
-  return typeof value === "string" ? value.trim().slice(0, limit) : "";
+/* Over-long input is refused, never cut short: a visitor must not be told an altered message was sent. */
+function clean(value: unknown, limit: number): string | null {
+  if (typeof value !== "string") return "";
+  const text = value.trim();
+  return text.length > limit ? null : text;
 }
 
 function validate(body: unknown): Enquiry | null {
   if (typeof body !== "object" || body === null) return null;
   const raw = body as Record<string, unknown>;
-  const payload: Enquiry = {
-    name: clean(raw.name, MAX.name),
-    email: clean(raw.email, MAX.email),
-    reason: clean(raw.reason, MAX.reason),
-    message: clean(raw.message, MAX.message),
-  };
+  const name = clean(raw.name, MAX.name);
+  const email = clean(raw.email, MAX.email);
+  const reason = clean(raw.reason, MAX.reason);
+  const message = clean(raw.message, MAX.message);
+  if (name === null || email === null || reason === null || message === null) return null;
+  const payload: Enquiry = { name, email, reason, message };
   if (!payload.name || !payload.message) return null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) return null;
   return payload;

@@ -5,14 +5,18 @@
 */
 
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Photo } from "@/content/types";
 
-export type PostBodyProps = { title: string; date?: string; image?: Photo; paragraphs: string[] };
+export type PostBodyProps = { back: { label: string; href: string }; title: string; date?: string; image?: Photo; paragraphs: string[] };
 
-export function PostBody({ title, date, image, paragraphs }: PostBodyProps) {
+export function PostBody({ back, title, date, image, paragraphs }: PostBodyProps) {
   return (
-    <>
+    <article className="shell band-y max-w-3xl">
+      <Link href={back.href} className="text-fine font-bold text-green hover:text-green-live">
+        {back.label}
+      </Link>
       {date ? <p className="kicker mt-8 text-blue!">{date}</p> : null}
       <h1 className="mt-3 text-head font-extrabold text-ink">{title}</h1>
       {image ? (
@@ -25,6 +29,6 @@ export function PostBody({ title, date, image, paragraphs }: PostBodyProps) {
           <p key={paragraph.slice(0, 48)}>{paragraph}</p>
         ))}
       </div>
-    </>
+    </article>
   );
 }

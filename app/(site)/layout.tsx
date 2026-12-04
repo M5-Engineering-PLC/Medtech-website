@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
+import { SkipLink } from "@/components/chrome/SkipLink";
 import { Splash } from "@/components/chrome/Splash";
 import { contact, nav, site, socialAccounts } from "@/content/site";
 import { available } from "@/lib/photo";
@@ -12,9 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   const logo = available(site.logo);
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-full focus:bg-green focus:px-4 focus:py-2 focus:text-surface">
-        Skip to content
-      </a>
+      <SkipLink />
       <Splash name={site.name} institution={site.institution} logo={logo} />
       <SiteNav items={nav} name={site.name} institution={site.institution} logo={logo} />
       <main id="main">{children}</main>

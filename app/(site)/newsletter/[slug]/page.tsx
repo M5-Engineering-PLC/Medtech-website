@@ -1,7 +1,6 @@
 // One newsletter post, retyped from the old site. Every post is built at deploy time.
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PostBody } from "@/components/blocks/PostBody";
@@ -30,11 +29,12 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
 
   return (
-    <article className="shell band-y max-w-3xl">
-      <Link href="/newsletter" className="text-fine font-bold text-green hover:text-green-live">
-        ← All newsletters
-      </Link>
-      <PostBody title={post.title} date={post.date} image={available(post.image)} paragraphs={postParagraphs(post.id)} />
-    </article>
+    <PostBody
+      back={{ label: "← All newsletters", href: "/newsletter" }}
+      title={post.title}
+      date={post.date}
+      image={available(post.image)}
+      paragraphs={postParagraphs(post.id)}
+    />
   );
 }

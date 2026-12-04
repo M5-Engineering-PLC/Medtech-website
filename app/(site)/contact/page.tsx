@@ -6,6 +6,7 @@ import { ContactDetails } from "@/components/sections/ContactDetails";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
+import { TwoColumn } from "@/components/sections/TwoColumn";
 import { contactHero, formCopy, topics } from "@/content/contact";
 import { contact } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -21,10 +22,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <>
       <PageHero {...contactHero} />
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-          <EnquiryForm topics={[...topics]} defaultTopic={defaultTopic} email={contact.email} {...formCopy} />
-          <ContactDetails details={contact} />
-        </div>
+        <TwoColumn
+          main={<EnquiryForm topics={[...topics]} defaultTopic={defaultTopic} email={contact.email} {...formCopy} />}
+          aside={<ContactDetails details={contact} />}
+        />
       </Section>
     </>
   );

@@ -80,11 +80,11 @@ export function EnquiryForm({
       <div className="grid gap-5 md:grid-cols-2">
         <label className="flex flex-col gap-2">
           <span className="text-fine font-bold text-ink-2">{labels.name}</span>
-          <input type="text" name="name" autoComplete="name" required className={field} />
+          <input type="text" name="name" autoComplete="name" required maxLength={120} className={field} />
         </label>
         <label className="flex flex-col gap-2">
           <span className="text-fine font-bold text-ink-2">{labels.email}</span>
-          <input type="email" name="email" autoComplete="email" required className={field} />
+          <input type="email" name="email" autoComplete="email" required maxLength={200} className={field} />
         </label>
       </div>
 
@@ -114,6 +114,7 @@ export function EnquiryForm({
           name="message"
           rows={7}
           required
+          maxLength={5000}
           placeholder={messagePrompt}
           className={field}
         />
