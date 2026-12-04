@@ -2,7 +2,8 @@
 # Protects main with a repository ruleset, run once by a repository admin.
 #
 # 2026-09-25: replaces the classic branch protection set earlier that day. The
-# rules are the same (pull request with the "checks" CI job passing and the
+# rules are the same (pull request with one approval from the code owner,
+# nenemwaniki, with the "checks" CI job passing and the
 # branch up to date, no force push, no deletion), with one difference:
 # repository admins may bypass. That is what lets the site's GITHUB_TOKEN
 # commit dashboard uploads and the sync workflow commit the content snapshot,
@@ -29,8 +30,8 @@ gh api -X "$method" "$path" --input - --jq '"Ruleset \(.id): \(.enforcement), by
     { "type": "deletion" },
     { "type": "non_fast_forward" },
     { "type": "pull_request", "parameters": {
-        "required_approving_review_count": 0, "dismiss_stale_reviews_on_push": true,
-        "require_code_owner_review": false, "require_last_push_approval": false,
+        "required_approving_review_count": 1, "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": true, "require_last_push_approval": false,
         "required_review_thread_resolution": false } },
     { "type": "required_status_checks", "parameters": {
         "strict_required_status_checks_policy": true,

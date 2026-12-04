@@ -54,6 +54,15 @@ jobs:
 
           branch="guard/${ACTOR}-${AFTER:0:7}"
           gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$AFTER" > /dev/null
+
+          # Reset only if main still points at this push. If a later push has
+          # already landed, a reset to BEFORE would also drop that later work,
+          # so stop and leave main for the owner to sort out by hand.
+          current=$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')
+          if [ "$current" != "$AFTER" ]; then
+            echo "::error::main moved on to $current after this push. Not resetting. Unapproved commits are on branch $branch; @$OWNER must review main by hand."
+            exit 1
+          fi
           gh api -X PATCH "repos/$REPO/git/refs/heads/main" -f sha="$BEFORE" -F force=true > /dev/null
 
           compare="$SERVER/$REPO/compare/main...$branch?expand=1"
