@@ -24,5 +24,7 @@ Planning. The app is not scaffolded yet. Read these first:
   or approve is moved to a branch and main is reset.
 - `.github/workflows/ci.yml`: lint, typecheck, tests and build on every pull
   request.
-- `scripts/protect-main.sh`: run once by a repository admin to add the ruleset
-  (pull request, passing checks, no force push, no deletion).
+- `scripts/protect-main.sh`: the CDIE ruleset (pull request, passing checks, no
+  force push, no deletion). GitHub only offers rulesets on a private repository
+  on a paid plan (GitHub Team), so on the current free plan main-guard is the
+  protection in force. Run the script if the organisation upgrades.

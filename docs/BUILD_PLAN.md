@@ -47,7 +47,9 @@ From M5-Engineering-PLC/INTERNAL and the CDIE repository:
 - `main-guard.yml` (from INTERNAL) moves any unapproved push to main onto a
   branch and resets main.
 - `protect-main.sh` (from CDIE) adds the ruleset: pull request, passing
-  `checks` job, branch up to date, no force push, no deletion.
+  `checks` job, branch up to date, no force push, no deletion. GitHub refuses
+  rulesets on a private repository on the free plan, so main-guard is the
+  protection in force until the organisation moves to GitHub Team.
 - CI runs lint, typecheck, tests and build on every pull request. Nothing
   merges red.
 - Claim safety and source authority, as in `AGENTS.md`.
