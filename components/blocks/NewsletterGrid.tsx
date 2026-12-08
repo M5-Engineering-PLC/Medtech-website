@@ -10,8 +10,8 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
       {items.map((post) => (
-        <li key={post.id} className="card-hit group flex flex-col overflow-hidden rounded-lg border border-line-soft bg-surface shadow-1">
-          <div className="relative aspect-[16/10] overflow-hidden bg-green-wash">
+        <li key={post.id} className="card-hit group flex flex-col overflow-hidden rounded-lg border border-border-soft bg-bg-raised shadow-1">
+          <div className="relative aspect-[16/10] overflow-hidden bg-accent-quiet">
             {post.image ? (
               <Image src={post.image.src} alt={post.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
             ) : (
@@ -20,10 +20,10 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
           </div>
           <div className="flex flex-1 flex-col gap-2 p-5 md:p-6">
             {post.date ? <p className="meta">{post.date}</p> : null}
-            <h2 className="text-lead font-bold leading-snug text-ink">{post.title}</h2>
-            <p className="text-ink-2">{post.summary}</p>
+            <h2 className="text-lead font-bold leading-snug text-fg">{post.title}</h2>
+            <p className="text-fg-muted">{post.summary}</p>
             {post.href ? (
-              <div className="mt-auto border-t border-line-soft pt-4">
+              <div className="mt-auto border-t border-border-soft pt-4">
                 <Link href={post.href} className="stretch link-arrow">
                   Read more <span className="arrow" aria-hidden="true">→</span>
                 </Link>

@@ -19,13 +19,13 @@ export function PostBody({ back, title, date, image, paragraphs }: PostBodyProps
           {back.label}
         </Link>
         {date ? <p className="meta mt-10">{date}</p> : null}
-        <h1 className="mt-3 text-ink">{title}</h1>
+        <h1 className="mt-3 text-fg">{title}</h1>
         {image ? (
           <figure className="post-figure mt-10">
             <Image src={image.src} alt={image.alt} width={900} height={600} sizes="(max-width: 768px) 100vw, 48rem" className="mx-auto h-auto w-auto" />
           </figure>
         ) : null}
-        <div className="post-text mt-10 border-t border-line-soft pt-10">
+        <div className="post-text mt-10 border-t border-border-soft pt-10">
           {paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}

@@ -15,7 +15,7 @@ const INNER = 118;
 const TONES = [
   { rim: "fill-green", body: "fill-green-wash", text: "text-green-deep" },
   { rim: "fill-blue", body: "fill-blue-wash", text: "text-blue" },
-  { rim: "fill-ink", body: "fill-raise", text: "text-ink" },
+  { rim: "fill-ink", body: "fill-raise", text: "text-fg" },
 ];
 
 const point = (radius: number, degrees: number) => {
@@ -61,7 +61,7 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
         {values.map((value, index) => (
           <li key={value.id} className={`value-item ${TONES[index % TONES.length].text}`}>
             <p className="font-display text-lead font-bold">{value.name}</p>
-            <p className="mt-1 text-ink-2">{value.line}</p>
+            <p className="mt-1 text-fg-muted">{value.line}</p>
           </li>
         ))}
       </ul>

@@ -8,8 +8,8 @@ export function FacilityList({ items }: { items: readonly Facility[] }) {
       {items.map((facility, index) => (
         <li key={facility.id} className="index-row">
           <span aria-hidden="true" className="index-num">{String(index + 1).padStart(2, "0")}</span>
-          <h2 className="text-title font-bold text-ink">{facility.name}</h2>
-          <p className="max-w-[52ch] text-lead leading-relaxed text-ink-2">{facility.line}</p>
+          <h2 className="text-title font-bold text-fg">{facility.name}</h2>
+          <p className="max-w-[52ch] text-lead leading-relaxed text-fg-muted">{facility.line}</p>
         </li>
       ))}
     </ol>

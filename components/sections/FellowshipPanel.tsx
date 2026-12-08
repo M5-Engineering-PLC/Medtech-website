@@ -27,9 +27,9 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
       </div>
       <div className="flex flex-col justify-center gap-5 p-7 md:p-12 lg:p-14">
         <p className="kicker">{eyebrow}</p>
-        <h2 className="text-head text-ink">{title}</h2>
+        <h2 className="text-head text-fg">{title}</h2>
         {body.map((paragraph) => (
-          <p key={paragraph} className="leading-relaxed text-ink-2">
+          <p key={paragraph} className="leading-relaxed text-fg-muted">
             {paragraph}
           </p>
         ))}

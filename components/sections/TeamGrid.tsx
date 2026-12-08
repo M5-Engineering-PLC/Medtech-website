@@ -19,7 +19,7 @@ export function TeamGrid({ people }: { people: Person[] }) {
     <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
       {people.map((person) => (
         <li key={person.id} className="team-card">
-          <div className="relative aspect-[4/5] overflow-hidden bg-green-wash">
+          <div className="relative aspect-[4/5] overflow-hidden bg-accent-quiet">
             {person.portrait ? (
               <Image src={person.portrait.src} alt={person.portrait.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="portrait object-cover object-top" />
             ) : (
@@ -29,8 +29,8 @@ export function TeamGrid({ people }: { people: Person[] }) {
             )}
           </div>
           <div className="team-meta">
-            <h3 className="text-lead font-bold text-ink">{person.name}</h3>
-            <p className="text-fine leading-snug text-ink-3">{person.role}</p>
+            <h3 className="text-lead font-bold text-fg">{person.name}</h3>
+            <p className="text-fine leading-snug text-fg-subtle">{person.role}</p>
             {person.linkedin ? (
               <a href={person.linkedin} target="_blank" rel="noreferrer" className="link-arrow">
                 LinkedIn<span className="sr-only"> profile of {person.name} (opens in a new tab)</span>
