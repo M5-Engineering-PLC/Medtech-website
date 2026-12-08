@@ -1,4 +1,4 @@
-// A closing call to action in its own container: a short title, one line, one button.
+// A closing call to action on the brand panel: a short title, one line, one button.
 
 import Link from "next/link";
 
@@ -6,14 +6,17 @@ export type CallToActionProps = { title: string; body: string; action: { label: 
 
 export function CallToAction({ title, body, action }: CallToActionProps) {
   return (
-    <div className="container-card mt-10 flex flex-col items-start gap-4 p-7 md:flex-row md:items-center md:justify-between md:p-10">
-      <div className="max-w-[56ch]">
-        <h2 className="text-title text-ink">{title}</h2>
-        <p className="mt-2 text-ink-2">{body}</p>
+    <div className="cta-panel brand-panel mt-12 md:mt-16">
+      <div aria-hidden="true" className="grid-texture absolute inset-0 -z-10" />
+      <div className="flex flex-col items-start gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-12">
+        <div className="max-w-[52ch]">
+          <h2 className="text-head text-surface">{title}</h2>
+          <p className="mt-3 text-lead text-surface/80">{body}</p>
+        </div>
+        <Link href={action.href} className="button button-light shrink-0">
+          {action.label} <span className="arrow" aria-hidden="true">→</span>
+        </Link>
       </div>
-      <Link href={action.href} className="button button-green shrink-0">
-        {action.label}
-      </Link>
     </div>
   );
 }

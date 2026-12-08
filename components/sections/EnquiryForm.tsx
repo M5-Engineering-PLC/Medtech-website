@@ -41,11 +41,6 @@ export function EnquiryForm({
 }: EnquiryFormProps) {
   const [state, setState] = useState<State>("idle");
 
-  // 16px on phones: iOS zooms the page into any field set smaller, which
-  // pushes the form off the edge of the screen. text-body again from sm.
-  const field =
-    "w-full min-w-0 rounded-xl border border-line bg-surface px-3 py-2.5 text-[1rem] text-ink disabled:opacity-60 sm:text-body";
-
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -71,69 +66,67 @@ export function EnquiryForm({
 
   if (state === "sent") {
     return (
-      <p className="border-l-2 border-green bg-surface px-4 py-4 text-lead text-ink">{success}</p>
+      <p className="form-note" data-tone="success">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 size-5 shrink-0 text-green" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 12.5l5 5L20 6.5" />
+        </svg>
+        <span>{success}</span>
+      </p>
     );
   }
 
   return (
-    <form className="relative flex max-w-[42rem] flex-col gap-5" onSubmit={onSubmit}>
-      <div className="grid gap-5 md:grid-cols-2">
+    <form className="relative flex max-w-[42rem] flex-col gap-5" onSubmit={onSubmit} aria-busy={state === "sending"}>
+      <fieldset disabled={state === "sending"} className="contents">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="flex flex-col gap-2">
+            <span className="field-label">{labels.name}</span>
+            <input type="text" name="name" autoComplete="name" required maxLength={120} className="field" />
+          </label>
+          <label className="flex flex-col gap-2">
+            <span className="field-label">{labels.email}</span>
+            <input type="email" name="email" autoComplete="email" required maxLength={200} className="field" />
+          </label>
+        </div>
+
+        {/* 2026-09-25: the honeypot. Hidden from people and assistive technology;
+            a bot that fills every field fills this one and is quietly dropped. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label>
+            Leave this field empty
+            <input type="text" name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
+        </div>
+
         <label className="flex flex-col gap-2">
-          <span className="text-fine font-bold text-ink-2">{labels.name}</span>
-          <input type="text" name="name" autoComplete="name" required maxLength={120} className={field} />
+          <span className="field-label">{labels.reason}</span>
+          <span className="select-wrap">
+            <select name="reason" defaultValue={defaultTopic} className="field">
+              {topics.map((topic) => (
+                <option key={topic.id} value={topic.id}>
+                  {topic.label}
+                </option>
+              ))}
+            </select>
+          </span>
         </label>
+
         <label className="flex flex-col gap-2">
-          <span className="text-fine font-bold text-ink-2">{labels.email}</span>
-          <input type="email" name="email" autoComplete="email" required maxLength={200} className={field} />
+          <span className="field-label">{labels.message}</span>
+          <textarea name="message" rows={7} required maxLength={5000} placeholder={messagePrompt} className="field" />
         </label>
-      </div>
+      </fieldset>
 
-      {/* 2026-09-25: the honeypot. Hidden from people and assistive technology;
-          a bot that fills every field fills this one and is quietly dropped. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Leave this field empty
-          <input type="text" name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
-      </div>
-
-      <label className="flex flex-col gap-2">
-        <span className="text-fine font-bold text-ink-2">{labels.reason}</span>
-        <select name="reason" defaultValue={defaultTopic} className={field}>
-          {topics.map((topic) => (
-            <option key={topic.id} value={topic.id}>
-              {topic.label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="flex flex-col gap-2">
-        <span className="text-fine font-bold text-ink-2">{labels.message}</span>
-        <textarea
-          name="message"
-          rows={7}
-          required
-          maxLength={5000}
-          placeholder={messagePrompt}
-          className={field}
-        />
-      </label>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          disabled={state === "sending"}
-          className="button-green w-full rounded-full px-5 py-3 text-body font-medium transition-colors disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:py-2.5"
-        >
-          {state === "sending" ? "Sending…" : submit}
-        </button>
-      </div>
+      <button type="submit" disabled={state === "sending"} className="button button-green w-full sm:w-auto sm:self-start">
+        {state === "sending" ? <span className="spinner" aria-hidden="true" /> : null}
+        {state === "sending" ? "Sending…" : submit}
+        {state === "sending" ? null : <span className="arrow" aria-hidden="true">→</span>}
+      </button>
 
       {state === "failed" || state === "unavailable" ? (
-        <p role="alert" className="border-l-2 border-gold-deep bg-surface px-4 py-3 text-body text-ink-2">
+        <p role="alert" className="form-note">
           {state === "unavailable" ? unavailable : error}{" "}
-          <a href={`mailto:${email}`} className="font-medium text-green hover:text-green-live">
+          <a href={`mailto:${email}`} className="font-bold text-green underline underline-offset-4 hover:text-green-live">
             {email}
           </a>
         </p>

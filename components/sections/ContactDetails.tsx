@@ -9,33 +9,33 @@ type Details = {
 };
 
 export function ContactDetails({ details }: { details: Details }) {
-  const row = "flex flex-col gap-1 border-b border-line-soft pb-4 last:border-0 last:pb-0";
   return (
-    <aside className="flex flex-col gap-4 rounded-card bg-green-deep p-7 text-surface md:p-8">
-      <div className={row}>
-        <p className="kicker text-green-wash!">Visit</p>
-        <a href={details.mapHref} target="_blank" rel="noreferrer" className="text-surface hover:text-green-wash">
+    <aside className="contact-panel brand-panel flex flex-col gap-5 p-7 md:p-9">
+      <div aria-hidden="true" className="grid-texture absolute inset-0 -z-10" />
+      <div className="contact-row">
+        <p className="kicker">Visit</p>
+        <a href={details.mapHref} target="_blank" rel="noreferrer" className="contact-link">
           {details.location}
           <span className="sr-only"> (opens in Google Maps in a new tab)</span>
         </a>
       </div>
-      <div className={row}>
-        <p className="kicker text-green-wash!">Email</p>
-        <a href={`mailto:${details.email}`} className="break-all text-surface hover:text-green-wash">
+      <div className="contact-row">
+        <p className="kicker">Email</p>
+        <a href={`mailto:${details.email}`} className="contact-link break-all text-lead font-semibold">
           {details.email}
         </a>
       </div>
-      <div className={row}>
-        <p className="kicker text-green-wash!">Call</p>
+      <div className="contact-row">
+        <p className="kicker">Call</p>
         {details.phones.map((phone) => (
-          <a key={phone.href} href={phone.href} className="text-surface hover:text-green-wash">
+          <a key={phone.href} href={phone.href} className="contact-link tabular-nums">
             {phone.label}
           </a>
         ))}
       </div>
-      <div className={row}>
-        <p className="kicker text-green-wash!">Hours</p>
-        <p>{details.hours}</p>
+      <div className="contact-row">
+        <p className="kicker">Hours</p>
+        <p className="text-surface/85">{details.hours}</p>
       </div>
     </aside>
   );

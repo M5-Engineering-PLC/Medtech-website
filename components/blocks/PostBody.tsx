@@ -13,22 +13,24 @@ export type PostBodyProps = { back: { label: string; href: string }; title: stri
 
 export function PostBody({ back, title, date, image, paragraphs }: PostBodyProps) {
   return (
-    <article className="shell band-y max-w-3xl">
-      <Link href={back.href} className="text-fine font-bold text-green hover:text-green-live">
-        {back.label}
-      </Link>
-      {date ? <p className="kicker mt-8 text-blue!">{date}</p> : null}
-      <h1 className="mt-3 text-head font-extrabold text-ink">{title}</h1>
-      {image ? (
-        <div className="mt-8 overflow-hidden rounded-card bg-green-wash">
-          <Image src={image.src} alt={image.alt} width={900} height={600} sizes="(max-width: 768px) 100vw, 48rem" className="mx-auto h-auto max-h-[28rem] w-auto" />
+    <div className="shell band-y">
+      <article className="post-body mx-auto">
+        <Link href={back.href} className="link-arrow text-fine">
+          {back.label}
+        </Link>
+        {date ? <p className="meta mt-10">{date}</p> : null}
+        <h1 className="mt-3 text-ink">{title}</h1>
+        {image ? (
+          <figure className="post-figure mt-10">
+            <Image src={image.src} alt={image.alt} width={900} height={600} sizes="(max-width: 768px) 100vw, 48rem" className="mx-auto h-auto w-auto" />
+          </figure>
+        ) : null}
+        <div className="post-text mt-10 border-t border-line-soft pt-10">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+          ))}
         </div>
-      ) : null}
-      <div className="mt-8 flex flex-col gap-5 text-lead leading-relaxed text-ink-2">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-        ))}
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

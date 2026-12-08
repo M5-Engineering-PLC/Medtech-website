@@ -547,6 +547,551 @@
       transform: scale(0.94);
     }
   }
+
+  /* ---- Content components, design system v2 ---- */
+
+  /* Small mono meta line: dates, indexes. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-subtle);
+  }
+
+  /* Zoom a card's photograph on hover, motion-safe only. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .zoom-media {
+      transition: scale var(--motion-glide) var(--ease-out-expo);
+    }
+
+    .card-hit:hover .zoom-media,
+    .card-hit:focus-within .zoom-media {
+      scale: 1.05;
+    }
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2.8rem + 3vw, 5.5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.28);
+  }
+
+  /* What we do: tall photo cards. */
+  .service-card {
+    min-height: 26rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-1);
+  }
+
+  @media (min-width: 48rem) {
+    .service-card {
+      min-height: 32rem;
+    }
+  }
+
+  .service-card .link-arrow {
+    margin-top: 1rem;
+    color: var(--color-green-wash);
+  }
+
+  .service-card:hover .link-arrow {
+    color: var(--color-surface);
+  }
+
+  .service-card:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Partners: a hairline-divided grid, logos muted until hover or focus. */
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-border-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .partner-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .partner-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .partner-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 7rem;
+    padding: 1.25rem;
+    background: var(--color-bg-raised);
+    font-family: var(--font-display);
+    font-size: var(--text-fine);
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-fg-subtle);
+    transition:
+      background-color var(--motion-swift),
+      color var(--motion-swift);
+  }
+
+  .partner-cell img {
+    filter: grayscale(1);
+    opacity: 0.6;
+    transition:
+      filter var(--motion-glide) var(--ease-glide),
+      opacity var(--motion-glide) var(--ease-glide);
+  }
+
+  .partner-cell:hover,
+  .partner-cell:focus-visible {
+    background: var(--color-accent-quiet);
+    color: var(--color-green-deep);
+  }
+
+  .partner-cell:hover img,
+  .partner-cell:focus-visible img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .partner-cell:focus-visible {
+    outline-offset: -4px;
+  }
+
+  /* Team cards: portrait, then a clean meta row. */
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-raised);
+    box-shadow: var(--shadow-1);
+    transition:
+      box-shadow var(--motion-glide) var(--ease-out-expo),
+      border-color var(--motion-swift);
+  }
+
+  .team-card:hover {
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-2);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .team-card .portrait {
+      transition:
+        scale var(--motion-glide) var(--ease-out-expo),
+        filter var(--motion-glide);
+    }
+
+    .team-card:hover .portrait {
+      scale: 1.04;
+    }
+  }
+
+  .team-initials {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .team-meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.125rem 1.125rem;
+  }
+
+  .team-meta .link-arrow {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    min-height: 2.75rem;
+    font-size: var(--text-fine);
+    color: var(--color-info);
+  }
+
+  .team-meta .link-arrow:hover {
+    color: var(--color-blue-live);
+  }
+
+  /* Facilities: an editorial index with rules, not boxes. */
+  .index-list {
+    border-top: 2px solid var(--color-fg);
+  }
+
+  .index-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.25rem 1.25rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .index-num {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--text-head);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--color-info);
+  }
+
+  @media (min-width: 48rem) {
+    .index-row {
+      grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: baseline;
+      gap: 2rem;
+      padding-block: 2rem;
+    }
+
+    .index-num {
+      grid-row: auto;
+    }
+  }
+
+  /* Closing call to action on the brand panel. */
+  .cta-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-3);
+  }
+
+  .button-light {
+    background: var(--color-surface);
+    color: var(--color-green-deep);
+    box-shadow: var(--shadow-2);
+  }
+
+  .button-light:hover {
+    background: var(--color-green-wash);
+    color: var(--color-green-night);
+  }
+
+  /* Mission and vision: gold per work order 2026-12-04. */
+  .statement-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--color-gold) 82%, var(--color-surface)), var(--color-gold) 55%);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-2), inset 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+
+  .statement-card::after {
+    content: "";
+    position: absolute;
+    top: -3rem;
+    right: -3rem;
+    z-index: -1;
+    width: 12rem;
+    height: 12rem;
+    border: 2rem solid color-mix(in srgb, var(--color-gold-deep) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  /* Values list beside the wheel. */
+  .value-item {
+    position: relative;
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-raised);
+    box-shadow: var(--shadow-1);
+  }
+
+  .value-item::before {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: currentColor;
+  }
+
+  /* Contact details panel. */
+  .contact-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-3);
+  }
+
+  .contact-panel .kicker {
+    color: var(--color-green-wash);
+  }
+
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .contact-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-surface);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.3em;
+    transition:
+      color var(--motion-swift),
+      text-decoration-color var(--motion-swift);
+  }
+
+  .contact-link:hover {
+    color: var(--color-green-wash);
+    text-decoration-color: currentColor;
+  }
+
+  .contact-panel :focus-visible {
+    outline-color: var(--color-surface);
+    box-shadow: none;
+  }
+
+  /* Wide column and narrow column; the narrow one stays in view on wide screens. */
+  .two-col {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .two-col {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .two-col > :last-child {
+      position: sticky;
+      top: calc(var(--nav-h) + 1rem);
+    }
+  }
+
+  /* Form fields. 16px on phones so iOS does not zoom into the field. */
+  .field-label {
+    font-size: var(--text-fine);
+    font-weight: 700;
+    color: var(--color-fg-muted);
+  }
+
+  .field {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-raised);
+    font-size: 1rem;
+    color: var(--color-fg);
+    box-shadow: var(--shadow-1);
+    transition:
+      border-color var(--motion-swift),
+      box-shadow var(--motion-swift),
+      background-color var(--motion-swift);
+  }
+
+  .field::placeholder {
+    color: var(--color-fg-subtle);
+  }
+
+  .field:hover {
+    border-color: var(--color-ink-3);
+  }
+
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+
+  .field:user-invalid {
+    border-color: var(--color-gold-deep);
+    background: color-mix(in srgb, var(--color-gold) 8%, var(--color-surface));
+  }
+
+  .field:user-invalid:focus-visible {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 30%, transparent);
+  }
+
+  .field:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+  }
+
+  .select-wrap {
+    position: relative;
+    display: block;
+  }
+
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--color-fg-muted);
+    border-bottom: 2px solid var(--color-fg-muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  @media (min-width: 40rem) {
+    .field {
+      font-size: var(--text-body);
+    }
+  }
+
+  .form-note {
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-gold-deep);
+    border-radius: var(--radius-xs) var(--radius-sm) var(--radius-sm) var(--radius-xs);
+    background: var(--color-bg-raised);
+    color: var(--color-fg-muted);
+    box-shadow: var(--shadow-1);
+  }
+
+  .form-note[data-tone="success"] {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-quiet);
+    font-size: var(--text-lead);
+    color: var(--color-fg);
+  }
+
+  .spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgb(255 255 255 / 0.35);
+    border-top-color: var(--color-surface);
+    border-radius: 999px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  form[aria-busy="true"] .button:disabled {
+    opacity: 0.85;
+    cursor: wait;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Newsletter post: a readable measure and rhythm. */
+  .post-body {
+    max-width: 68ch;
+  }
+
+  .post-body h1 {
+    font-size: var(--text-head);
+    font-weight: 800;
+    max-width: 22ch;
+  }
+
+  .post-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25em;
+    font-size: var(--text-lead);
+    line-height: 1.75;
+    color: var(--color-fg-muted);
+  }
+
+  .post-text > p:first-child {
+    font-size: var(--text-sub);
+    line-height: 1.6;
+    color: var(--color-fg);
+  }
+
+  .post-figure {
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-quiet);
+    box-shadow: var(--shadow-1);
+  }
+
+  .post-figure img {
+    max-height: 28rem;
+  }
+
+  /* The 404 panel. */
+  .notfound {
+    min-height: 70svh;
+  }
+
+  .notfound-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-3);
+  }
+
+  .notfound-card h1 {
+    max-width: 16ch;
+    font-size: var(--text-hero);
+    font-weight: 800;
+  }
+
+  .notfound-card .kicker {
+    color: var(--color-green-wash);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
