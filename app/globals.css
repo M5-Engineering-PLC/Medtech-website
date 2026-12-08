@@ -92,11 +92,6 @@
     transition: color var(--motion-swift) var(--ease-glide);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-blue-live);
-    outline-offset: 2px;
-  }
-
   ::selection {
     background-color: var(--color-green);
     color: var(--color-surface);
@@ -142,9 +137,11 @@
     box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(14 19 17 / 0.35);
   }
 
-  .card-hit:has(a:focus-visible) {
-    outline: 2px solid var(--color-blue-live);
-    outline-offset: 3px;
+  :focus-visible,
+  .card-hit:has(a.stretch:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-surface);
   }
 
   .card-hit a.stretch::after {
@@ -155,6 +152,7 @@
 
   .card-hit a.stretch:focus-visible {
     outline: none;
+    box-shadow: none;
   }
 
   .button {
@@ -179,7 +177,7 @@
   }
 
   .button-green:hover {
-    background: var(--color-green-live);
+    background: color-mix(in srgb, var(--color-green-live) 70%, var(--color-green));
     color: var(--color-surface);
   }
 
@@ -271,12 +269,6 @@
     display: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .splash {
-      display: none;
-    }
-  }
-
   @keyframes splash-out {
     to {
       opacity: 0;
@@ -289,5 +281,29 @@
       opacity: 0;
       transform: scale(0.94);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hit,
+  .card-hit img,
+  .button,
+  .nav-link::after,
+  #mobile-nav,
+  [aria-controls="mobile-nav"] .transition-all {
+    transition: none;
+  }
+
+  .card-hit:hover,
+  .button:hover {
+    transform: none;
+  }
+
+  .card-hit img {
+    scale: none;
+  }
+
+  .splash {
+    display: none;
   }
 }
