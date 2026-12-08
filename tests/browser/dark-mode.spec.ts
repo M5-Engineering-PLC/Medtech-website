@@ -26,9 +26,9 @@ const contrast = (first: number[], second: number[]) => {
 
 const textRuns = (page: Page, selectors: string[]) =>
   page.evaluate((targets) => {
+    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
     const parsedColor = (value: string) => {
-      const canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d")!;
+      context.clearRect(0, 0, 1, 1);
       context.fillStyle = value;
       context.fillRect(0, 0, 1, 1);
       return [...context.getImageData(0, 0, 1, 1).data];
@@ -40,7 +40,7 @@ const textRuns = (page: Page, selectors: string[]) =>
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
-        if (!node.textContent?.trim() || node.parentElement?.closest(".sr-only")) continue;
+        if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, [aria-hidden="true"]')) continue;
         const element = node.parentElement!;
         const style = getComputedStyle(element);
         const size = parseFloat(style.fontSize);
@@ -63,29 +63,32 @@ const textRuns = (page: Page, selectors: string[]) =>
   }, selectors);
 
 async function expectTextContrast(page: Page, selectors: string[]) {
+  await page.evaluate(() => document.fonts.ready);
   const runs = await textRuns(page, selectors);
   expect(runs.length, `No visible text found in ${selectors.join(", ")}`).toBeGreaterThan(0);
 
-  await page.addStyleTag({ content: "*:not(svg):not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important} ::placeholder{color:transparent!important}" });
-  const image = await sharp(await page.screenshot({ animations: "disabled", fullPage: true })).raw().toBuffer({ resolveWithObject: true });
+  const hideText = await page.addStyleTag({ content: "*{-webkit-text-fill-color:transparent!important;text-shadow:none!important}" });
+  const screenshot = await page.screenshot({ animations: "disabled", scale: "css" });
+  await hideText.evaluate((element) => element.parentNode?.removeChild(element));
+  const image = await sharp(screenshot).raw().toBuffer({ resolveWithObject: true });
   const failures: string[] = [];
   for (const run of runs) {
-    let brightest = [0, 0, 0];
+    let lowest = Infinity;
+    const alpha = run.color[3] / 255;
     const left = Math.max(0, Math.floor(run.x));
     const top = Math.max(0, Math.floor(run.y));
     const right = Math.min(image.info.width, Math.ceil(run.x + run.width));
     const bottom = Math.min(image.info.height, Math.ceil(run.y + run.height));
+    expect(right > left && bottom > top, `${run.label} must be in view`).toBe(true);
     for (let y = top; y < bottom; y++) {
       for (let x = left; x < right; x++) {
         const offset = (y * image.info.width + x) * image.info.channels;
-        const pixel = [image.data[offset], image.data[offset + 1], image.data[offset + 2]];
-        if (luminance(pixel) > luminance(brightest)) brightest = pixel;
+        const ground = [image.data[offset], image.data[offset + 1], image.data[offset + 2]];
+        const ink = ground.map((channel, index) => run.color[index] * alpha + channel * (1 - alpha));
+        lowest = Math.min(lowest, contrast(ink, ground));
       }
     }
-    const alpha = run.color[3] / 255;
-    const ink = run.color.slice(0, 3).map((channel, index) => channel * alpha + brightest[index] * (1 - alpha));
-    const ratio = contrast(ink, brightest);
-    if (ratio < (run.large ? 3 : 4.5)) failures.push(`${run.label}: ${ratio.toFixed(2)}:1`);
+    if (lowest < (run.large ? 3 : 4.5)) failures.push(`${run.label}: ${lowest.toFixed(2)}:1`);
   }
   expect(failures).toEqual([]);
 }
@@ -103,16 +106,22 @@ for (const scheme of ["light", "dark"] as const) {
     expect(pageColors.scheme).toContain(scheme);
     expect(pageColors.background).not.toBe("rgba(0, 0, 0, 0)");
 
-    await page.keyboard.press("Control+k");
-    await expect(page.getByRole("dialog", { name: "Search the site" })).toBeVisible();
+    await page.locator('.home-hero-content').evaluate(async (hero) => {
+      await hero.closest('section')?.querySelector('img')?.decode();
+    });
     await expectTextContrast(page, [
       'header a[aria-label="MedTech home"]',
-      ".palette [role=option] span:first-child",
       ".home-hero-content h1",
       ".home-hero-content .hero-lead",
-      ".cta-panel h2",
-      ".cta-panel p",
     ]);
+
+    await page.keyboard.press("Control+k");
+    await expect(page.getByRole("dialog", { name: "Search the site" }).getByRole("option", { selected: true })).toBeVisible();
+    await expectTextContrast(page, ['.palette [role="option"][aria-selected="true"]']);
+
+    await page.goto("/studio");
+    await page.locator(".cta-panel").scrollIntoViewIfNeeded();
+    await expectTextContrast(page, [".cta-panel h2", ".cta-panel p"]);
   });
 }
 
@@ -128,9 +137,11 @@ test("explicit theme overrides take precedence over the system scheme", async ({
 test("dark mobile menu text remains readable on its raised surface", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 820 });
-  await page.goto("/");
+  await page.goto("/about");
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("navigation", { name: "Main", exact: true });
-  await expect(menu.getByRole("link", { name: "About Us" })).toBeVisible();
+  const about = menu.getByRole("link", { name: "About Us" });
+  await expect(about).toBeVisible();
+  await expect(about).toHaveAttribute("aria-current", "page");
   await expectTextContrast(page, ["#mobile-nav .nav-island"]);
 });
