@@ -444,6 +444,7 @@
     font-weight: 700;
     color: var(--color-fg-subtle);
     background: var(--color-surface);
+    white-space: nowrap;
   }
 
   /* Command palette */

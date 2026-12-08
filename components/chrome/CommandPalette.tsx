@@ -84,7 +84,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
             aria-activedescendant={matches[active] ? `palette-${active}` : undefined}
             className="h-14 w-full bg-transparent text-lead outline-none placeholder:text-ink-3 focus-visible:shadow-none focus-visible:outline-none"
           />
-          <span aria-hidden="true" className="kbd">Esc</span>
+          <span aria-hidden="true" className="kbd hidden sm:inline-grid">Esc</span>
         </div>
         <ul id="palette-results" role="listbox" className="max-h-80 overflow-y-auto p-2">
           {matches.length === 0 ? <li className="px-4 py-6 text-center text-ink-3">No match. Try another word.</li> : null}
@@ -99,7 +99,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
               className="flex cursor-pointer items-center justify-between gap-4 rounded-(--radius-sm) px-4 py-3 aria-selected:bg-green-wash aria-selected:text-green-deep"
             >
               <span className="font-semibold">{command.label}</span>
-              <span className="text-fine text-ink-3">{command.group}</span>
+              <span className="shrink-0 text-fine text-ink-3">{command.group}</span>
             </li>
           ))}
         </ul>
