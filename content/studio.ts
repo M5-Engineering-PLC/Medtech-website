@@ -6,6 +6,8 @@
   "photo coming soon" notes, and offers a visit.
 */
 
+import type { Photo } from "./types";
+
 export const studioHero = {
   eyebrow: "Launchpad Design Studio",
   title: "From sketch to working prototype",
@@ -31,11 +33,11 @@ export const studioVisit = {
 };
 
 /* Photographs from the 2026 shoot on the old site, checked by hand on 2026-12-04. */
-export const studioPhotos = [
-  { src: "/photos/studio-coworking.jpg", alt: "The co-working room with long timber tables and a screen" },
-  { src: "/photos/studio-workbench.jpg", alt: "Workbenches and machines in the prototyping space" },
-  { src: "/photos/studio-design-desks.jpg", alt: "Design desks with workstations" },
-  { src: "/photos/studio-lounge.jpg", alt: "The brainstorming lounge" },
-  { src: "/photos/train.jpg", alt: "The training room" },
-  { src: "/photos/studio-office.jpg", alt: "An office in the studio" },
+export const studioPhotos: Photo[] = [
+  { src: "/photos/studio-coworking.jpg", alt: "The co-working room with long timber tables and a screen", group: "spaces" },
+  { src: "/photos/studio-workbench.jpg", alt: "Workbenches and machines in the prototyping space", group: "making" },
+  { src: "/photos/studio-design-desks.jpg", alt: "Design desks with workstations", group: "making" },
+  { src: "/photos/studio-lounge.jpg", alt: "The brainstorming lounge", group: "spaces" },
+  { src: "/photos/train.jpg", alt: "The training room", group: "spaces" },
+  { src: "/photos/studio-office.jpg", alt: "An office in the studio", group: "spaces" },
 ];
