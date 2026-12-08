@@ -63,13 +63,13 @@ export function SiteFooter({ items, contact, longName, institution, socialAccoun
           <p className="kicker mb-4 text-blue-wash!">Reach us</p>
           <ul className="flex flex-col gap-2.5 text-surface/75">
             <li>
-              <a href={`mailto:${contact.email}`} className="break-all text-surface hover:text-green-live">
+              <a href={`mailto:${contact.email}`} className="break-all text-surface hover:text-green-wash">
                 {contact.email}
               </a>
             </li>
             {contact.phones.map((phone) => (
               <li key={phone.href}>
-                <a href={phone.href} className="text-surface hover:text-green-live">
+                <a href={phone.href} className="text-surface hover:text-green-wash">
                   {phone.label}
                 </a>
               </li>
@@ -79,7 +79,7 @@ export function SiteFooter({ items, contact, longName, institution, socialAccoun
           <ul className="mt-6 flex flex-wrap gap-3" aria-label="Social media">
             {socialAccounts.map((account) => (
               <li key={account.id}>
-                <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="grid h-10 w-10 place-items-center rounded-full border border-surface/25 text-surface/75 transition hover:border-green-live hover:text-green-live">
+                <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="grid h-10 w-10 place-items-center rounded-full border border-surface/25 text-surface/75 transition hover:border-green-wash hover:text-green-wash">
                   <SocialIcon id={account.id} />
                 </a>
               </li>

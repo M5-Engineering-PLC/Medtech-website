@@ -38,7 +38,7 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
             {apply.label}
             <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
           </a>
-          <Link href={site.href} className="button button-blue text-center">
+          <Link href={site.href} className="button button-outline text-center">
             {site.label}
           </Link>
         </div>

@@ -25,9 +25,9 @@ export function HomeHero({ title, standfirst, image, primary, secondary }: HomeH
         <PhotoFrame photo={image} sizes="100vw" priority className="absolute inset-0 h-full w-full" />
         <div className="hero-shade absolute inset-0" />
       </div>
-      <div className="shell flex min-h-[min(78svh,44rem)] flex-col justify-center py-20">
-        <h1 className="max-w-[20ch] text-[2.25rem] font-extrabold md:text-hero">{title}</h1>
-        <p className="mt-5 max-w-[56ch] text-lead leading-relaxed text-surface/85">{standfirst}</p>
+      <div className="shell home-hero-content flex flex-col justify-center">
+        <h1 className="font-extrabold">{title}</h1>
+        <p className="mt-5 text-lead leading-relaxed text-surface/85">{standfirst}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={primary.href} className="button button-green">
             {primary.label}

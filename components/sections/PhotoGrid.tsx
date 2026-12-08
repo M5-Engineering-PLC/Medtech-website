@@ -4,11 +4,6 @@ import Image from "next/image";
 
 import type { Photo } from "@/content/types";
 
-// Match the shell width, gutters and grid gaps used by the gallery.
-const narrowSize = "calc((100vw - 3.75rem) / 2)";
-const wideSize = "calc((min(100vw, 76rem) - 6rem) / 3)";
-const wideLeadSize = `calc(2 * ${wideSize} + 1rem)`;
-
 export function PhotoGrid({ photos }: { photos: Photo[] }) {
   if (photos.length === 0) return null;
 
@@ -28,7 +23,7 @@ export function PhotoGrid({ photos }: { photos: Photo[] }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes={`(min-width: 48rem) ${isLead ? wideLeadSize : wideSize}, ${narrowSize}`}
+              sizes={`auto, (min-width: 48rem) ${isLead ? "66vw" : "33vw"}, 50vw`}
               className="object-cover"
             />
           </li>

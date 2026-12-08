@@ -74,6 +74,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.6;
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -196,12 +197,25 @@
   }
 
   .button-outline:hover {
-    border-color: var(--color-green-live);
-    color: var(--color-green-live);
+    color: var(--color-green);
   }
 
   .hero-shade {
     background: linear-gradient(90deg, rgb(6 64 43 / 0.92) 0%, rgb(6 64 43 / 0.7) 45%, rgb(14 19 17 / 0.25) 100%);
+  }
+
+  .home-hero-content {
+    min-height: min(78svh, 44rem);
+    padding-block: clamp(2.5rem, 6.5svh, 5rem);
+  }
+
+  .home-hero-content h1 {
+    max-width: 20ch;
+    font-size: clamp(2rem, 1.25rem + 2.5vw, var(--text-hero));
+  }
+
+  .home-hero-content p {
+    max-width: 56ch;
   }
 
   .brand-panel {
@@ -235,12 +249,12 @@
   }
 
   .nav-link:hover,
-  .nav-link[aria-current="page"] {
+  .nav-link[aria-current] {
     color: var(--color-green);
   }
 
   .nav-link:hover::after,
-  .nav-link[aria-current="page"]::after {
+  .nav-link[aria-current]::after {
     transform: scaleX(1);
   }
 

@@ -9,11 +9,11 @@ import type { NavItem } from "@/content/types";
 export type NavPanelProps = {
   items: NavItem[];
   open: boolean;
-  isCurrent: (href: string) => boolean;
+  currentFor: (href: string) => "page" | "true" | undefined;
   onNavigate: () => void;
 };
 
-export function NavPanel({ items, open, isCurrent, onNavigate }: NavPanelProps) {
+export function NavPanel({ items, open, currentFor, onNavigate }: NavPanelProps) {
   return (
     <nav
       id="mobile-nav"
@@ -24,18 +24,21 @@ export function NavPanel({ items, open, isCurrent, onNavigate }: NavPanelProps) 
     >
       <div className="min-h-0 overflow-hidden">
         <ul className="shell flex flex-col py-1">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={isCurrent(item.href) ? "page" : undefined}
-                className={`block border-b border-line-soft py-3 text-lead ${isCurrent(item.href) ? "font-bold text-green" : "text-ink-2 hover:text-green"}`}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {items.map((item) => {
+            const current = currentFor(item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  aria-current={current}
+                  className={`block border-b border-line-soft py-3 text-lead ${current ? "font-bold text-green" : "text-ink-2 hover:text-green"}`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </nav>

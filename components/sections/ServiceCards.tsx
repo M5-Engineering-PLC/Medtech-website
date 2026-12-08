@@ -14,7 +14,7 @@ export function ServiceCards({ items }: { items: ServiceCard[] }) {
             <PhotoFrame
               photo={item.image}
               sizes="(max-width: 768px) 100vw, 33vw"
-              className="absolute inset-0 -z-20 h-full w-full transition duration-700 group-hover:scale-105"
+              className="absolute inset-0 -z-20 h-full w-full motion-safe:transition motion-safe:duration-700 motion-safe:group-hover:scale-105"
               label={String(index + 1).padStart(2, "0")}
             />
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/35 to-transparent" />

@@ -124,7 +124,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={state === "sending"}
-          className="w-full rounded-full bg-green px-5 py-3 text-[1rem] font-medium sm:w-auto sm:py-2.5 sm:text-body text-surface transition-colors hover:bg-green-live disabled:cursor-wait disabled:opacity-60"
+          className="button-green w-full rounded-full px-5 py-3 text-body font-medium transition-colors disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:py-2.5"
         >
           {state === "sending" ? "Sending…" : submit}
         </button>

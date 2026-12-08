@@ -20,7 +20,10 @@ export function SiteNav({ items, name, institution, logo }: SiteNavProps) {
   const toggle = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
 
-  const isCurrent = (href: string) => Boolean(pathname && pathname.startsWith(href));
+  const currentFor = (href: string) => {
+    if (pathname === href) return "page";
+    if (pathname?.startsWith(`${href}/`)) return "true";
+  };
 
   // Close the mobile panel when the route changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -62,7 +65,7 @@ export function SiteNav({ items, name, institution, logo }: SiteNavProps) {
           <ul className="flex items-center gap-7">
             {items.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} className="nav-link">
+                <Link href={item.href} aria-current={currentFor(item.href)} className="nav-link">
                   {item.label}
                 </Link>
               </li>
@@ -83,7 +86,7 @@ export function SiteNav({ items, name, institution, logo }: SiteNavProps) {
         </button>
       </div>
 
-      <NavPanel items={items} open={open} isCurrent={isCurrent} onNavigate={() => setOpen(false)} />
+      <NavPanel items={items} open={open} currentFor={currentFor} onNavigate={() => setOpen(false)} />
     </header>
   );
 }

@@ -131,3 +131,5 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-04 | East Africa Biodesign in the bar | It opened eabiodesign.org, a separate site | Removed from the bar; linked from the home page fellowship container |
 | 2026-12-04 | Cloudflare Turnstile | The old site put it on every page with the newsletter box | Not used. The one form has a honeypot and a rate limit, as on CDIE |
 | 2026-12-04 | Branch name | BRANCHING.md asks for `type/topic` | The first iteration was pushed from `claude/project-thread-3p1ion`, the branch the Claude session was allowed to push |
+| 2026-12-08 | Site domain | The design review brief names `medtech.ca.ke`. The repository guide and canonical fallback use `medtech.co.ke` | The canonical stays `medtech.co.ke` pending confirmation from the site owner |
+| 2026-12-08 | Site Lab preview | The configurable preview combines About and Studio sections on the homepage and shows its own wording and navigation controls. The 4 December work order gives those sections separate pages | Use the preview to assess visual options. The site map and Actual Copy will govern site structure and wording once approved |
