@@ -19,7 +19,7 @@ export function Wordmark({ name, institution, logo, size = "nav", copy }: Wordma
           <Image src={logo.src} alt={logo.alt} width={412} height={382} sizes="40px" className="h-7 w-auto" />
         </span>
         <span aria-hidden="true" className="font-display text-wordmark font-bold tracking-tight text-fg">
-          {copy.lead}<span className="text-green">{copy.accent}</span>
+          {copy.lead}<span className="text-accent">{copy.accent}</span>
         </span>
       </span>
     );
@@ -27,7 +27,7 @@ export function Wordmark({ name, institution, logo, size = "nav", copy }: Wordma
   return (
     <span className="flex flex-col leading-none">
       <span className={`font-display font-extrabold tracking-tight text-fg ${size === "splash" ? "text-hero" : "text-sub"}`}>
-        {copy.lead}<span className="text-green">{copy.accent}</span>
+        {copy.lead}<span className="text-accent">{copy.accent}</span>
       </span>
       <span className={`font-semibold text-info ${size === "splash" ? "mt-2 text-lead" : "mt-0.5 text-fine"}`}>{institution}</span>
       <span className="sr-only">{name}</span>

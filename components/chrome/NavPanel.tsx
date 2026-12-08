@@ -35,7 +35,7 @@ export function NavPanel({ items, cta, label, open, currentFor, onNavigate }: Na
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={current}
-                    className={`flex min-h-12 items-center justify-between rounded-(--radius-sm) px-4 text-lead font-semibold transition-colors ${current ? "bg-accent-quiet text-green-deep" : "text-fg-muted hover:bg-raise"}`}
+                    className={`flex min-h-12 items-center justify-between rounded-(--radius-sm) px-4 text-lead font-semibold transition-colors ${current ? "bg-accent-quiet text-accent-strong" : "text-fg-muted hover:bg-bg-muted"}`}
                   >
                     {item.label}
                     <span aria-hidden="true" className="text-fg-subtle">→</span>

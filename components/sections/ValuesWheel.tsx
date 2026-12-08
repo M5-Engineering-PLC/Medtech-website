@@ -13,9 +13,9 @@ const OUTER = 290;
 const RIM = 266;
 const INNER = 118;
 const TONES = [
-  { rim: "fill-green", body: "fill-green-wash", text: "text-green-deep" },
-  { rim: "fill-blue", body: "fill-blue-wash", text: "text-blue" },
-  { rim: "fill-ink", body: "fill-raise", text: "text-fg" },
+  { rim: "fill-accent", body: "fill-accent-quiet", text: "text-accent-strong" },
+  { rim: "fill-info", body: "fill-info-quiet", text: "text-info" },
+  { rim: "fill-fg", body: "fill-bg-muted", text: "text-fg" },
 ];
 
 const point = (radius: number, degrees: number) => {
