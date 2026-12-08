@@ -165,3 +165,13 @@ MedTech is an engineering and prototyping studio: CAD, 3D printing, CNC, electro
 - The open-now pill announces only a change of state, through a polite status region.
 - On 320 and 375 px wide phones both home hero actions sit inside the first screen with room to spare.
 - `tests/browser/design-audit.spec.ts` checks these four rules and the palette's first list.
+
+### Dark mode
+
+The site follows the system colour scheme. Setting `data-theme` to `light`
+or `dark` on the root forces that scheme.
+
+- Green-black is the page ground. Raised surfaces get lighter, with the same shadow weights.
+- Mint and pale blue carry links and controls. Filled green and blue controls use `on-accent` for their labels. White `on-dark` text sits on photo scrims and brand panels. Mission and vision keep gold grounds with `on-gold` text.
+- Photographs dim slightly. The blueprint grid and crop marks take on a green tint. Field and control outlines use `border`, while `border-soft` is reserved for decorative rules and dividers.
+- Check text at 4.5:1, or 3:1 for large text. Check control boundaries and focus indicators at 3:1. Composite scrims and grid crossings with their background before measuring.

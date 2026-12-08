@@ -18,7 +18,7 @@
   under "Drawing-sheet motif" in the components layer.
 */
 
-@theme {
+@theme static {
   --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-body-face), "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -49,37 +49,51 @@
   --color-gold: #d9ad3c;
   --color-gold-deep: #b98c1e;
 
-  /* 2. Semantic roles */
-  --color-fg: var(--color-ink);
-  --color-fg-muted: var(--color-ink-2);
-  --color-fg-subtle: var(--color-ink-3);
-  --color-bg: var(--color-paper);
-  --color-bg-raised: var(--color-surface);
-  --color-accent: var(--color-green);
-  --color-accent-hover: var(--color-green-live);
-  --color-accent-quiet: var(--color-green-wash);
-  --color-info: var(--color-blue);
-  --color-border: var(--color-line);
-  --color-border-soft: var(--color-line-soft);
+  /* 2. Semantic roles, light first and dark second. */
+  --color-fg: light-dark(var(--color-ink), #e7eee9);
+  --color-fg-muted: light-dark(var(--color-ink-2), #becdc5);
+  --color-fg-subtle: light-dark(var(--color-ink-3), #a1b6ac);
+  --color-bg: light-dark(var(--color-paper), #101915);
+  --color-bg-raised: light-dark(var(--color-surface), #1c2a23);
+  --color-bg-muted: light-dark(var(--color-raise), #26382f);
+  --color-accent: light-dark(var(--color-green), #88d1ad);
+  --color-accent-hover: light-dark(var(--color-green-live), #a8e0c2);
+  --color-accent-strong: light-dark(var(--color-green-deep), #b9e8cf);
+  --color-accent-quiet: light-dark(var(--color-green-wash), #213d32);
+  --color-info: light-dark(var(--color-blue), #a1c3ee);
+  --color-info-hover: light-dark(var(--color-blue-live), #bdd8fa);
+  --color-info-quiet: light-dark(var(--color-blue-wash), #25374b);
+  --color-border: light-dark(var(--color-line), #6d8c7d);
+  --color-border-soft: light-dark(var(--color-line-soft), #34483e);
+  --color-on-accent: light-dark(var(--color-surface), #10231a);
+  --color-on-dark: var(--color-surface);
+  --color-on-dark-muted: light-dark(var(--color-green-wash), #d5ece0);
+  --color-on-gold: var(--color-ink);
+  --color-warning: light-dark(var(--color-gold-deep), #e1b852);
+  --color-brand-bg: light-dark(var(--color-green-night), #0b1e17);
+  --color-brand-bg-mid: light-dark(var(--color-green-deep), #14362a);
+  --color-brand-bg-end: light-dark(var(--color-green), #17382d);
+  --color-photo-scrim: light-dark(var(--color-ink), #081712);
+  --color-focus: light-dark(var(--color-ink), #b9e8cf);
+  --color-focus-inner: light-dark(var(--color-surface), #0b1510);
 
   /* Drawing marks: hairlines and registration marks on paper and on dark grounds. */
-  --color-draft: rgb(11 107 71 / 0.32);
-  --color-draft-dark: rgb(255 255 255 / 0.16);
-  --color-draft-dark-faint: rgb(255 255 255 / 0.05);
-  --color-mark-on-photo: rgb(255 255 255 / 0.78);
+  --color-draft: light-dark(rgb(11 107 71 / 0.32), rgb(136 209 173 / 0.34));
+  --color-draft-dark: light-dark(rgb(255 255 255 / 0.16), rgb(136 209 173 / 0.12));
+  --color-draft-dark-faint: light-dark(rgb(255 255 255 / 0.05), rgb(136 209 173 / 0.045));
+  --color-registration: light-dark(currentColor, #88d1ad);
+  --color-mark-on-photo: light-dark(rgb(255 255 255 / 0.78), rgb(213 236 224 / 0.92));
 
   /*
-    Footer roles. The footer sits on its own ground, a night-to-deep green
-    ramp under a faint major grid, so every text colour is checked against
-    its lightest measured pixel, a grid crossing on the deep stop (#1e4638):
-    fg 10.6:1, fg-muted 7.4:1, accent 6.8:1.
+    Footer colours are checked against the lightest part of the ramp,
+    including the crossing of two major grid lines.
   */
-  --color-footer-bg: var(--color-green-night);
-  --color-footer-bg-end: var(--color-green-deep);
-  --color-footer-fg: var(--color-surface);
-  --color-footer-fg-muted: var(--color-mist);
-  --color-footer-accent: var(--color-green-glow);
-  --color-footer-rule: rgb(255 255 255 / 0.16);
+  --color-footer-bg: light-dark(var(--color-green-night), #0a1712);
+  --color-footer-bg-end: light-dark(var(--color-green-deep), #13261e);
+  --color-footer-fg: var(--color-on-dark);
+  --color-footer-fg-muted: light-dark(var(--color-mist), #c2d5ca);
+  --color-footer-accent: light-dark(var(--color-green-glow), #a2dfbd);
+  --color-footer-rule: light-dark(rgb(255 255 255 / 0.16), rgb(155 216 183 / 0.21));
 
   /* 3a. Type: a fluid modular scale (about 1.25 on phones, 1.333 wide) */
   --text-micro: 0.75rem;
@@ -114,9 +128,10 @@
   --spacing-hit: 2.75rem;
 
   /* 3d. Elevation: tinted by the deep green, never pure black */
-  --shadow-1: 0 1px 2px rgb(4 40 27 / 0.06), 0 1px 1px rgb(4 40 27 / 0.04);
-  --shadow-2: 0 10px 24px -12px rgb(4 40 27 / 0.22), 0 2px 6px -2px rgb(4 40 27 / 0.08);
-  --shadow-3: 0 28px 56px -24px rgb(4 40 27 / 0.38), 0 6px 16px -6px rgb(4 40 27 / 0.12);
+  --color-shadow-tint: light-dark(var(--color-green-night), #060d09);
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--color-shadow-tint) 6%, transparent), 0 1px 1px color-mix(in srgb, var(--color-shadow-tint) 4%, transparent);
+  --shadow-2: 0 10px 24px -12px color-mix(in srgb, var(--color-shadow-tint) 22%, transparent), 0 2px 6px -2px color-mix(in srgb, var(--color-shadow-tint) 8%, transparent);
+  --shadow-3: 0 28px 56px -24px color-mix(in srgb, var(--color-shadow-tint) 38%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--color-shadow-tint) 12%, transparent);
 
   /* 3e. Motion */
   --motion-quick: 140ms;
@@ -128,6 +143,22 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --photo-filter: brightness(0.88);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --photo-filter: brightness(0.88);
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--nav-h) + 1rem);
@@ -176,15 +207,15 @@
   }
 
   ::selection {
-    background-color: var(--color-green);
-    color: var(--color-surface);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: var(--radius-xs);
-    box-shadow: 0 0 0 3px var(--color-surface);
+    box-shadow: 0 0 0 3px var(--color-focus-inner);
   }
 }
 
@@ -235,6 +266,7 @@
 
   .kicker::before,
   .reg-mark {
+    --registration-ink: var(--color-registration);
     content: "";
     display: inline-block;
     flex: none;
@@ -242,9 +274,9 @@
     height: 0.8125rem;
     border-radius: 999px;
     background:
-      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-    box-shadow: inset 0 0 0 1px currentColor;
+      linear-gradient(var(--registration-ink), var(--registration-ink)) center / 100% 1px no-repeat,
+      linear-gradient(var(--registration-ink), var(--registration-ink)) center / 1px 100% no-repeat;
+    box-shadow: inset 0 0 0 1px var(--registration-ink);
     clip-path: circle(50%);
     opacity: 0.9;
   }
@@ -285,6 +317,15 @@
     position: relative;
   }
 
+  .registration img,
+  .gallery-tile img,
+  .lightbox-frame img,
+  .portrait,
+  .post-figure img,
+  .card-hit img {
+    filter: var(--photo-filter, none);
+  }
+
   .registration::after {
     --mark: 0.875rem;
     --ink: var(--color-mark-on-photo);
@@ -312,14 +353,14 @@
     z-index: 1;
     padding: 0.25rem 0.5rem;
     border-radius: var(--radius-xs);
-    background: rgb(4 40 27 / 0.72);
+    background: light-dark(rgb(4 40 27 / 0.72), rgb(8 23 18 / 0.82));
     font-family: var(--font-mono);
     font-size: var(--text-micro);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;
     line-height: 1.2;
-    color: var(--color-surface);
+    color: var(--color-on-dark);
   }
 
   /* A container that holds a whole section. */
@@ -345,7 +386,7 @@
   }
 
   .card-hit:has(a.stretch:focus-visible) {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
 
@@ -402,30 +443,30 @@
 
   .button-green {
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-accent);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--shadow-1);
   }
 
   .button-green:hover {
-    background: color-mix(in srgb, var(--color-green-live) 70%, var(--color-green));
-    color: var(--color-surface);
+    background: light-dark(color-mix(in srgb, var(--color-green-live) 70%, var(--color-green)), var(--color-accent-hover));
+    color: var(--color-on-accent);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--shadow-2);
   }
 
   .button-blue {
-    background: var(--color-blue);
-    color: var(--color-surface);
+    background: var(--color-info);
+    color: var(--color-on-accent);
   }
 
   .button-blue:hover {
-    background: var(--color-blue-live);
-    color: var(--color-surface);
+    background: var(--color-info-hover);
+    color: var(--color-on-accent);
   }
 
   .button-outline {
     border: 1.5px solid var(--color-border);
     color: var(--color-fg);
-    background: var(--color-surface);
+    background: var(--color-bg-raised);
   }
 
   .button-outline:hover {
@@ -435,15 +476,15 @@
 
   /* Secondary on a photograph or dark panel: a hairline outline, no glass. */
   .button-line-light {
-    border: 1px solid rgb(255 255 255 / 0.7);
-    background: rgb(4 40 27 / 0.35);
-    color: var(--color-surface);
+    border: 1px solid light-dark(rgb(255 255 255 / 0.7), #a1b6ac);
+    background: light-dark(rgb(4 40 27 / 0.35), rgb(8 23 18 / 0.78));
+    color: var(--color-on-dark);
   }
 
   .button-line-light:hover {
-    border-color: var(--color-surface);
-    background: rgb(4 40 27 / 0.6);
-    color: var(--color-surface);
+    border-color: var(--color-on-dark);
+    background: light-dark(rgb(4 40 27 / 0.6), rgb(8 23 18 / 0.9));
+    color: var(--color-on-dark);
   }
 
   .link-arrow {
@@ -464,9 +505,16 @@
 
   /* Home hero. The island nav floats over the photograph. */
   .hero-shade {
+    --hero-edge: light-dark(rgb(14 19 17 / 0.12), rgb(8 23 18 / 0.18));
     background:
       linear-gradient(180deg, rgb(4 40 27 / 0.55) 0%, transparent 28%),
-      linear-gradient(90deg, rgb(4 40 27 / 0.9) 0%, rgb(6 64 43 / 0.62) 48%, rgb(14 19 17 / 0.12) 100%);
+      linear-gradient(90deg, light-dark(rgb(4 40 27 / 0.9), rgb(8 23 18 / 0.96)), light-dark(rgb(6 64 43 / 0.62), rgb(8 23 18 / 0.9)) 48%, var(--hero-edge));
+  }
+
+  @media (width < 64rem) {
+    .hero-shade {
+      --hero-edge: light-dark(rgb(14 19 17 / 0.12), rgb(8 23 18 / 0.78));
+    }
   }
 
   /* The hero's registration frame starts under the island nav. */
@@ -525,7 +573,7 @@
   }
 
   .brand-panel {
-    background: linear-gradient(140deg, var(--color-green-night), var(--color-green-deep) 55%, var(--color-green) 120%);
+    background: linear-gradient(140deg, var(--color-brand-bg), var(--color-brand-bg-mid) 55%, var(--color-brand-bg-end) 120%);
   }
 
   /* Blueprint grid: 1 rem minor cells, 5 rem major cells, dark grounds only. */
@@ -555,7 +603,7 @@
   .nav-island {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background: rgb(255 255 255 / 0.9);
+    background: light-dark(rgb(255 255 255 / 0.9), rgb(28 42 35 / 0.96));
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-1);
     transition:
@@ -566,7 +614,7 @@
   }
 
   .site-nav[data-condensed="true"] .nav-island {
-    background: rgb(255 255 255 / 0.96);
+    background: light-dark(rgb(255 255 255 / 0.96), rgb(28 42 35 / 0.98));
     box-shadow: var(--shadow-2);
   }
 
@@ -610,7 +658,7 @@
 
   .nav-link:hover,
   .nav-link[aria-current] {
-    color: var(--color-green-deep);
+    color: var(--color-accent-strong);
   }
 
   .kbd {
@@ -625,7 +673,7 @@
     font-size: 0.6875rem;
     font-weight: 700;
     color: var(--color-fg-subtle);
-    background: var(--color-surface);
+    background: var(--color-bg-raised);
     white-space: nowrap;
   }
 
@@ -636,14 +684,19 @@
     padding: 0;
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    background: var(--color-bg-raised);
     color: var(--color-fg);
     box-shadow: var(--shadow-3);
   }
 
   .palette::backdrop {
-    background: rgb(4 40 27 / 0.35);
+    background: light-dark(rgb(4 40 27 / 0.35), rgb(8 23 18 / 0.72));
     backdrop-filter: blur(4px);
+  }
+
+  .palette:focus-within {
+    outline: 2px solid light-dark(transparent, var(--color-focus));
+    outline-offset: 3px;
   }
 
   .palette[open] {
@@ -676,7 +729,7 @@
     z-index: 60;
     display: grid;
     place-items: center;
-    background: var(--color-surface);
+    background: var(--color-bg-raised);
     pointer-events: none;
     animation: splash-out 450ms var(--ease-glide) 550ms forwards;
   }
@@ -727,7 +780,7 @@
     padding: 0.5rem 0.625rem 0.5rem 1.125rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-surface);
+    background: var(--color-bg-raised);
     font-family: var(--font-display);
     font-size: var(--text-fine);
     font-weight: 600;
@@ -741,14 +794,14 @@
 
   .gallery-chip:hover {
     border-color: var(--color-accent);
-    color: var(--color-green-deep);
+    color: var(--color-accent-strong);
   }
 
 
   .gallery-chip[aria-pressed="true"] {
     border-color: var(--color-accent);
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-accent);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--shadow-1);
   }
 
@@ -759,7 +812,7 @@
     height: 1.5rem;
     padding-inline: 0.375rem;
     border-radius: var(--radius-xs);
-    background: var(--color-raise);
+    background: var(--color-bg-muted);
     font-family: var(--font-mono);
     font-size: var(--text-micro);
     font-variant-numeric: tabular-nums;
@@ -768,7 +821,7 @@
 
   .gallery-chip[aria-pressed="true"] .gallery-chip-count {
     background: rgb(255 255 255 / 0.2);
-    color: var(--color-surface);
+    color: var(--color-on-accent);
   }
 
   .gallery-grid {
@@ -819,7 +872,7 @@
     display: block;
     overflow: hidden;
     border-radius: var(--radius-card);
-    background: var(--color-green-wash);
+    background: var(--color-accent-quiet);
     box-shadow: var(--shadow-1);
     cursor: zoom-in;
   }
@@ -828,12 +881,12 @@
     position: absolute;
     inset: auto 0 0;
     padding: 2.5rem 1rem 0.875rem;
-    background: linear-gradient(180deg, transparent, rgb(4 40 27 / 0.82));
+    background: linear-gradient(180deg, light-dark(transparent, rgb(8 23 18 / 0.76)), light-dark(rgb(4 40 27 / 0.82), rgb(8 23 18 / 0.9)));
     font-size: var(--text-fine);
     font-weight: 600;
     line-height: 1.35;
     text-align: left;
-    color: var(--color-surface);
+    color: var(--color-on-dark);
   }
 
   /* With a mouse the caption waits for hover or focus; on touch it always shows. */
@@ -877,8 +930,8 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgb(4 40 27 / 0.94);
-    color: var(--color-surface);
+    background: light-dark(rgb(4 40 27 / 0.94), rgb(8 23 18 / 0.97));
+    color: var(--color-on-dark);
     touch-action: pan-y;
   }
 
@@ -942,10 +995,10 @@
     place-items: center;
     width: 2.875rem;
     height: 2.875rem;
-    border: 1px solid rgb(255 255 255 / 0.3);
+    border: 1px solid light-dark(rgb(255 255 255 / 0.3), #a1b6ac);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.12);
-    color: var(--color-surface);
+    color: var(--color-on-dark);
     font-size: var(--text-sub);
     cursor: pointer;
     backdrop-filter: blur(14px) saturate(1.4);
@@ -963,7 +1016,7 @@
   }
 
   .lightbox-button:focus-visible {
-    outline-color: var(--color-surface);
+    outline-color: var(--color-on-dark);
     box-shadow: none;
   }
 
@@ -1050,8 +1103,8 @@
   .service-card {
     min-height: 26rem;
     border-radius: var(--radius-lg);
-    background: var(--color-ink);
-    color: var(--color-surface);
+    background: var(--color-photo-scrim);
+    color: var(--color-on-dark);
     box-shadow: var(--shadow-1);
   }
 
@@ -1061,13 +1114,17 @@
     }
   }
 
+  .service-card > :has(> .stretch) {
+    background: linear-gradient(180deg, light-dark(transparent, rgb(8 23 18 / 0.76)), light-dark(transparent, rgb(8 23 18 / 0.92)));
+  }
+
   .service-card .link-arrow {
     margin-top: 1rem;
-    color: var(--color-green-wash);
+    color: var(--color-on-dark-muted);
   }
 
   .service-card:hover .link-arrow {
-    color: var(--color-surface);
+    color: var(--color-on-dark);
   }
 
   .service-card:hover .arrow {
@@ -1116,6 +1173,7 @@
   }
 
   .partner-cell img {
+    background-color: light-dark(transparent, var(--color-surface));
     filter: grayscale(1);
     opacity: 0.6;
     transition:
@@ -1126,7 +1184,7 @@
   .partner-cell:hover,
   .partner-cell:focus-visible {
     background: var(--color-accent-quiet);
-    color: var(--color-green-deep);
+    color: var(--color-accent-strong);
   }
 
   .partner-cell:hover img,
@@ -1182,7 +1240,7 @@
   }
 
   .team-meta .link-arrow:hover {
-    color: var(--color-blue-live);
+    color: var(--color-info-hover);
   }
 
   /* Facilities: an editorial index with rules, not boxes. */
@@ -1228,19 +1286,19 @@
     isolation: isolate;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    color: var(--color-surface);
+    color: var(--color-on-dark);
     box-shadow: var(--shadow-3);
   }
 
   .button-light {
-    background: var(--color-surface);
-    color: var(--color-green-deep);
+    background: light-dark(var(--color-surface), var(--color-on-dark-muted));
+    color: light-dark(var(--color-green-deep), var(--color-on-accent));
     box-shadow: var(--shadow-2);
   }
 
   .button-light:hover {
-    background: var(--color-green-wash);
-    color: var(--color-green-night);
+    background: light-dark(var(--color-green-wash), #e7f5ed);
+    color: light-dark(var(--color-green-night), var(--color-on-accent));
   }
 
   /* Mission and vision: gold per work order 2026-12-04. */
@@ -1250,7 +1308,7 @@
     overflow: hidden;
     border-radius: var(--radius-xl);
     background: linear-gradient(155deg, color-mix(in srgb, var(--color-gold) 82%, var(--color-surface)), var(--color-gold) 55%);
-    color: var(--color-ink);
+    color: var(--color-on-gold);
     box-shadow: var(--shadow-2), inset 0 1px 0 rgb(255 255 255 / 0.4);
   }
 
@@ -1293,12 +1351,12 @@
     isolation: isolate;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    color: var(--color-surface);
+    color: var(--color-on-dark);
     box-shadow: var(--shadow-3);
   }
 
   .contact-panel .kicker {
-    color: var(--color-green-wash);
+    color: var(--color-on-dark-muted);
   }
 
   .contact-row {
@@ -1318,7 +1376,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: var(--color-surface);
+    color: var(--color-on-dark);
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 0.3em;
@@ -1328,12 +1386,12 @@
   }
 
   .contact-link:hover {
-    color: var(--color-green-wash);
+    color: var(--color-on-dark-muted);
     text-decoration-color: currentColor;
   }
 
   .contact-panel :focus-visible {
-    outline-color: var(--color-surface);
+    outline-color: var(--color-on-dark);
     box-shadow: none;
   }
 
@@ -1385,19 +1443,20 @@
   }
 
   .field:hover {
-    border-color: var(--color-ink-3);
+    border-color: var(--color-fg-subtle);
   }
 
   .field:focus-visible {
-    outline: none;
+    outline: 2px solid light-dark(transparent, var(--color-focus));
+    outline-offset: 2px;
     border-color: var(--color-accent);
     border-radius: var(--radius-sm);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
   }
 
   .field:user-invalid {
-    border-color: var(--color-gold-deep);
-    background: color-mix(in srgb, var(--color-gold) 8%, var(--color-surface));
+    border-color: var(--color-warning);
+    background: color-mix(in srgb, var(--color-gold) 8%, var(--color-bg-raised));
   }
 
   .field:user-invalid:focus-visible {
@@ -1440,7 +1499,7 @@
 
   .form-note {
     padding: 1rem 1.25rem;
-    border-left: 3px solid var(--color-gold-deep);
+    border-left: 3px solid var(--color-warning);
     border-radius: var(--radius-xs) var(--radius-sm) var(--radius-sm) var(--radius-xs);
     background: var(--color-bg-raised);
     color: var(--color-fg-muted);
@@ -1461,8 +1520,8 @@
   .spinner {
     width: 1rem;
     height: 1rem;
-    border: 2px solid rgb(255 255 255 / 0.35);
-    border-top-color: var(--color-surface);
+    border: 2px solid color-mix(in srgb, var(--color-on-accent) 35%, transparent);
+    border-top-color: var(--color-on-accent);
     border-radius: 999px;
     animation: spin 0.8s linear infinite;
   }
@@ -1582,7 +1641,7 @@
     isolation: isolate;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    color: var(--color-surface);
+    color: var(--color-on-dark);
     box-shadow: var(--shadow-3);
   }
 
@@ -1593,7 +1652,7 @@
   }
 
   .notfound-card .kicker {
-    color: var(--color-green-wash);
+    color: var(--color-on-dark-muted);
   }
 }
 
