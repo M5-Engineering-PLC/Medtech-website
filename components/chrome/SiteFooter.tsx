@@ -9,6 +9,7 @@ import Link from "next/link";
 
 import type { SocialId } from "@/content/site";
 import type { NavItem } from "@/content/types";
+import type { openHoursCopy, wordmarkCopy } from "@/content/ui";
 
 import { OpenNow, type OpenHours } from "./OpenNow";
 import { SocialIcon } from "./SocialIcon";
@@ -25,19 +26,21 @@ export type SiteFooterProps = {
   };
   longName: string;
   institution: string;
+  wordmark: typeof wordmarkCopy;
+  hoursCopy: typeof openHoursCopy;
   socialAccounts: { id: SocialId; label: string; href: string }[];
 };
 
 const quiet = "text-surface/70 transition-colors hover:text-surface";
 
-export function SiteFooter({ items, contact, longName, institution, socialAccounts }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, hoursCopy, socialAccounts }: SiteFooterProps) {
   return (
     <footer className="brand-panel relative mt-(--band-y) overflow-hidden text-surface">
       <div aria-hidden="true" className="grid-texture absolute inset-0" />
       <div className="shell relative">
         <div className="flex flex-col gap-6 border-b border-surface/15 py-8 md:flex-row md:items-center md:justify-between">
           <p className="font-display text-sub font-bold tracking-tight">
-            Med<span className="text-green-live">Tech</span>
+            {wordmark.lead}<span className="text-green-live">{wordmark.accent}</span>
             <span className="ml-3 text-fine font-medium text-surface/60">
               {longName}, {institution}
             </span>
@@ -70,7 +73,7 @@ export function SiteFooter({ items, contact, longName, institution, socialAccoun
               </li>
             ))}
             <li className="text-surface/70">
-              <OpenNow hours={contact.openHours} label={contact.hours} />
+              <OpenNow hours={contact.openHours} label={contact.hours} copy={hoursCopy} />
             </li>
             <li>
               <a href={contact.mapHref} target="_blank" rel="noreferrer" className={quiet}>

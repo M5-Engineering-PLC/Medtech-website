@@ -10,18 +10,19 @@ import { Splash } from "@/components/chrome/Splash";
 import { topics } from "@/content/contact";
 import { contact, nav, site, socialAccounts } from "@/content/site";
 import { studioVisit } from "@/content/studio";
+import { commandCopy, navCopy, openHoursCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 
 // Every palette entry points at a live page or a working contact link. No entry is invented copy.
 const commands: Command[] = [
-  { label: "Home", href: "/", group: "Page" },
-  ...nav.map((item) => ({ label: item.label, href: item.href, group: "Page" })),
-  { label: studioVisit.action.label, href: studioVisit.action.href, group: "Action" },
+  { label: commandCopy.home, href: "/", group: commandCopy.groups.page },
+  ...nav.map((item) => ({ label: item.label, href: item.href, group: commandCopy.groups.page })),
+  { label: studioVisit.action.label, href: studioVisit.action.href, group: commandCopy.groups.action },
   ...topics
     .filter((topic) => topic.id !== "facilities")
-    .map((topic) => ({ label: `Enquire: ${topic.label}`, href: `/contact?topic=${topic.id}`, group: "Enquiry" })),
-  { label: `Email ${contact.email}`, href: `mailto:${contact.email}`, group: "Contact" },
-  ...contact.phones.map((phone) => ({ label: `Call ${phone.label}`, href: phone.href, group: "Contact" })),
+    .map((topic) => ({ label: commandCopy.enquiryPrefix + topic.label, href: `/contact?topic=${topic.id}`, group: commandCopy.groups.enquiry })),
+  { label: commandCopy.emailPrefix + contact.email, href: `mailto:${contact.email}`, group: commandCopy.groups.contact },
+  ...contact.phones.map((phone) => ({ label: commandCopy.phonePrefix + phone.label, href: phone.href, group: commandCopy.groups.contact })),
 ];
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -29,14 +30,26 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SkipLink />
-      <Splash name={site.name} institution={site.institution} logo={logo} />
-      <SiteNav items={nav} name={site.name} institution={site.institution} logo={logo} cta={studioVisit.action} commands={commands} />
+      <Splash name={site.name} institution={site.institution} logo={logo} copy={wordmarkCopy} />
+      <SiteNav
+        items={nav}
+        name={site.name}
+        institution={site.institution}
+        logo={logo}
+        cta={studioVisit.action}
+        commands={commands}
+        copy={navCopy}
+        palette={paletteCopy}
+        wordmark={wordmarkCopy}
+      />
       <main id="main">{children}</main>
       <SiteFooter
         items={nav}
         contact={contact}
         longName={site.longName}
         institution={site.institution}
+        wordmark={wordmarkCopy}
+        hoursCopy={openHoursCopy}
         socialAccounts={socialAccounts}
       />
       <Analytics />

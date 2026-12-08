@@ -4,6 +4,8 @@
 
 import { useEffect, useState } from "react";
 
+import type { openHoursCopy } from "@/content/ui";
+
 export type OpenHours = { days: readonly number[]; opens: number; closes: number; timeZone: string };
 
 const isOpen = ({ days, opens, closes, timeZone }: OpenHours) => {
@@ -13,7 +15,7 @@ const isOpen = ({ days, opens, closes, timeZone }: OpenHours) => {
   return days.includes(day) && hour >= opens && hour < closes;
 };
 
-export function OpenNow({ hours, label }: { hours: OpenHours; label: string }) {
+export function OpenNow({ hours, label, copy }: { hours: OpenHours; label: string; copy: typeof openHoursCopy }) {
   const [open, setOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function OpenNow({ hours, label }: { hours: OpenHours; label: string }) {
       {open === null ? null : (
         <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-micro font-bold ${open ? "bg-green-live/20 text-green-wash" : "bg-surface/10 text-surface/70"}`}>
           <span className="status-dot" data-live={open} />
-          {open ? "Open now" : "Closed now"}
+          {open ? copy.open : copy.closed}
         </span>
       )}
       <span>{label}</span>

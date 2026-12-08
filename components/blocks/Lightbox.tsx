@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
 
 import type { Photo } from "@/content/types";
+import type { galleryCopy } from "@/content/ui";
 
 type Props = {
   photos: Photo[];
@@ -18,14 +19,15 @@ type Props = {
   index: number | null;
   onIndex: (index: number) => void;
   onClose: () => void;
+  copy: typeof galleryCopy.lightbox;
 };
 
 const SWIPE_MIN = 48;
 
-export function Lightbox({ photos, index, onIndex, onClose }: Props) {
+export function Lightbox({ photos, index, onIndex, onClose, copy }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const swipeStart = useRef<number | null>(null);
-  const swiped = useRef(false);
+  const swipeStart = useRef<{ id: number; x: number } | null>(null);
+  const swipedPointer = useRef<number | null>(null);
   const captionId = useId();
 
   useEffect(() => {
@@ -46,22 +48,31 @@ export function Lightbox({ photos, index, onIndex, onClose }: Props) {
   };
 
   const onPointerDown = (event: React.PointerEvent) => {
-    swipeStart.current = event.pointerType === "mouse" ? null : event.clientX;
+    if (swipedPointer.current === event.pointerId) swipedPointer.current = null;
+    if (event.pointerType !== "mouse" && event.isPrimary) {
+      swipeStart.current = { id: event.pointerId, x: event.clientX };
+    }
   };
 
   const onPointerUp = (event: React.PointerEvent) => {
-    if (swipeStart.current === null) return;
-    const dx = event.clientX - swipeStart.current;
+    const start = swipeStart.current;
+    if (start?.id !== event.pointerId) return;
     swipeStart.current = null;
-    swiped.current = Math.abs(dx) >= SWIPE_MIN;
-    if (swiped.current) step(dx < 0 ? 1 : -1);
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) < SWIPE_MIN) return;
+    swipedPointer.current = event.pointerId;
+    step(dx < 0 ? 1 : -1);
+  };
+
+  const suppressSwipeClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+    const click = event.nativeEvent;
+    if (!(click instanceof PointerEvent) || click.pointerId !== swipedPointer.current) return;
+    swipedPointer.current = null;
+    event.preventDefault();
+    event.stopPropagation();
   };
 
   const onClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (swiped.current) {
-      swiped.current = false;
-      return;
-    }
     const target = event.target as HTMLElement;
     if (target === event.currentTarget || target.hasAttribute("data-dismiss")) event.currentTarget.close();
   };
@@ -75,18 +86,21 @@ export function Lightbox({ photos, index, onIndex, onClose }: Props) {
       aria-labelledby={captionId}
       onClose={onClose}
       onKeyDown={onKeyDown}
+      onClickCapture={suppressSwipeClick}
       onClick={onClick}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
-      onPointerCancel={() => (swipeStart.current = null)}
+      onPointerCancel={(event) => {
+        if (swipeStart.current?.id === event.pointerId) swipeStart.current = null;
+      }}
     >
       {photo && index !== null ? (
         <div className="lightbox-layout" data-dismiss>
           <div className="lightbox-bar" data-dismiss>
             <p className="lightbox-count" aria-live="polite">
-              {index + 1} of {photos.length}
+              {index + 1}{copy.countSeparator}{photos.length}
             </p>
-            <button type="button" className="lightbox-button" aria-label="Close" onClick={() => dialog.current?.close()}>
+            <button type="button" className="lightbox-button" aria-label={copy.close} onClick={() => dialog.current?.close()}>
               <span aria-hidden="true">✕</span>
             </button>
           </div>
@@ -102,10 +116,10 @@ export function Lightbox({ photos, index, onIndex, onClose }: Props) {
 
           {several ? (
             <>
-              <button type="button" className="lightbox-button lightbox-prev" aria-label="Previous photo" onClick={() => step(-1)}>
+              <button type="button" className="lightbox-button lightbox-prev" aria-label={copy.previous} onClick={() => step(-1)}>
                 <span aria-hidden="true">←</span>
               </button>
-              <button type="button" className="lightbox-button lightbox-next" aria-label="Next photo" onClick={() => step(1)}>
+              <button type="button" className="lightbox-button lightbox-next" aria-label={copy.next} onClick={() => step(1)}>
                 <span aria-hidden="true">→</span>
               </button>
             </>

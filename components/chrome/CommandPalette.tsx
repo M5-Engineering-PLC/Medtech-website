@@ -7,13 +7,18 @@
 */
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+import type { paletteCopy } from "@/content/ui";
 
 export type Command = { label: string; href: string; group: string };
 
-export function CommandPalette({ commands }: { commands: Command[] }) {
+export function CommandPalette({ commands, copy }: { commands: Command[]; copy: typeof paletteCopy }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const listId = useId();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
@@ -23,15 +28,22 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
     setQuery("");
     setActive(0);
     dialog.current?.showModal();
+    if (list.current) list.current.scrollTop = 0;
   };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault();
-        if (dialog.current?.open) dialog.current.close();
-        else show();
-      }
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.defaultPrevented) return;
+      const { target } = event;
+      if (
+        target instanceof HTMLElement &&
+        target !== input.current &&
+        (target.isContentEditable || target.matches(":is(input, textarea):read-write"))
+      ) return;
+
+      event.preventDefault();
+      if (dialog.current?.open) dialog.current.close();
+      else show();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -48,7 +60,9 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
-      setActive((index) => (index + step + matches.length) % Math.max(matches.length, 1));
+      const next = (active + step + matches.length) % Math.max(matches.length, 1);
+      setActive(next);
+      list.current?.children.item(next)?.scrollIntoView({ block: "nearest" });
     }
     if (event.key === "Enter") go(matches[active]);
   };
@@ -60,38 +74,42 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <span className="sr-only">Search the site</span>
-        <span aria-hidden="true" className="kbd hidden xl:inline-grid">Ctrl K</span>
+        <span className="sr-only">{copy.title}</span>
+        <span aria-hidden="true" className="kbd hidden xl:inline-grid">{copy.openShortcut}</span>
       </button>
 
-      <dialog ref={dialog} className="palette" aria-label="Search the site" onClick={(event) => event.target === dialog.current && dialog.current?.close()}>
+      <dialog ref={dialog} className="palette" aria-label={copy.title} onClick={(event) => event.target === dialog.current && dialog.current?.close()}>
         <div className="flex items-center gap-3 border-b border-line-soft px-5">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ink-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
           <input
+            ref={input}
             autoFocus
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
               setActive(0);
+              if (list.current) list.current.scrollTop = 0;
             }}
             onKeyDown={onKeyDown}
-            placeholder="Go to a page or get in touch"
-            aria-label="Search pages and contact options"
-            aria-controls="palette-results"
-            aria-activedescendant={matches[active] ? `palette-${active}` : undefined}
+            placeholder={copy.placeholder}
+            role="combobox"
+            aria-label={copy.searchLabel}
+            aria-autocomplete="list"
+            aria-expanded={matches.length > 0}
+            aria-controls={listId}
+            aria-activedescendant={matches[active] ? `${listId}-${active}` : undefined}
             className="h-14 w-full bg-transparent text-lead outline-none placeholder:text-ink-3 focus-visible:shadow-none focus-visible:outline-none"
           />
-          <span aria-hidden="true" className="kbd hidden sm:inline-grid">Esc</span>
+          <span aria-hidden="true" className="kbd hidden sm:inline-grid">{copy.closeShortcut}</span>
         </div>
-        <ul id="palette-results" role="listbox" className="max-h-80 overflow-y-auto p-2">
-          {matches.length === 0 ? <li className="px-4 py-6 text-center text-ink-3">No match. Try another word.</li> : null}
+        <ul ref={list} id={listId} role="listbox" aria-label={copy.searchLabel} hidden={matches.length === 0} className="max-h-80 overflow-y-auto p-2">
           {matches.map((command, index) => (
             <li
               key={command.href}
-              id={`palette-${index}`}
+              id={`${listId}-${index}`}
               role="option"
               aria-selected={index === active}
               onMouseMove={() => setActive(index)}
@@ -103,6 +121,9 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
             </li>
           ))}
         </ul>
+        <p role="status" className={matches.length === 0 ? "px-6 py-8 text-center text-ink-3" : "sr-only"}>
+          {matches.length === 0 ? copy.empty : null}
+        </p>
       </dialog>
     </>
   );

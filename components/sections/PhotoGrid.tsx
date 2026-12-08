@@ -15,6 +15,7 @@ import { GalleryChips, type GalleryFilter } from "@/components/blocks/GalleryChi
 import { Lightbox } from "@/components/blocks/Lightbox";
 import { tileShape, tileSizes } from "@/components/blocks/galleryLayout";
 import type { Photo } from "@/content/types";
+import type { galleryCopy } from "@/content/ui";
 
 function countByFilter(photos: Photo[]) {
   const counts: Partial<Record<GalleryFilter, number>> = { all: photos.length };
@@ -28,7 +29,7 @@ function withMotion(update: () => void) {
   else document.startViewTransition(() => flushSync(update));
 }
 
-export function PhotoGrid({ photos }: { photos: Photo[] }) {
+export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof galleryCopy }) {
   const [filter, setFilter] = useState<GalleryFilter>("all");
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -44,7 +45,7 @@ export function PhotoGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <div className="gallery">
-      <GalleryChips counts={countByFilter(photos)} active={filter} onChange={(next) => withMotion(() => setFilter(next))} />
+      <GalleryChips counts={countByFilter(photos)} active={filter} onChange={(next) => withMotion(() => setFilter(next))} copy={copy.filters} />
 
       <ul className="gallery-grid">
         {shown.map((photo, index) => {
@@ -77,7 +78,7 @@ export function PhotoGrid({ photos }: { photos: Photo[] }) {
         })}
       </ul>
 
-      <Lightbox photos={shown} index={open} onIndex={setOpen} onClose={close} />
+      <Lightbox photos={shown} index={open} onIndex={setOpen} onClose={close} copy={copy.lightbox} />
     </div>
   );
 }

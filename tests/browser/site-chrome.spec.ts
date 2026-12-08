@@ -29,7 +29,7 @@ test("Ctrl+K finds the Fellowship and Enter preselects its enquiry reason", asyn
 
   const dialog = page.getByRole("dialog", { name: "Search the site" });
   await expect(dialog).toBeVisible();
-  const search = dialog.getByRole("textbox", { name: "Search pages and contact options" });
+  const search = dialog.getByRole("combobox", { name: "Search pages and contact options" });
   await expect(search).toBeFocused();
   await page.keyboard.type("fell");
   await expect(dialog.getByRole("option")).toHaveText([/Fellowship/]);

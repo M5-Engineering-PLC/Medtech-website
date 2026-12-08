@@ -1,28 +1,32 @@
 "use client";
 
-/*
-  The top bar, after the Site Lab "Liquid modern" preset: a floating glass
-  island, a lens that slides to the hovered or current page, a condensed
-  state once the visitor scrolls, the Book a visit action and a search
-  palette (Ctrl K). On phones the links fold into a sheet under the island.
-*/
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import type { NavItem, Photo } from "@/content/types";
+import type { navCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 
 import { CommandPalette, type Command } from "./CommandPalette";
 import { MenuIcon } from "./MenuIcon";
 import { NavPanel } from "./NavPanel";
 import { Wordmark } from "./Wordmark";
 
-export type SiteNavProps = { items: NavItem[]; name: string; institution: string; logo?: Photo; cta: NavItem; commands: Command[] };
+export type SiteNavProps = {
+  items: NavItem[];
+  name: string;
+  institution: string;
+  logo?: Photo;
+  cta: NavItem;
+  commands: Command[];
+  copy: typeof navCopy;
+  palette: typeof paletteCopy;
+  wordmark: typeof wordmarkCopy;
+};
 
 type Lens = { left: number; width: number; shown: boolean };
 
-export function SiteNav({ items, name, institution, logo, cta, commands }: SiteNavProps) {
+export function SiteNav({ items, name, institution, logo, cta, commands, copy, palette, wordmark }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
@@ -65,7 +69,7 @@ export function SiteNav({ items, name, institution, logo, cta, commands }: SiteN
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog:modal")) return;
       setOpen(false);
       toggle.current?.focus();
     };
@@ -89,11 +93,11 @@ export function SiteNav({ items, name, institution, logo, cta, commands }: SiteN
       <div className="shell">
         <div className="nav-island mx-auto">
           <div className="nav-island-inner flex items-center justify-between gap-3 py-1.5 pl-2 pr-1.5 transition-[padding] duration-(--motion-glide)">
-            <Link href="/" aria-label={`${name} home`} className="shrink-0 rounded-full px-1.5">
-              <Wordmark name={name} institution={institution} logo={logo} />
+            <Link href="/" aria-label={copy.home} className="shrink-0 rounded-full px-1.5">
+              <Wordmark name={name} institution={institution} logo={logo} copy={wordmark} />
             </Link>
 
-            <nav aria-label="Main" className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
+            <nav aria-label={copy.label} className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
               <ul className="relative flex items-center">
                 <span aria-hidden="true" className="nav-lens" style={{ left: lens.left, width: lens.width, opacity: lens.shown ? 1 : 0 }} />
                 {items.map((item) => (
@@ -115,8 +119,8 @@ export function SiteNav({ items, name, institution, logo, cta, commands }: SiteN
             </nav>
 
             <div className="flex items-center gap-1.5">
-              <CommandPalette commands={commands} />
-              <Link href={cta.href} className="button button-green hidden min-h-10! px-4! text-[0.9375rem] sm:inline-flex">
+              <CommandPalette commands={commands} copy={palette} />
+              <Link href={cta.href} className="button button-green hidden min-h-10! px-4! text-nav sm:inline-flex">
                 {cta.label}
               </Link>
               <button
@@ -128,12 +132,12 @@ export function SiteNav({ items, name, institution, logo, cta, commands }: SiteN
                 className="grid h-10 w-10 place-items-center rounded-full bg-ink text-surface transition-transform active:scale-95 lg:hidden"
               >
                 <MenuIcon open={open} />
-                <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+                <span className="sr-only">{open ? copy.closeMenu : copy.openMenu}</span>
               </button>
             </div>
           </div>
         </div>
-        <NavPanel items={items} cta={cta} open={open} currentFor={currentFor} onNavigate={() => setOpen(false)} />
+        <NavPanel items={items} cta={cta} label={copy.label} open={open} currentFor={currentFor} onNavigate={() => setOpen(false)} />
       </div>
     </header>
   );

@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <PageHero {...contactHero} />
       <Section>
         <TwoColumn
-          main={<EnquiryForm topics={[...topics]} defaultTopic={defaultTopic} email={contact.email} {...formCopy} />}
+          main={<EnquiryForm topics={[...topics]} routeTopic={{ query: asked, value: defaultTopic }} email={contact.email} {...formCopy} />}
           aside={<ContactDetails details={contact} />}
         />
       </Section>
