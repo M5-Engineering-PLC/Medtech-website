@@ -1,4 +1,4 @@
-// Section wrapper. Keeps the vertical rhythm and heading style in one place.
+// Section wrapper. Keeps the vertical rhythm, the heading pattern and the scroll reveal in one place.
 
 import type { ReactNode } from "react";
 
@@ -13,16 +13,18 @@ export type SectionProps = {
 
 export function Section({ id, eyebrow, title, standfirst, tone = "paper", children }: SectionProps) {
   return (
-    <section id={id} className={`scroll-mt-20 ${tone === "surface" ? "bg-surface" : ""}`}>
+    <section id={id} className={`scroll-mt-24 ${tone === "surface" ? "bg-surface" : ""}`}>
       <div className="shell band-y">
         {eyebrow || title || standfirst ? (
-          <header className="mb-8 max-w-[62ch] md:mb-12">
-            {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
-            {title ? <h2 className="mt-3 text-title text-ink md:text-head">{title}</h2> : null}
-            {standfirst ? <p className="mt-4 text-lead leading-relaxed text-ink-2">{standfirst}</p> : null}
+          <header className="reveal mb-10 grid gap-4 md:mb-14 md:grid-cols-[1fr_1.1fr] md:items-end md:gap-12">
+            <div>
+              {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
+              {title ? <h2 className="mt-4 text-head text-ink">{title}</h2> : null}
+            </div>
+            {standfirst ? <p className="max-w-[56ch] text-lead leading-relaxed text-ink-2">{standfirst}</p> : null}
           </header>
         ) : null}
-        {children}
+        <div className="reveal">{children}</div>
       </div>
     </section>
   );

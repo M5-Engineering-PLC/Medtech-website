@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Montserrat, Nunito_Sans } from "next/font/google";
+import { Nunito_Sans, Plus_Jakarta_Sans } from "next/font/google";
 
 import { defaultDescription, pageMetadata, siteName, siteTitle, siteUrl } from "@/lib/seo";
 
 import "./globals.css";
 
-const display = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display-face", display: "swap" });
-const body = Nunito_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-body-face", display: "swap" });
+// Site Lab theme: Plus Jakarta Sans for display, Nunito Sans (optical size axis) for reading. Both variable.
+const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
+const body = Nunito_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-body-face", display: "swap" });
 
 const homeShare = pageMetadata({ description: defaultDescription, path: "/" });
 

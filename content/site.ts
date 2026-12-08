@@ -42,6 +42,8 @@ export const contact = {
     { label: "+254 725 385 688", href: "tel:+254725385688" },
   ],
   hours: "Monday to Friday, 8 am to 5 pm",
+  /** The same hours as data, Nairobi time, for the open-now pill. Weekdays 1 to 5 are Monday to Friday. */
+  openHours: { days: [1, 2, 3, 4, 5], opens: 8, closes: 17, timeZone: "Africa/Nairobi" },
   location: "Kenyatta University, Main Campus, Thika Road, Nairobi",
   mapHref: "https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Main+Campus",
 } as const;

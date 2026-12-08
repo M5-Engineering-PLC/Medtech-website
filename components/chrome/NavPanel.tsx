@@ -1,6 +1,6 @@
 "use client";
 
-// The phone menu. It unfolds from the bar; `inert` keeps the closed panel out of the tab order.
+// The phone menu: a sheet that unfolds under the island. `inert` keeps the closed sheet out of the tab order.
 
 import Link from "next/link";
 
@@ -8,38 +8,45 @@ import type { NavItem } from "@/content/types";
 
 export type NavPanelProps = {
   items: NavItem[];
+  cta: NavItem;
   open: boolean;
   currentFor: (href: string) => "page" | "true" | undefined;
   onNavigate: () => void;
 };
 
-export function NavPanel({ items, open, currentFor, onNavigate }: NavPanelProps) {
+export function NavPanel({ items, cta, open, currentFor, onNavigate }: NavPanelProps) {
   return (
     <nav
       id="mobile-nav"
       aria-label="Main"
       inert={!open}
       data-open={open}
-      className="invisible grid grid-rows-[0fr] border-t border-transparent bg-surface transition-[grid-template-rows,border-color,visibility] duration-(--motion-glide) ease-(--ease-glide) data-[open=true]:visible data-[open=true]:grid-rows-[1fr] data-[open=true]:border-line lg:hidden"
+      className="invisible mt-2 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-(--motion-glide) ease-(--ease-out-expo) data-[open=true]:visible data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 lg:hidden"
     >
       <div className="min-h-0 overflow-hidden">
-        <ul className="shell flex flex-col py-1">
-          {items.map((item) => {
-            const current = currentFor(item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={current}
-                  className={`block border-b border-line-soft py-3 text-lead ${current ? "font-bold text-green" : "text-ink-2 hover:text-green"}`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="nav-island rounded-(--radius-lg)! p-2">
+          <ul className="flex flex-col">
+            {items.map((item) => {
+              const current = currentFor(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={current}
+                    className={`flex min-h-12 items-center justify-between rounded-(--radius-sm) px-4 text-lead font-semibold transition-colors ${current ? "bg-green-wash text-green-deep" : "text-ink-2 hover:bg-raise"}`}
+                  >
+                    {item.label}
+                    <span aria-hidden="true" className="text-ink-3">→</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={cta.href} onClick={onNavigate} className="button button-green mt-2 w-full sm:hidden">
+            {cta.label}
+          </Link>
+        </div>
       </div>
     </nav>
   );

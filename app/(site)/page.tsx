@@ -7,6 +7,7 @@ import { HomeHero } from "@/components/sections/HomeHero";
 import { PartnerStrip } from "@/components/sections/PartnerStrip";
 import { Section } from "@/components/sections/Section";
 import { fellowship, homeHero, partners, partnersCopy } from "@/content/home";
+import { site } from "@/content/site";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,7 +17,7 @@ export default function HomePage() {
   const partnerList = partners.map((partner) => ({ ...partner, logo: available(partner.logo) }));
   return (
     <>
-      <HomeHero {...homeHero} image={available(homeHero.image)} />
+      <HomeHero {...homeHero} image={available(homeHero.image)} place={site.institution} />
 
       <Section id="fellowship">
         <FellowshipPanel

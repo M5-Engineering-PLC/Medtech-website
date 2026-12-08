@@ -1,8 +1,8 @@
-// The one footer every page shares, simplified after CDIE's: who we are, the pages, and how to reach us.
+// The one footer every page shares. Compact: the mark and pages on one line, every way to reach us on the next.
 /*
-  Work order 2026-12-04: the "Have questions?" block, the newsletter box with
-  its Turnstile, the repeated Programs and News columns and the top contact
-  strip are gone. Each detail appears once, here.
+  Work order 2026-12-04: each detail appears once, here. Design pass
+  2026-12-08: the footer was taller than a phone screen; it is now two rows
+  and a fine print line.
 */
 
 import Link from "next/link";
@@ -10,6 +10,7 @@ import Link from "next/link";
 import type { SocialId } from "@/content/site";
 import type { NavItem } from "@/content/types";
 
+import { OpenNow, type OpenHours } from "./OpenNow";
 import { SocialIcon } from "./SocialIcon";
 
 export type SiteFooterProps = {
@@ -18,6 +19,7 @@ export type SiteFooterProps = {
     email: string;
     phones: readonly { label: string; href: string }[];
     hours: string;
+    openHours: OpenHours;
     location: string;
     mapHref: string;
   };
@@ -26,70 +28,69 @@ export type SiteFooterProps = {
   socialAccounts: { id: SocialId; label: string; href: string }[];
 };
 
+const quiet = "text-surface/70 transition-colors hover:text-surface";
+
 export function SiteFooter({ items, contact, longName, institution, socialAccounts }: SiteFooterProps) {
   return (
-    <footer className="mt-16 bg-ink text-surface md:mt-24">
-      <div className="h-1 bg-[linear-gradient(90deg,var(--color-green)_0_50%,var(--color-blue)_50%_100%)]" />
-      <div className="shell grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-[1.3fr_.8fr_1fr] md:gap-10 md:py-16">
-        <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
-          <p className="font-display text-head font-extrabold leading-none tracking-tight">
+    <footer className="brand-panel relative mt-(--band-y) overflow-hidden text-surface">
+      <div aria-hidden="true" className="grid-texture absolute inset-0" />
+      <div className="shell relative">
+        <div className="flex flex-col gap-6 border-b border-surface/15 py-8 md:flex-row md:items-center md:justify-between">
+          <p className="font-display text-sub font-bold tracking-tight">
             Med<span className="text-green-live">Tech</span>
+            <span className="ml-3 text-fine font-medium text-surface/60">
+              {longName}, {institution}
+            </span>
           </p>
-          <p className="text-fine leading-relaxed text-surface/70">
-            {longName}
-            <br />
-            {institution}
-          </p>
-          <a href={contact.mapHref} target="_blank" rel="noreferrer" className="max-w-[28ch] text-fine text-surface/70 hover:text-surface">
-            {contact.location}
-            <span className="sr-only"> (opens in Google Maps in a new tab)</span>
-          </a>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-fine font-semibold">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={quiet}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="kicker mb-4 text-blue-wash!">Pages</p>
-          <ul className="flex flex-col gap-2.5">
-            {items.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-surface/75 hover:text-surface">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <p className="kicker mb-4 text-blue-wash!">Reach us</p>
-          <ul className="flex flex-col gap-2.5 text-surface/75">
+        <div className="flex flex-col gap-5 py-6 text-fine md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <li>
-              <a href={`mailto:${contact.email}`} className="break-all text-surface hover:text-green-wash">
+              <a href={`mailto:${contact.email}`} className={`break-all font-semibold ${quiet}`}>
                 {contact.email}
               </a>
             </li>
             {contact.phones.map((phone) => (
               <li key={phone.href}>
-                <a href={phone.href} className="text-surface hover:text-green-wash">
+                <a href={phone.href} className={quiet}>
                   {phone.label}
                 </a>
               </li>
             ))}
-            <li>{contact.hours}</li>
+            <li className="text-surface/70">
+              <OpenNow hours={contact.openHours} label={contact.hours} />
+            </li>
+            <li>
+              <a href={contact.mapHref} target="_blank" rel="noreferrer" className={quiet}>
+                {contact.location}
+                <span className="sr-only"> (opens in Google Maps in a new tab)</span>
+              </a>
+            </li>
           </ul>
-          <ul className="mt-6 flex flex-wrap gap-3" aria-label="Social media">
+          <ul className="flex gap-2" aria-label="Social media">
             {socialAccounts.map((account) => (
               <li key={account.id}>
-                <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="grid h-10 w-10 place-items-center rounded-full border border-surface/25 text-surface/75 transition hover:border-green-wash hover:text-green-wash">
+                <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="grid h-9 w-9 place-items-center rounded-full bg-surface/8 text-surface/75 transition hover:-translate-y-0.5 hover:bg-surface hover:text-green-deep">
                   <SocialIcon id={account.id} />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="border-t border-surface/15">
-        <p className="shell py-5 text-fine text-surface/55">
+        <p className="pb-6 text-micro text-surface/50">
           © {new Date().getFullYear()} {longName}, {institution}.
         </p>
       </div>

@@ -22,24 +22,26 @@ export type FellowshipPanelProps = {
 export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: FellowshipPanelProps) {
   return (
     <div className="container-card grid overflow-hidden md:grid-cols-[1.05fr_1fr]">
-      <div className="relative min-h-64 md:min-h-full">
-        <PhotoFrame photo={image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 h-full w-full" label="EAB" />
+      <div className="group relative min-h-72 overflow-hidden md:min-h-full">
+        <PhotoFrame photo={image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 h-full w-full motion-safe:transition-transform motion-safe:duration-1000 motion-safe:group-hover:scale-[1.03]" label="EAB" />
       </div>
-      <div className="flex flex-col justify-center gap-5 p-7 md:p-12">
+      <div className="flex flex-col justify-center gap-5 p-7 md:p-12 lg:p-14">
         <p className="kicker">{eyebrow}</p>
-        <h2 className="text-title text-ink md:text-head">{title}</h2>
+        <h2 className="text-head text-ink">{title}</h2>
         {body.map((paragraph) => (
           <p key={paragraph} className="leading-relaxed text-ink-2">
             {paragraph}
           </p>
         ))}
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href={apply.href} target="_blank" rel="noreferrer" className="button button-green text-center">
             {apply.label}
+            <span aria-hidden="true" className="arrow">↗</span>
             <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
           </a>
-          <Link href={site.href} className="button button-outline text-center">
+          <Link href={site.href} className="link-arrow">
             {site.label}
+            <span aria-hidden="true" className="arrow">→</span>
           </Link>
         </div>
       </div>
