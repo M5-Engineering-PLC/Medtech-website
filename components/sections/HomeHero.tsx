@@ -32,7 +32,7 @@ export function HomeHero({ title, standfirst, image, primary, secondary, place }
       <div className="shell home-hero-content flex flex-col justify-end md:justify-center">
         {place ? <p className="kicker mb-4 text-green-wash!">{place}</p> : null}
         <h1>{title}</h1>
-        <p className="hero-lead leading-relaxed text-surface/85">{standfirst}</p>
+        <p className="hero-lead leading-relaxed text-on-dark">{standfirst}</p>
         <div className="hero-actions flex flex-wrap">
           <Link href={primary.href} className="button button-green">
             {primary.label}
