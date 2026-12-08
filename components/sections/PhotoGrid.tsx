@@ -1,34 +1,83 @@
-// A simple grid of studio photographs, each resized by next/image for the screen it is on.
+"use client";
+
+/*
+  The studio gallery, after the Site Lab "Liquid modern" preset: a bento grid
+  whose captions rise on hover or focus, filter chips, and a lightbox. Each
+  photo is resized by next/image for the tile it fills. A filter change morphs
+  the grid with a view transition, only where motion is welcome.
+*/
 
 import Image from "next/image";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
+import { GalleryChips, type GalleryFilter } from "@/components/blocks/GalleryChips";
+import { Lightbox } from "@/components/blocks/Lightbox";
+import { tileShape, tileSizes } from "@/components/blocks/galleryLayout";
 import type { Photo } from "@/content/types";
 
+function countByFilter(photos: Photo[]) {
+  const counts: Partial<Record<GalleryFilter, number>> = { all: photos.length };
+  for (const { group } of photos) if (group) counts[group] = (counts[group] ?? 0) + 1;
+  return counts;
+}
+
+function withMotion(update: () => void) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || !document.startViewTransition) update();
+  else document.startViewTransition(() => flushSync(update));
+}
+
 export function PhotoGrid({ photos }: { photos: Photo[] }) {
+  const [filter, setFilter] = useState<GalleryFilter>("all");
+  const [open, setOpen] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+
   if (photos.length === 0) return null;
 
-  const hasLeadLayout = photos.length % 3 === 0;
+  const shown = filter === "all" ? photos : photos.filter((photo) => photo.group === filter);
+
+  const close = () => {
+    setOpen(null);
+    opener.current?.focus();
+  };
 
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-      {photos.map((photo, index) => {
-        const isLead = hasLeadLayout && index === 0;
+    <div className="gallery">
+      <GalleryChips counts={countByFilter(photos)} active={filter} onChange={(next) => withMotion(() => setFilter(next))} />
 
-        return (
-          <li
-            key={photo.src}
-            className={`relative aspect-[4/3] overflow-hidden rounded-card bg-green-wash${isLead ? " md:col-span-2 md:row-span-2 md:aspect-auto" : ""}`}
-          >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes={`auto, (min-width: 48rem) ${isLead ? "66vw" : "33vw"}, 50vw`}
-              className="object-cover"
-            />
-          </li>
-        );
-      })}
-    </ul>
+      <ul className="gallery-grid">
+        {shown.map((photo, index) => {
+          const shape = tileShape(index, shown.length);
+
+          return (
+            <li
+              key={photo.src}
+              className="gallery-item"
+              data-desk={shape.desk}
+              data-phone={shape.phoneWide ? "wide" : undefined}
+              style={{ viewTransitionName: `gallery-${photos.indexOf(photo)}` }}
+            >
+              <button
+                type="button"
+                className="gallery-tile"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  opener.current = event.currentTarget;
+                  setOpen(index);
+                }}
+              >
+                <Image src={photo.src} alt={photo.alt} fill sizes={tileSizes(shape)} className="object-cover" />
+                <span className="gallery-caption" aria-hidden="true">
+                  {photo.alt}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <Lightbox photos={shown} index={open} onIndex={setOpen} onClose={close} />
+    </div>
   );
 }

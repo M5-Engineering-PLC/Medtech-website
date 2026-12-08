@@ -2,8 +2,11 @@
 
 export type NavItem = { label: string; href: string };
 
+/** What a gallery photograph shows, for the filter chips. */
+export type PhotoGroup = "spaces" | "making" | "people";
+
 /** A photograph. `src` is a path under public/. It renders only if the file exists. */
-export type Photo = { src: string; alt: string };
+export type Photo = { src: string; alt: string; group?: PhotoGroup };
 
 export type Partner = { id: string; name: string; href: string; logo?: Photo };
 
