@@ -16,24 +16,25 @@ const initials = (name: string) =>
 
 export function TeamGrid({ people }: { people: Person[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
       {people.map((person) => (
-        <li key={person.id} className="overflow-hidden rounded-card border border-line-soft bg-surface">
-          <div className="relative aspect-[4/5] bg-green-wash">
+        <li key={person.id} className="team-card">
+          <div className="relative aspect-[4/5] overflow-hidden bg-green-wash">
             {person.portrait ? (
-              <Image src={person.portrait.src} alt={person.portrait.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-top" />
+              <Image src={person.portrait.src} alt={person.portrait.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="portrait object-cover object-top" />
             ) : (
-              <span aria-hidden="true" className="brand-panel absolute inset-0 grid place-items-center font-display text-[3.5rem] font-extrabold text-surface/90">
+              <span aria-hidden="true" className="brand-panel team-initials portrait absolute inset-0 grid place-items-center">
                 {initials(person.name)}
               </span>
             )}
           </div>
-          <div className="p-4 md:p-5">
+          <div className="team-meta">
             <h3 className="text-lead font-bold text-ink">{person.name}</h3>
-            <p className="mt-1 text-fine text-ink-3">{person.role}</p>
+            <p className="text-fine leading-snug text-ink-3">{person.role}</p>
             {person.linkedin ? (
-              <a href={person.linkedin} target="_blank" rel="noreferrer" className="mt-2 inline-block text-fine font-bold text-blue hover:text-blue-live">
+              <a href={person.linkedin} target="_blank" rel="noreferrer" className="link-arrow">
                 LinkedIn<span className="sr-only"> profile of {person.name} (opens in a new tab)</span>
+                <span className="arrow" aria-hidden="true">↗</span>
               </a>
             ) : null}
           </div>

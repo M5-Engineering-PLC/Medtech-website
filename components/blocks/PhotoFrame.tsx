@@ -17,7 +17,7 @@ export function PhotoFrame({ photo, sizes, priority = false, className = "", lab
     return (
       <div className={`brand-panel ${className}`} aria-hidden="true">
         {label ? (
-          <span className="absolute bottom-4 left-5 font-display text-[4.5rem] font-extrabold leading-none text-surface/12">{label}</span>
+          <span className="photo-label">{label}</span>
         ) : null}
       </div>
     );
