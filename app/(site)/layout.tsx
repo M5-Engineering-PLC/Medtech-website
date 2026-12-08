@@ -13,14 +13,18 @@ import { studioVisit } from "@/content/studio";
 import { commandCopy, navCopy, openHoursCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 
-// Every palette entry points at a live page or a working contact link. No entry is invented copy.
+/*
+  Every palette entry points at a live page or a working contact link. No entry
+  is invented copy. Only the general enquiry shows before a visitor types; the
+  specific topics wait for a query that matches them.
+*/
 const commands: Command[] = [
   { label: commandCopy.home, href: "/", group: commandCopy.groups.page },
   ...nav.map((item) => ({ label: item.label, href: item.href, group: commandCopy.groups.page })),
   { label: studioVisit.action.label, href: studioVisit.action.href, group: commandCopy.groups.action },
   ...topics
     .filter((topic) => topic.id !== "facilities")
-    .map((topic) => ({ label: commandCopy.enquiryPrefix + topic.label, href: `/contact?topic=${topic.id}`, group: commandCopy.groups.enquiry })),
+    .map((topic) => ({ label: commandCopy.enquiryPrefix + topic.label, href: `/contact?topic=${topic.id}`, group: commandCopy.groups.enquiry, searchOnly: topic.id !== "general" })),
   { label: commandCopy.emailPrefix + contact.email, href: `mailto:${contact.email}`, group: commandCopy.groups.contact },
   ...contact.phones.map((phone) => ({ label: commandCopy.phonePrefix + phone.label, href: phone.href, group: commandCopy.groups.contact })),
 ];

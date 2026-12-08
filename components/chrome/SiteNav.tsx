@@ -120,7 +120,7 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
 
             <div className="flex items-center gap-1.5">
               <CommandPalette commands={commands} copy={palette} />
-              <Link href={cta.href} className="button button-green hidden min-h-10! px-4! text-nav sm:inline-flex">
+              <Link href={cta.href} className="button button-green hidden px-4! text-nav sm:inline-flex">
                 {cta.label}
               </Link>
               <button
@@ -129,7 +129,7 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
                 aria-controls="mobile-nav"
-                className="grid h-10 w-10 place-items-center rounded-full bg-ink text-surface transition-transform active:scale-95 lg:hidden"
+                className="grid size-hit place-items-center rounded-(--radius-sm) bg-ink text-surface lg:hidden"
               >
                 <MenuIcon open={open} />
                 <span className="sr-only">{open ? copy.closeMenu : copy.openMenu}</span>

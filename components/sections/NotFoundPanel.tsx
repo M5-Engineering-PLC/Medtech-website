@@ -6,7 +6,7 @@ export function NotFoundPanel({ eyebrow, title, action }: { eyebrow: string; tit
   return (
     <main className="notfound shell grid place-items-stretch content-center py-10 md:py-16">
       <div className="notfound-card brand-panel flex flex-col items-start gap-6 p-8 md:p-16">
-        <div aria-hidden="true" className="grid-texture absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10" />
         <p className="kicker">{eyebrow}</p>
         <h1>{title}</h1>
         <Link href={action.href} className="button button-light mt-2">

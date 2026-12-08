@@ -59,7 +59,7 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {values.map((value, index) => (
-          <li key={value.id} className={`value-item reveal ${TONES[index % TONES.length].text}`}>
+          <li key={value.id} className={`value-item ${TONES[index % TONES.length].text}`}>
             <p className="font-display text-lead font-bold">{value.name}</p>
             <p className="mt-1 text-ink-2">{value.line}</p>
           </li>

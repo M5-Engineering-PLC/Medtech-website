@@ -11,7 +11,7 @@ type Details = {
 export function ContactDetails({ details }: { details: Details }) {
   return (
     <aside className="contact-panel brand-panel flex flex-col gap-5 p-7 md:p-9">
-      <div aria-hidden="true" className="grid-texture absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="blueprint-grid grid-under-text absolute inset-0 -z-10" />
       <div className="contact-row">
         <p className="kicker">Visit</p>
         <a href={details.mapHref} target="_blank" rel="noreferrer" className="contact-link">

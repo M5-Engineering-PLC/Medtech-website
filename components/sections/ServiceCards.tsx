@@ -10,13 +10,13 @@ export function ServiceCards({ items }: { items: ServiceCard[] }) {
     <div className="container-card p-3 md:p-5">
       <ul className="grid gap-3 md:grid-cols-3 md:gap-5">
         {items.map((item, index) => (
-          <li key={item.id} className="service-card card-hit group isolate flex flex-col justify-end overflow-hidden">
+          <li key={item.id} className="service-card card-hit registration group isolate flex flex-col justify-end overflow-hidden">
             <PhotoFrame
               photo={item.image}
               sizes="(max-width: 768px) 100vw, 33vw"
-              className="zoom-media absolute inset-0 -z-20 h-full w-full"
-              label={String(index + 1).padStart(2, "0")}
+              className="absolute inset-0 -z-20 h-full w-full"
             />
+            <span aria-hidden="true" className="fig-label">{String(index + 1).padStart(2, "0")}</span>
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/35 to-transparent" />
             <div className="p-6 md:p-7">
               <h3 className="text-title font-extrabold">{item.title}</h3>

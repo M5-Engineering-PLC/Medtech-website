@@ -2,8 +2,9 @@
 /*
   Work order 2026-12-04: "We require this hero section to load much faster."
   Design pass 2026-12-08: the photograph runs under the floating island nav,
-  the title uses the Site Lab display face at the hero size, and the second
-  action is a glass button so the first one leads.
+  framed by registration marks with a blueprint grid in the shaded band. The
+  second action is a hairline outline so the first one leads. On narrow
+  phones both actions share one row inside the first screen.
 */
 
 import Link from "next/link";
@@ -22,21 +23,22 @@ export type HomeHeroProps = {
 
 export function HomeHero({ title, standfirst, image, primary, secondary, place }: HomeHeroProps) {
   return (
-    <section className="pull-under-nav relative isolate overflow-hidden bg-green-deep text-surface">
+    <section className="pull-under-nav registration hero-frame relative isolate overflow-hidden bg-green-deep text-surface">
       <div className="absolute inset-0 -z-10">
-        <PhotoFrame photo={image} sizes="100vw" priority className="absolute inset-0 h-full w-full scale-[1.02]" />
+        <PhotoFrame photo={image} sizes="100vw" priority className="absolute inset-0 h-full w-full" />
         <div className="hero-shade absolute inset-0" />
+        <div aria-hidden="true" className="blueprint-grid hero-grid absolute inset-0" />
       </div>
       <div className="shell home-hero-content flex flex-col justify-end md:justify-center">
-        {place ? <p className="kicker mb-5 text-green-wash!">{place}</p> : null}
+        {place ? <p className="kicker mb-4 text-green-wash!">{place}</p> : null}
         <h1>{title}</h1>
-        <p className="mt-6 text-lead leading-relaxed text-surface/85">{standfirst}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
+        <p className="hero-lead leading-relaxed text-surface/85">{standfirst}</p>
+        <div className="hero-actions flex flex-wrap">
           <Link href={primary.href} className="button button-green">
             {primary.label}
             <span aria-hidden="true" className="arrow">→</span>
           </Link>
-          <Link href={secondary.href} className="button button-glass">
+          <Link href={secondary.href} className="button button-line-light">
             {secondary.label}
           </Link>
         </div>

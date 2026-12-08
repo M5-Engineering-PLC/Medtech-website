@@ -22,8 +22,8 @@ export type FellowshipPanelProps = {
 export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: FellowshipPanelProps) {
   return (
     <div className="container-card grid overflow-hidden md:grid-cols-[1.05fr_1fr]">
-      <div className="group relative min-h-72 overflow-hidden md:min-h-full">
-        <PhotoFrame photo={image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 h-full w-full motion-safe:transition-transform motion-safe:duration-1000 motion-safe:group-hover:scale-[1.03]" label="EAB" />
+      <div className="registration relative min-h-72 overflow-hidden md:min-h-full">
+        <PhotoFrame photo={image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 h-full w-full" label="EAB" />
       </div>
       <div className="flex flex-col justify-center gap-5 p-7 md:p-12 lg:p-14">
         <p className="kicker">{eyebrow}</p>

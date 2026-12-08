@@ -5,7 +5,7 @@ export type PageHeroProps = { eyebrow: string; title: string; standfirst?: strin
 export function PageHero({ eyebrow, title, standfirst }: PageHeroProps) {
   return (
     <section className="brand-panel pull-under-nav relative isolate overflow-hidden text-surface">
-      <div aria-hidden="true" className="grid-texture absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="blueprint-grid absolute inset-0 -z-10" />
       <div className="shell page-hero-content">
         <p className="kicker text-green-wash!">{eyebrow}</p>
         <h1 className="mt-4 max-w-[20ch] text-head font-extrabold md:text-[clamp(2.5rem,1.6rem+3vw,4rem)]">{title}</h1>

@@ -3,7 +3,9 @@
 /*
   Search palette, from the Site Lab preset. Ctrl K or Cmd K opens it from any
   page; the search button opens it by touch. A native <dialog> gives focus
-  trapping and Escape for free. Arrow keys move, Enter goes.
+  trapping and Escape for free. Arrow keys move, Enter goes. With an empty
+  query it lists only the commands that suit any visit; a `searchOnly`
+  command waits until the query matches it.
 */
 
 import { useRouter } from "next/navigation";
@@ -11,7 +13,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import type { paletteCopy } from "@/content/ui";
 
-export type Command = { label: string; href: string; group: string };
+export type Command = { label: string; href: string; group: string; searchOnly?: boolean };
 
 export function CommandPalette({ commands, copy }: { commands: Command[]; copy: typeof paletteCopy }) {
   const router = useRouter();
@@ -22,7 +24,10 @@ export function CommandPalette({ commands, copy }: { commands: Command[]; copy: 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
-  const matches = commands.filter((command) => command.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const term = query.trim().toLowerCase();
+  const matches = commands.filter((command) =>
+    term ? command.label.toLowerCase().includes(term) : !command.searchOnly,
+  );
 
   const show = () => {
     setQuery("");
@@ -69,7 +74,7 @@ export function CommandPalette({ commands, copy }: { commands: Command[]; copy: 
 
   return (
     <>
-      <button type="button" onClick={show} className="group flex h-10 items-center gap-2 rounded-full px-3 text-ink-2 transition-colors hover:bg-green-wash hover:text-green-deep">
+      <button type="button" onClick={show} className="flex h-hit min-w-hit items-center justify-center gap-2 rounded-(--radius-sm) px-3 text-ink-2 transition-colors hover:bg-green-wash hover:text-green-deep">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
@@ -114,7 +119,7 @@ export function CommandPalette({ commands, copy }: { commands: Command[]; copy: 
               aria-selected={index === active}
               onMouseMove={() => setActive(index)}
               onClick={() => go(command)}
-              className="flex cursor-pointer items-center justify-between gap-4 rounded-(--radius-sm) px-4 py-3 aria-selected:bg-green-wash aria-selected:text-green-deep"
+              className="flex cursor-pointer items-center justify-between gap-4 rounded-(--radius-sm) px-4 py-3 leading-6 aria-selected:bg-green-wash aria-selected:text-green-deep"
             >
               <span className="font-semibold">{command.label}</span>
               <span className="shrink-0 text-fine text-ink-3">{command.group}</span>

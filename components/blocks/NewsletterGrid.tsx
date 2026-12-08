@@ -13,7 +13,7 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
         <li key={post.id} className="card-hit group flex flex-col overflow-hidden rounded-lg border border-line-soft bg-surface shadow-1">
           <div className="relative aspect-[16/10] overflow-hidden bg-green-wash">
             {post.image ? (
-              <Image src={post.image.src} alt={post.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="zoom-media object-cover" />
+              <Image src={post.image.src} alt={post.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
             ) : (
               <span aria-hidden="true" className="brand-panel absolute inset-0" />
             )}

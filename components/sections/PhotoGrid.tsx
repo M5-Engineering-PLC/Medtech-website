@@ -1,8 +1,9 @@
 "use client";
 
 /*
-  The studio gallery, after the Site Lab "Liquid modern" preset: a bento grid
-  whose captions rise on hover or focus, filter chips, and a lightbox. Each
+  The studio gallery: a grid of numbered figures whose captions show on hover
+  or focus, filter chips, and a lightbox. A figure keeps its number when a
+  filter hides its neighbours. Each
   photo is resized by next/image for the tile it fills. A filter change morphs
   the grid with a view transition, only where motion is welcome.
 */
@@ -69,6 +70,9 @@ export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof gall
                 }}
               >
                 <Image src={photo.src} alt={photo.alt} fill sizes={tileSizes(shape)} className="object-cover" />
+                <span className="fig-label" aria-hidden="true">
+                  {copy.figure} {String(photos.indexOf(photo) + 1).padStart(2, "0")}
+                </span>
                 <span className="gallery-caption" aria-hidden="true">
                   {photo.alt}
                 </span>

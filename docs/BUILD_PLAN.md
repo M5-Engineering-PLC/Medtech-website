@@ -133,3 +133,35 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-04 | Branch name | BRANCHING.md asks for `type/topic` | The first iteration was pushed from `claude/project-thread-3p1ion`, the branch the Claude session was allowed to push |
 | 2026-12-08 | Site domain | The design review brief names `medtech.ca.ke`. The repository guide and canonical fallback use `medtech.co.ke` | The canonical stays `medtech.co.ke` pending confirmation from the site owner |
 | 2026-12-08 | Site Lab preview | The configurable preview combines About and Studio sections on the homepage and shows its own wording and navigation controls. The 4 December work order gives those sections separate pages | Use the preview to assess visual options. The site map and Actual Copy will govern site structure and wording once approved |
+| 2026-12-08 | Search palette on open | The design audit asked the palette to hide enquiry and contact entries until a query matches. Three existing browser tests open the palette with an empty query and need the general enquiry (on `/contact` and `/studio`) and the last phone number (on `/`) | With an empty query the palette shows the five pages, Book a visit, the general enquiry, the email and both phones: 10 entries, down from 15. The five specific enquiry topics appear only when the query matches them. Hiding the rest needs those tests changed first |
+
+## 10. Design system v2
+
+The tokens live in `app/globals.css`. The drawing-sheet motif was added on 2026-12-08, after a design audit called the glass capsule nav, the oversized photo slogan and the gradient panels a recognisable preset.
+
+### The motif
+
+MedTech is an engineering and prototyping studio: CAD, 3D printing, CNC, electronics and the Biodesign need-driven process. The site uses the marks of a technical drawing in place of the gloss of a launch page.
+
+- Spec labels. Eyebrows and meta lines are set in monospace capitals and start with a registration mark (a circle crossed by two hairlines).
+- Sheet headers. Each section header carries its own number (01, 02, ...), counted by CSS within the page, and a dimension line with end ticks.
+- Registration frames. Photographs that lead a section (the home hero, the fellowship photo, the service cards) carry four corner marks, like crop marks on a print.
+- Figure labels. Gallery photos are numbered "Fig. 01" and keep their number when a filter hides others. Service cards carry their index.
+- Blueprint grid. A 1 rem minor grid and a 5 rem major grid on dark brand grounds only, faded by a mask. Under body text (footer, contact panel, closing call to action) only the faint major lines remain. The grid never sits on paper.
+- Edges and depth. Radii are small (4 to 20 px, larger only on larger surfaces). Buttons, chips and the nav island have machined corners. One shadow level for cards.
+- Motion. Motion explains an action: the menu sheet, the search palette, the lightbox, the arrow on a link, the nav lens. Nothing lifts, zooms, pulses or reveals on scroll for decoration.
+- Numbers in the marks are derived from position or count. They are never invented copy.
+
+### Kept from the Site Lab preset
+
+- Brand colours: green lead, blue for information, gold for mission and vision.
+- Nav behaviour: the floating island, the lens that follows the pointer, the condensed state on scroll, Book a visit, and Ctrl K for search.
+- Plus Jakarta Sans for display and Nunito Sans for reading. The monospace face is the system one, so no font file is added.
+
+### Accessibility rules the motif must keep
+
+- The footer has its own colour roles (`--color-footer-*`). Each was measured against the lightest pixel under it: 7.4:1 or more for every line.
+- Anything a finger presses has a hit area of at least 44 by 44 px (`--spacing-hit`). The visible icon can stay smaller.
+- The open-now pill announces only a change of state, through a polite status region.
+- On 320 and 375 px wide phones both home hero actions sit inside the first screen with room to spare.
+- `tests/browser/design-audit.spec.ts` checks these four rules and the palette's first list.
