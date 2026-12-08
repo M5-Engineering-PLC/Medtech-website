@@ -129,7 +129,7 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
                 aria-controls="mobile-nav"
-                className="grid size-hit place-items-center rounded-(--radius-sm) bg-ink text-surface lg:hidden"
+                className="grid size-hit place-items-center rounded-(--radius-sm) bg-control-strong text-on-control-strong lg:hidden"
               >
                 <MenuIcon open={open} />
                 <span className="sr-only">{open ? copy.closeMenu : copy.openMenu}</span>
