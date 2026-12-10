@@ -6,6 +6,7 @@ import { FellowshipPanel } from "@/components/sections/FellowshipPanel";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { PartnerStrip } from "@/components/sections/PartnerStrip";
 import { Section } from "@/components/sections/Section";
+import { heroDesign } from "@/content/design";
 import { fellowship, homeHero, partners, partnersCopy } from "@/content/home";
 import { site } from "@/content/site";
 import { heroSlidesCopy } from "@/content/ui";
@@ -23,6 +24,8 @@ export default function HomePage() {
         slides={homeHero.slides.map(available).filter((photo) => photo !== undefined)}
         place={site.institution}
         slideCopy={heroSlidesCopy}
+        glass={heroDesign.glass}
+        parallax={heroDesign.parallax}
       />
 
       <Section id="fellowship">

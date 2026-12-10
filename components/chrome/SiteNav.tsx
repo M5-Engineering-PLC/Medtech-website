@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import type { NavItem, Photo } from "@/content/types";
 import type { navCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
@@ -10,6 +10,7 @@ import type { navCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 import { CommandPalette, type Command } from "./CommandPalette";
 import { MenuIcon } from "./MenuIcon";
 import { NavPanel } from "./NavPanel";
+import { useNavScroll } from "./useNavScroll";
 import { Wordmark } from "./Wordmark";
 
 export type SiteNavProps = {
@@ -17,24 +18,29 @@ export type SiteNavProps = {
   name: string;
   institution: string;
   logo?: Photo;
+  mark?: Photo;
   cta: NavItem;
   commands: Command[];
   copy: typeof navCopy;
   palette: typeof paletteCopy;
   wordmark: typeof wordmarkCopy;
+  /** Revamp config `navTone`: the island's glass tone. */
+  tone?: "light" | "dark";
+  /** Revamp config `navOpen`: the open-now pill, shown on wide screens. */
+  status?: ReactNode;
 };
 
 type Lens = { left: number; width: number; shown: boolean };
 
-export function SiteNav({ items, name, institution, logo, cta, commands, copy, palette, wordmark }: SiteNavProps) {
+export function SiteNav({ items, name, institution, logo, mark, cta, commands, copy, palette, wordmark, tone, status }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [condensed, setCondensed] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>({ left: 0, width: 0, shown: false });
   const toggle = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
   const links = useRef(new Map<string, HTMLAnchorElement>());
+  const condensed = useNavScroll(bar);
 
   const currentFor = (href: string) => {
     if (pathname === href) return "page";
@@ -60,13 +66,6 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
   }, [hovered, currentHref]);
 
   useEffect(() => {
-    const onScroll = () => setCondensed(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog:modal")) return;
@@ -89,12 +88,12 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
   }, [open]);
 
   return (
-    <header ref={bar} data-condensed={condensed} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
+    <header ref={bar} data-condensed={condensed} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
       <div className="shell">
         <div className="nav-island mx-auto">
           <div className="nav-island-inner flex items-center justify-between gap-3 py-1.5 pl-2 pr-1.5 transition-[padding] duration-(--motion-glide)">
             <Link href="/" aria-label={copy.home} className="shrink-0 rounded-full px-1.5">
-              <Wordmark name={name} institution={institution} logo={logo} copy={wordmark} />
+              <Wordmark name={name} institution={institution} logo={logo} mark={mark} copy={wordmark} />
             </Link>
 
             <nav aria-label={copy.label} className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
@@ -119,6 +118,7 @@ export function SiteNav({ items, name, institution, logo, cta, commands, copy, p
             </nav>
 
             <div className="flex items-center gap-1.5">
+              {status ? <span className="hidden items-center pr-1 text-fine text-fg-muted xl:inline-flex">{status}</span> : null}
               <CommandPalette commands={commands} copy={palette} />
               <Link href={cta.href} className="button button-green hidden px-4! text-nav sm:inline-flex">
                 {cta.label}

@@ -7,6 +7,7 @@ import { FacilityList } from "@/components/sections/FacilityList";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoGrid } from "@/components/sections/PhotoGrid";
 import { Section } from "@/components/sections/Section";
+import { galleryDesign } from "@/content/design";
 import { facilities, studioHero, studioPhotos, studioVisit } from "@/content/studio";
 import { galleryCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
@@ -19,7 +20,7 @@ export default function StudioPage() {
     <>
       <PageHero {...studioHero} />
       <Section>
-        <PhotoGrid photos={studioPhotos.flatMap((photo) => available(photo) ?? [])} copy={galleryCopy} />
+        <PhotoGrid photos={studioPhotos.flatMap((photo) => available(photo) ?? [])} copy={galleryCopy} design={galleryDesign} />
       </Section>
       <Section tone="surface">
         <FacilityList items={facilities} />

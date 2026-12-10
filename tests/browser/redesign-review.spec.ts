@@ -125,7 +125,7 @@ test("the first backdrop tap after a clickless swipe closes the lightbox", async
   const touch = { pointerId: 2, pointerType: "touch", isPrimary: true };
   await backdrop.dispatchEvent("pointerdown", { ...touch, clientX: 350 });
   await backdrop.dispatchEvent("pointerup", { ...touch, clientX: 160 });
-  const nextPhoto = page.getByRole("dialog", { name: "Workbenches and machines in the prototyping space" });
+  const nextPhoto = page.getByRole("dialog", { name: "Workstations and storage shelves ready for design sessions" });
   await expect(nextPhoto).toBeVisible();
 
   await nextPhoto.locator(".lightbox-bar").click();

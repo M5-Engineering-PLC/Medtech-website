@@ -4,6 +4,10 @@
   The single token declaration. No hex value, font stack or spacing number
   belongs anywhere else (AGENTS.md).
 
+  Visual revamp, 2026-12-10: the values of content/design.ts are mirrored in
+  the "Design config" block below (glass, radius, gallery gap, dark mode,
+  calm motion). Plus Jakarta Sans is now the one face, for display and body.
+
   Design system v2, 2026-12-08. Direction taken from the MedTech Site Lab,
   preset "Liquid modern (recommended)": light mode, green lead colour,
   Plus Jakarta Sans display face, 22 px corner radius, full motion with a
@@ -20,7 +24,7 @@
 
 @theme static {
   --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-body-face), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-display-face), "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* 1. Primitives */
@@ -116,15 +120,16 @@
   --spacing-cta-copy: 52ch;
 
   /*
-    3c. Radius scale. Tightened from the Site Lab's 22 px for the drawing-sheet
-    motif: machined edges, small radii, larger only on larger surfaces.
+    3c. Radius scale. The revamp config sets radius 22 (content/design.ts):
+    cards, the nav island, the hero glass and gallery tiles use it. Chips,
+    keys and small controls keep the smaller steps.
   */
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-card: var(--radius-md);
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.375rem;
+  --radius-card: var(--radius-xl);
 
   /* 3c'. The smallest hit area for anything a finger presses. */
   --spacing-hit: 2.75rem;
@@ -1762,5 +1767,279 @@
 
   .splash {
     display: none;
+  }
+}
+
+/*
+  Design config, visual revamp 2026-12-10. The numbers mirror content/design.ts
+  and tests/design-config.test.mjs keeps the two in step.
+
+  The glass recipe reads the config this way:
+  - blur 18 and sat 180: backdrop-filter blur(18px) saturate(180%).
+  - tint 32: how much of the scene behind shows through the fill. The fill is
+    the glass ground at 100% minus 32%, which keeps text on the glass at AA.
+  - edge 60: the hairline edge is the edge colour at 60% strength.
+  - specular true: a one-pixel highlight along the top edge.
+  - refract false: no displacement filter.
+*/
+:root {
+  --glass-blur: 18px;
+  --glass-sat: 180%;
+  --glass-tint: 32%;
+  --glass-edge: 60%;
+  --gallery-gap: 9px;
+  --dock-h: 4.5rem;
+  --glass-fill: calc(100% - var(--glass-tint));
+  --glass-ground-light: #ffffff;
+  --glass-ground-dark: #0b1e17;
+  --glass-edge-light: #ffffff;
+  --glass-edge-dark: #88d1ad;
+  --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  --blob-green: rgb(18 137 92 / 0.34);
+  --blob-blue: rgb(44 104 196 / 0.26);
+  --blob-gold: rgb(217 173 60 / 0.12);
+}
+
+/*
+  Light glass keeps light text roles even when the page is dark. Custom
+  properties resolve light-dark() where they are declared, so the light values
+  are declared again here.
+*/
+.glass-light,
+.site-nav[data-tone="light"] .nav-island {
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-ink-2);
+  --color-fg-subtle: var(--color-ink-3);
+  --color-bg-raised: var(--color-surface);
+  --color-bg-muted: var(--color-raise);
+  --color-accent: var(--color-green);
+  --color-accent-hover: color-mix(in srgb, var(--color-green-live) 70%, var(--color-green));
+  --color-accent-strong: var(--color-green-deep);
+  --color-accent-quiet: var(--color-green-wash);
+  --color-border: var(--color-line);
+  --color-border-soft: var(--color-line-soft);
+  --color-on-accent: var(--color-surface);
+  --color-control-strong: var(--color-ink);
+  --color-on-control-strong: var(--color-surface);
+  --color-focus: var(--color-ink);
+  --color-focus-inner: var(--color-surface);
+}
+
+@layer components {
+  .glass-light,
+  .glass-dark {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    box-shadow: var(--glass-specular), var(--shadow-2);
+  }
+
+  .glass-light {
+    color-scheme: light;
+    border: 1px solid color-mix(in srgb, var(--glass-edge-light) var(--glass-edge), transparent);
+    background: color-mix(in srgb, var(--glass-ground-light) var(--glass-fill), transparent);
+    color: var(--color-fg);
+  }
+
+  .glass-dark {
+    border: 1px solid color-mix(in srgb, var(--glass-edge-dark) calc(var(--glass-edge) / 2), transparent);
+    background: color-mix(in srgb, var(--glass-ground-dark) var(--glass-fill), transparent);
+  }
+
+  /* navTone light: the island and its phone sheet are light glass, whatever the page mode. */
+  .site-nav[data-tone="light"] .nav-island,
+  .site-nav[data-tone="light"] .nav-island[data-glass] {
+    color-scheme: light;
+    border: 1px solid color-mix(in srgb, var(--glass-edge-light) var(--glass-edge), transparent);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--glass-ground-light) var(--glass-fill), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    box-shadow: var(--glass-specular), var(--shadow-1);
+    color: var(--color-fg);
+  }
+
+  .site-nav[data-tone="light"][data-condensed="true"] .nav-island {
+    background: color-mix(in srgb, var(--glass-ground-light) calc(var(--glass-fill) + 16%), transparent);
+    box-shadow: var(--glass-specular), var(--shadow-2);
+  }
+
+  /* blobs true: soft colour fields behind the page. Still, by design (motion calm). */
+  .backdrop-blobs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 32rem at 8% 12%, var(--blob-green), transparent 70%),
+      radial-gradient(36rem 30rem at 92% 38%, var(--blob-blue), transparent 70%),
+      radial-gradient(30rem 26rem at 40% 96%, var(--blob-gold), transparent 70%);
+  }
+
+  /* heroGlass true: the hero copy sits on a dark glass panel over the bleed photograph. */
+  .hero-glass {
+    max-width: 44rem;
+    padding: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+    border-radius: var(--radius-xl);
+  }
+
+  .hero-glass .hero-actions {
+    margin-top: 1.75rem;
+  }
+
+  @media (width < 26rem) {
+    .hero-glass {
+      padding: 1rem;
+    }
+
+    .hero-glass .hero-actions {
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* parallax true: the photograph drifts slower than the page. Only where motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero-parallax .hero-slide {
+        animation: hero-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
+      }
+    }
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: translateY(0) scale(1.06);
+    }
+
+    to {
+      transform: translateY(8%) scale(1.06);
+    }
+  }
+
+  /* galLayout film: one row of frames that scrolls sideways and snaps, 9 px apart. */
+  .gallery[data-layout="film"] .gallery-grid {
+    display: flex;
+    gap: var(--gallery-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    padding-block: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .gallery[data-layout="film"] .gallery-item {
+    flex: 0 0 min(82vw, 34rem);
+    aspect-ratio: 3 / 2;
+    scroll-snap-align: start;
+  }
+
+  /* galHover tilt: a slight lean towards the visitor on hover or focus. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gallery[data-hover="tilt"] .gallery-item {
+      perspective: 60rem;
+    }
+
+    .gallery[data-hover="tilt"] .gallery-tile {
+      transition: transform var(--motion-glide) var(--ease-glide), box-shadow var(--motion-glide);
+    }
+
+    .gallery[data-hover="tilt"] .gallery-tile:hover,
+    .gallery[data-hover="tilt"] .gallery-tile:focus-visible {
+      transform: rotateX(3deg) rotateY(-4deg);
+      box-shadow: var(--shadow-3);
+    }
+  }
+
+  /* mobileNav dock: the pages in a glass bar along the bottom of a phone screen. */
+  .mobile-dock {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    border-radius: var(--radius-xl);
+  }
+
+  .dock-link {
+    display: grid;
+    place-items: center;
+    gap: 0.125rem;
+    min-height: 3.25rem;
+    padding-inline: 0.25rem;
+    border-radius: var(--radius-md);
+    font-size: var(--text-micro);
+    font-weight: 700;
+    color: var(--color-fg-muted);
+  }
+
+  .dock-link[aria-current] {
+    background: var(--color-accent-quiet);
+    color: var(--color-accent-strong);
+  }
+
+  .dock-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+  }
+
+  .dock-link[aria-current] .dock-dot {
+    opacity: 1;
+  }
+
+  /* The phone sheet has the same pages and Book a visit, so the dock steps aside while it is open. */
+  body:has(#mobile-nav[data-open="true"]) .mobile-dock {
+    display: none;
+  }
+
+  @media (width < 64rem) {
+    body:has(.mobile-dock) {
+      padding-bottom: calc(var(--dock-h) + 0.75rem);
+    }
+  }
+
+  /*
+    Logo spin: the round mark turns in place as the page scrolls. It does not
+    move across the page. Where scroll timelines are missing, SiteNav sets
+    --logo-turn from the scroll position instead.
+  */
+  .logo-spin {
+    transform: rotate(var(--logo-turn, 0deg));
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .logo-spin {
+        animation: logo-turn linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes logo-turn {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(720deg);
+    }
+  }
+
+  /* motion calm: springs settle without overshoot. */
+  :root[data-motion="calm"] {
+    --ease-spring: var(--ease-out-expo);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-spin {
+    animation: none !important;
+    transform: none !important;
   }
 }
