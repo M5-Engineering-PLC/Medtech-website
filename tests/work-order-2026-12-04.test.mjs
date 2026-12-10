@@ -115,3 +115,13 @@ test("only the hero image gets priority", () => {
     assert.doesNotMatch(read(file), /\bpriority\b(?!\?)(?=[\s=}])/, file);
   }
 });
+
+test("the home hero slider paints one photograph first", () => {
+  const home = read(path.join("content", "home.ts"));
+  assert.match(home, /slides:\s*\[/);
+  const hero = read(path.join("components", "sections", "HomeHero.tsx"));
+  assert.match(hero, /first=\{<PhotoFrame photo=\{slides\[0\]\}[^}]*priority/);
+  const slider = read(path.join("components", "sections", "HeroSlides.tsx"));
+  assert.match(slider, /\{ready\s*\?\s*rest\.map/, "later slides mount only once the page is idle");
+  assert.match(slider, /prefers-reduced-motion: reduce/, "autoplay respects reduced motion");
+});
