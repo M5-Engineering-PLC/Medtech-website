@@ -8,6 +8,7 @@ import { PartnerStrip } from "@/components/sections/PartnerStrip";
 import { Section } from "@/components/sections/Section";
 import { fellowship, homeHero, partners, partnersCopy } from "@/content/home";
 import { site } from "@/content/site";
+import { heroSlidesCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,7 +18,12 @@ export default function HomePage() {
   const partnerList = partners.map((partner) => ({ ...partner, logo: available(partner.logo) }));
   return (
     <>
-      <HomeHero {...homeHero} image={available(homeHero.image)} place={site.institution} />
+      <HomeHero
+        {...homeHero}
+        slides={homeHero.slides.map(available).filter((photo) => photo !== undefined)}
+        place={site.institution}
+        slideCopy={heroSlidesCopy}
+      />
 
       <Section id="fellowship">
         <FellowshipPanel

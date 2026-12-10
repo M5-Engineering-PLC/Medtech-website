@@ -30,3 +30,14 @@ export const galleryCopy = {
   filters: { label: "Filter photos", options: { all: "All", spaces: "Spaces", making: "Making", people: "People" } },
   lightbox: { close: "Close", previous: "Previous photo", next: "Next photo", countSeparator: " of " },
 };
+
+export const heroSlidesCopy = {
+  role: "slider",
+  label: "Photographs of the MedTech Accelerator",
+  controls: "Slider controls",
+  previous: "Previous photograph",
+  next: "Next photograph",
+  pause: "Pause the slider",
+  play: "Play the slider",
+  countSeparator: " of ",
+};
