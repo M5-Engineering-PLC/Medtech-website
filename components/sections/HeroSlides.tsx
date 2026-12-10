@@ -34,7 +34,8 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [calm, setCalm] = useState(false);
 
   useEffect(() => {
@@ -54,7 +55,7 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
     };
   }, [total]);
 
-  const running = ready && playing && !held && !calm && total > 1;
+  const running = ready && playing && !hovered && !focused && !calm && total > 1;
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => setIndex((at) => (at + 1) % total), interval);
@@ -88,11 +89,11 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
           className="hero-slide-controls"
           role="group"
           aria-label={copy.controls}
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
         >
           <button type="button" className="hero-slide-button" aria-label={copy.previous} onClick={() => step(-1)}>
