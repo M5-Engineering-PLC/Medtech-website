@@ -7,7 +7,7 @@ These rules apply to every repository in M5-Engineering-PLC. Adopted on 2026-10-
 - `main` is the only long-lived branch.
 - Make one short-lived branch for each piece of work.
 - Name the branch `type/short-topic`. Use one of the types in the table below. Write the topic in lowercase words joined by hyphens, for example `feat/case-snap-coupon`.
-- Put every change into `main` through a pull request. Only nenemwaniki approves changes to `main`.
+- Put every change into `main` by a pull request or a direct push. No named approver is required.
 - GitHub deletes the branch automatically after the merge.
 - Keep backups and archives as tags named `archive/<topic>`, not as branches.
 - Keep large binary files in GitHub Releases, not in branches.

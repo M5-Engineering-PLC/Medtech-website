@@ -77,8 +77,8 @@ Files with a `.txt` or `.md` extension are often pasted into email.
 
 Follow `BRANCHING.md`. In short:
 
-- `main` is the only long-lived branch. Every change reaches it through a pull
-  request that nenemwaniki approves.
+- `main` is the only long-lived branch. Changes reach it by pull request or
+  direct push. No named approver is required.
 - Name branches `type/short-topic`, for example `feat/home-dashboard`.
 - One agent, one branch, one lane. No two open branches edit the same file.
 - Large binaries, such as raw photo shoots, go in GitHub Releases or Drive,

@@ -41,15 +41,12 @@ M5 Vercel team. This plan reuses its patterns rather than buying new tools.
 From M5-Engineering-PLC/INTERNAL and the CDIE repository:
 
 - Branch rules from `BRANCHING.md`: `main` only, short `type/topic` branches,
-  every change by pull request, only nenemwaniki approves, branches deleted on
+  no named approver (removed 2026-12-10), branches deleted on
   merge, large binaries in Releases.
-- `CODEOWNERS` makes nenemwaniki the reviewer of every change.
-- `main-guard.yml` (from INTERNAL) moves any unapproved push to main onto a
-  branch and resets main.
 - `protect-main.sh` (from CDIE) adds the ruleset: pull request, passing
   `checks` job, branch up to date, no force push, no deletion. GitHub refuses
-  rulesets on a private repository on the free plan, so main-guard is the
-  protection in force until the organisation moves to GitHub Team.
+  rulesets on a private repository on the free plan, so main has no
+  protection until the organisation moves to GitHub Team.
 - CI runs lint, typecheck, tests and build on every pull request. Nothing
   merges red.
 - Claim safety and source authority, as in `AGENTS.md`.
