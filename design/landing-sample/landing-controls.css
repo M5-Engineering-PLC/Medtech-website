@@ -1,0 +1,235 @@
+/* Interaction styles for the standalone landing preview. */
+:root {
+  --control-hit: 44px;
+  --focus-ring: #fff;
+  --focus-edge: #11231b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--focus-edge);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 35;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-hit);
+  padding: 0 16px;
+  border-radius: var(--r);
+  background: var(--s-card);
+  color: var(--s-ink);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.nav .logo, .nav .links a, .palsw button, .chips button, .acts .pill, .tnav .pill {
+  min-height: var(--control-hit);
+}
+
+.nav .links a {
+  display: flex;
+  align-items: center;
+}
+
+.nav .ibtn, .hsl button, .car button, .tnav button, .page-search .ibtn {
+  flex: 0 0 auto;
+  width: var(--control-hit);
+  height: var(--control-hit);
+}
+
+body > .palsw {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px var(--pad);
+  background: var(--s-bg);
+  border: 0;
+  border-top: 1px solid var(--s-line);
+  box-shadow: none;
+}
+
+.palsw button, .menu-toggle {
+  padding: 0 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 999px;
+  background: var(--s-card);
+  color: var(--s-ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+html .palsw button[aria-pressed="true"] {
+  background: var(--s-ink);
+  color: var(--s-bg);
+}
+
+dialog.ov {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  color: inherit;
+  overflow: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+.ov::backdrop, .page-search::backdrop {
+  background: rgb(4 12 9 / .55);
+}
+
+.ov .lb img {
+  max-height: min(78vh, calc(100dvh - 110px));
+}
+
+.ov .lb button {
+  background-color: rgb(10 20 16 / .78);
+}
+
+.page-search {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid var(--s-line);
+  border-radius: var(--r);
+  background: var(--s-card);
+  color: var(--s-ink);
+}
+
+.page-search form { float: right; }
+
+.page-search label {
+  display: block;
+  margin: 10px 0 14px;
+  font-weight: 800;
+}
+
+.page-search input {
+  width: 100%;
+  min-height: var(--control-hit);
+  padding: 0 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--s-bg);
+  font: inherit;
+}
+
+.page-search ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.page-search a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-hit);
+  padding: 0 12px;
+  color: inherit;
+}
+
+.page-search .ibtn { background: var(--s-bg); }
+
+.page-search a:hover { background: var(--s-bg); }
+
+.hero .ph {
+  inset: 0;
+  will-change: auto;
+}
+
+.hero .txt { animation: hero-entry .55s var(--glide) both; }
+
+@keyframes hero-entry {
+  from { transform: translateY(8px); }
+}
+
+.blobs i, .pin .halo { animation: none; }
+.pin .halo { opacity: 0; }
+
+.car { touch-action: pan-y pinch-zoom; }
+
+@media (max-width: 920px) {
+  .nav.scrolled .bar { transform: none; }
+
+  .nav .menu-toggle {
+    display: block;
+    min-width: var(--control-hit);
+    min-height: var(--control-hit);
+  }
+
+  .nav .site-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 50%;
+    transform: translateX(50%);
+    width: min(280px, calc(100vw - 28px));
+    max-height: calc(100dvh - 90px);
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid var(--s-line);
+    border-radius: var(--r);
+    background: var(--s-card);
+    color: var(--s-ink);
+    box-shadow: 0 10px 30px rgb(0 0 0 / .16);
+  }
+
+  .nav .menu-toggle[aria-expanded="true"] + .site-links { display: block; }
+
+  .nav .site-links .links {
+    display: grid;
+    gap: 4px;
+  }
+
+  .nav .links .lens { display: none; }
+
+  .nav .links a {
+    border-radius: 8px;
+    white-space: normal;
+  }
+
+  .nav .links a.on { background: var(--s-bg); }
+}
+
+@media (max-width: 520px) {
+  .car .ctl { flex-wrap: wrap; }
+  .car .ctl .cap { flex-basis: 100%; }
+  .tnav { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.nav .bar {
+  background-color: rgba(var(--glass-c), .88);
+}
+
+#ccap {
+  background-color: rgba(10, 20, 16, .85);
+}

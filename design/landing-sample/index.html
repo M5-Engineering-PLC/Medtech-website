@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-pal="lab">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTech Accelerator · landing sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+/*
+  Site Lab "Liquid modern (recommended)" replicated as a full page.
+  Every glass, nav, hero, gallery and tour value below is copied from the Lab's
+  preview CSS (blur 18, saturation 180, tint .32, edge .6, radius 22, gap 12,
+  spring cubic-bezier(.34,1.56,.64,1), glide cubic-bezier(.22,.61,.36,1)).
+  Changes from the Lab, each asked for in review: no Book a visit in the nav,
+  logo turns with scroll, slower filter transition in the studio, fellowship
+  photo carousel, content held to a 1320 px grid so wide screens do not go empty.
+*/
+:root{
+  /* palette, 2+1: page ground, glass and card surfaces, one lead colour */
+  --s-bg:#f6f8f7;--s-ink:#0e1311;--s-ink2:#4a5852;--s-card:#ffffff;--s-line:rgba(14,19,17,.12);
+  --acc:#0b6b47;--acc2:#1d4f9c;--acc3:#d9ad3c;
+  --glass-c:255,255,255;--blur:18px;--sat:180%;--tint:.32;--edge:.6;
+  --r:22px;--gap:12px;--mx:50%;--my:0%;
+  --fd:"Plus Jakarta Sans";--ft:Inter;
+  --spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.22,.61,.36,1);
+  /* type scale, 1.25 on text, steeper on display */
+  --t-12:12.5px;--t-14:14.5px;--t-16:16.5px;--t-20:20px;--t-h2:clamp(28px,2.4vw + 12px,42px);--t-h1:clamp(36px,3.6vw + 12px,64px);
+  --w:1320px;--pad:max(5vw,20px);
+}
+[data-theme=dark]{--s-bg:#0e1814;--s-ink:#eef4f0;--s-ink2:#b3c3bb;--s-card:#17241e;--s-line:rgba(255,255,255,.1);--glass-c:24,38,32;--tint:.45;--edge:.35;--blob-o:.16;color-scheme:dark}
+[data-theme=dark] .nav{--n-ink:#f2f7f4}
+[data-theme=dark] .lens{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+[data-theme=dark] .g{border-color:rgba(255,255,255,calc(var(--edge)*.4))}
+[data-theme=dark] .fcard .k,[data-theme=dark] .tcard .k,[data-theme=dark] .news time{color:#7fd3a8}
+[data-theme=dark] .partners img{filter:grayscale(1) brightness(.95);opacity:.6}
+[data-theme=dark] .hero .ph img,[data-theme=dark] .tile img{filter:brightness(.92)}
+
+[data-pal=clinic]:not([data-theme=dark]){--s-bg:#f4f8f8}[data-pal=clinic]{--acc:#0e6e66;--acc2:#2c5cb0;--acc3:#e3a43a}
+[data-pal=ink]:not([data-theme=dark]){--s-bg:#f7f7f4;--s-ink:#101418}[data-pal=ink]{--acc:#0b6b47;--acc2:#101418;--acc3:#c9a227}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--s-bg);color:var(--s-ink);font:400 var(--t-16)/1.55 var(--ft),system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--fd),var(--ft),sans-serif;margin:0;color:inherit;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:8px}
+h3{letter-spacing:-.02em;line-height:1.2}
+p{text-wrap:pretty}
+img{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--w);margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+
+/* glass, exactly as the Lab */
+.g{position:relative;background:rgba(var(--glass-c),var(--tint));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));border:1px solid rgba(255,255,255,calc(var(--edge)*.55));box-shadow:inset 0 1px 0 rgba(255,255,255,var(--edge)),inset 0 -1px 1px rgba(255,255,255,calc(var(--edge)*.3)),0 10px 30px rgba(0,0,0,.16)}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(160px circle at var(--mx) var(--my),rgba(255,255,255,calc(var(--edge)*.55)),transparent 70%);mix-blend-mode:soft-light}
+.blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blobs i{position:absolute;width:46vw;max-width:640px;aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:var(--blob-o,.22);animation:drift 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--acc);left:-10%;top:5%}
+.blobs i:nth-child(2){background:var(--acc2);right:-12%;top:30%;animation-delay:-6s}
+.blobs i:nth-child(3){background:var(--acc3);left:30%;bottom:-20%;animation-delay:-11s;opacity:calc(var(--blob-o,.22)*.7)}
+@keyframes drift{to{transform:translate(12%,-10%) scale(1.15)}}
+
+/* nav island */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:center;padding:14px;pointer-events:none;--n-ink:#0e1311}
+.nav>*{pointer-events:auto}
+.bar{display:flex;align-items:center;gap:10px;border-radius:999px;padding:6px 6px 6px 8px;transition:all .45s var(--glide);color:var(--n-ink);transform-origin:top center}
+.nav.scrolled .bar{padding:3px 3px 3px 6px;transform:scale(.94)}
+.nav.scrolled .logo span{max-width:0;opacity:0}
+.logo{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;font:800 15px var(--fd),sans-serif;letter-spacing:-.02em;white-space:nowrap;padding-right:6px}
+.logo span{display:inline-block;max-width:90px;overflow:hidden;transition:max-width .45s var(--glide),opacity .3s}
+.logo img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;animation:turn linear both;animation-timeline:scroll(root)}
+@keyframes turn{to{rotate:1turn}}
+.links{position:relative;display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.links a{position:relative;z-index:1;display:block;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;color:inherit;text-decoration:none;white-space:nowrap;opacity:.78;transition:opacity .2s}
+.links a.on,.links a:hover{opacity:1}
+.lens{position:absolute;top:0;height:100%;border-radius:999px;transition:left .5s var(--spring),width .5s var(--spring);z-index:0;pointer-events:none;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(0,0,0,.12)}
+.ibtn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:inherit;transition:transform .2s var(--spring)}
+.ibtn:active,.pill:active,.chips button:active{transform:scale(.94)}
+.ibtn svg{width:18px;height:18px}
+.open{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.open i{width:7px;height:7px;border-radius:50%;background:#9aa;box-shadow:0 0 0 3px rgba(150,160,160,.25)}
+.open.yes i{background:#2fd17f;box-shadow:0 0 0 3px rgba(47,209,127,.3);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,209,127,0)}}
+
+/* Hero: full bleed with a three-photo crossfade. */
+.hero{position:relative;isolation:isolate;color:#fff;min-height:max(620px,92vh);display:grid;align-items:end;overflow:hidden}
+.hero .ph{position:absolute;inset:-60px 0 0;z-index:-1;will-change:transform}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s var(--glide)}
+.hero .ph img.on{opacity:1}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(4,24,16,.75))}
+.hero .txt{width:100%;max-width:var(--w);margin:0 auto;padding:110px var(--pad) clamp(48px,7vw,96px)}
+.hero h1{font-size:var(--t-h1);line-height:1.02;font-weight:800;letter-spacing:-.03em;max-width:15ch}
+.hero p{font-size:var(--t-16);line-height:1.55;max-width:56ch;opacity:.9;margin:16px 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;text-decoration:none;border:0;transition:transform .2s var(--spring),background .2s}
+.pill.solid{background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.pill.solid:hover{background:color-mix(in srgb,var(--acc) 85%,#fff)}
+.pill.ghost{color:#fff}
+.hsl{position:absolute;right:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));bottom:clamp(48px,7vw,96px);z-index:3;display:flex;gap:6px;align-items:center;color:#fff}
+.hsl button,.car button{width:40px;height:40px;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;--glass-c:8,30,20}
+.hsl svg,.car svg{width:18px;height:18px}
+.hsl span{font-weight:700;font-size:13px;min-width:44px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* sections */
+.sec{position:relative;padding:clamp(56px,6vw,88px) var(--pad);overflow:hidden}
+.sec>.wrap{position:relative;z-index:1}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.lede{color:var(--s-ink2);max-width:60ch;margin:0}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc article{border-radius:var(--r);padding:22px}
+.svc b{display:block;width:36px;height:36px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.svc article:nth-child(2) b{background:linear-gradient(135deg,var(--acc2),var(--acc3))}
+.svc article:nth-child(3) b{background:linear-gradient(135deg,var(--acc3),var(--acc))}
+.svc h3{font-size:var(--t-20);margin-bottom:6px}.svc p{margin:0;font-size:var(--t-14);color:var(--s-ink2)}
+
+/* studio bento with a slower FLIP filter transition */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--s-line);background:var(--s-card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;min-height:40px;transition:transform .2s var(--spring),background .25s,color .25s}
+.chips button[aria-pressed=true]{background:var(--s-ink);color:var(--s-bg);border-color:transparent}
+.gal{display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,11vw,170px)}
+.gal{grid-auto-flow:dense}
+.tile[data-z=big]{grid-column:span 2;grid-row:span 2}
+.tile[data-z=wide]{grid-column:span 2}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);background:var(--s-card);border:0;padding:0;display:block;width:100%;cursor:zoom-in}
+.tile[hidden]{display:none}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--glide)}
+.tile:hover img{transform:scale(1.07)}
+.cap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);border-radius:999px;padding:7px 12px;font-size:var(--t-12);font-weight:600;color:#fff;--glass-c:10,20,16;text-align:left}
+.ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(4,12,9,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.lb{position:relative;width:min(100%,1000px)}
+.lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:var(--r)}
+.lb .cap{position:static;display:block;margin:10px auto 0;width:max-content}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;--glass-c:10,20,16}
+.lb .x{top:10px;right:10px}.lb .pv{left:10px;top:42%}.lb .nx{right:10px;top:42%}
+
+/* fellowship: catalogue carousel with a glass card */
+.fell{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.car{position:relative;border-radius:calc(var(--r) + 8px);overflow:hidden;min-height:480px;isolation:isolate}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .9s var(--glide),transform 1.4s var(--glide)}
+.car img.on{opacity:1;transform:none}
+.car .ctl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;z-index:2}
+.car .cap{position:static;margin-right:auto}
+.car .count{color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.5);transition:width .5s var(--spring),background .3s}
+.dots i.on{width:22px;background:#fff}
+.fcard{border-radius:calc(var(--r) + 8px);padding:clamp(24px,3vw,40px);background:var(--s-card);border:1px solid var(--s-line);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.fcard .k{font-size:var(--t-12);font-weight:700;color:var(--acc)}
+.fcard p{margin:0;color:var(--s-ink2)}
+.fcard .pill.ghost{color:var(--s-ink);border:1px solid var(--s-line)}
+
+/* tour, Lab floor plan */
+.tour{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.plan{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 14%,var(--s-card)),var(--s-card));border:1px solid var(--s-line);min-height:380px}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.room{fill:color-mix(in srgb,var(--s-card) 70%,transparent);stroke:var(--s-line);stroke-width:2;cursor:pointer;transition:fill .3s}
+.room.on{fill:color-mix(in srgb,var(--acc) 22%,transparent);stroke:var(--acc)}
+.plan text{font:600 15px var(--ft),sans-serif;fill:var(--s-ink2);paint-order:stroke;stroke:var(--s-card);stroke-width:4px;pointer-events:none}
+.pin{cursor:pointer}.pin .c{fill:var(--acc);stroke:#fff;stroke-width:3}.pin text{fill:#fff;stroke:none;font:800 13px var(--ft);text-anchor:middle}
+.pin .halo{fill:var(--acc);opacity:.35;transform-box:fill-box;transform-origin:center;animation:halo 2s infinite}
+@keyframes halo{to{transform:scale(2.4);opacity:0}}
+.plan .tag{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--s-ink2)}
+.tcard{border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.tph{aspect-ratio:16/10;border-radius:calc(var(--r) - 6px);overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 40%,transparent),color-mix(in srgb,var(--acc2) 40%,transparent));display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.tph img{width:100%;height:100%;object-fit:cover;animation:fadein .5s}
+@keyframes fadein{from{opacity:0;transform:scale(1.03)}}
+.tcard h3{font-size:22px}.tcard p{margin:0;font-size:14px;color:var(--s-ink2)}
+.tcard .k{font-size:var(--t-12);font-weight:700;color:var(--acc)}
+.tnav{display:flex;gap:8px;align-items:center;margin-top:auto}
+.tnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--s-line);background:var(--s-card);display:grid;place-items:center}
+.tnav svg{width:18px;height:18px}
+.tnav .pill{margin-left:auto;padding:10px 16px;font-size:13px}
+
+/* news, Lab magazine grid */
+.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.news article{border-radius:var(--r);overflow:hidden;background:var(--s-card);border:1px solid var(--s-line);display:flex;flex-direction:column}
+.news .nph{aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 70%,#000),var(--acc2));overflow:hidden}
+.news .nph img{width:100%;height:100%;object-fit:cover}
+.news .nb{padding:14px 16px 16px;display:grid;gap:6px}
+.news time{font-size:12px;font-weight:700;color:var(--acc)}
+.news h3{font-size:17px;line-height:1.25}.news p{margin:0;font-size:13.5px;color:var(--s-ink2)}
+
+/* partners and footer */
+.foot{padding:40px var(--pad) 48px;border-top:1px solid var(--s-line);font-size:14px;color:var(--s-ink2)}
+.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.foot strong{display:block;color:var(--s-ink);font:800 18px var(--fd),sans-serif;margin-bottom:4px}
+.partners{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.partners img{height:34px;width:auto;filter:grayscale(1);opacity:.75;transition:.3s;background:#fff;border-radius:8px;padding:3px 6px}
+.partners img:hover{filter:none;opacity:1}
+
+@media(max-width:1080px){.open{display:none}.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.links{display:none}.svc,.fell,.tour,.foot .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+<link rel="stylesheet" href="landing-layout.css">
+<link rel="stylesheet" href="landing-controls.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-s" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-p" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+<symbol id="i-y" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="bar g">
+    <a class="logo" href="#home" aria-label="MedTech home"><img src="img/logo.png" alt=""><span>MedTech</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+    <nav class="site-links" id="site-links" aria-label="Main navigation"><ul class="links" id="links">
+      <li><a href="#about" class="on">About Us</a></li><li><a href="#studio">Launchpad Design Studio</a></li><li><a href="#fellowship">Fellowship</a></li><li><a href="#news">Newsletters</a></li><li><a href="#contact">Contact</a></li>
+      <li class="lens" id="lens" aria-hidden="true"></li>
+    </ul></nav>
+    <button class="ibtn" id="search-open" aria-label="Search this page" aria-keyshortcuts="Control+K Meta+K"><svg><use href="#i-s"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="home">
+  <div class="ph" id="hph">
+    <img class="on" src="img/hero.webp" alt="The MedTech studio building on the Kenyatta University campus" fetchpriority="high">
+    <img src="img/hero-building-front.webp" alt="The front of the MedTech studio building" loading="lazy">
+    <img src="img/hero-studio-demo.webp" alt="Young innovators show their work to visitors" loading="lazy">
+  </div>
+  <div class="txt">
+    <h1>We don’t just imagine the future of African healthcare. We build it.</h1>
+    <p>The MedTech Accelerator at Kenyatta University gives East Africa’s innovators training, mentorship and well-equipped facilities to turn unmet clinical needs into medical technologies.</p>
+    <div class="acts"><a class="pill solid" href="#about">What we do</a><a class="pill ghost g" href="#studio">Visit the studio</a></div>
+  </div>
+  <div class="hsl" role="group" aria-label="Hero photos">
+    <button class="g" id="hp" aria-label="Previous photo"><svg><use href="#i-l"/></svg></button>
+    <span class="num" id="hc" aria-live="polite">1 of 3</span>
+    <button class="g" id="hn" aria-label="Next photo"><svg><use href="#i-r"/></svg></button>
+    <button class="g" id="hpl" aria-label="Pause the slider"><svg><use href="#i-p"/></svg></button>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head"><div><h2>Prototype, train, and grow innovators</h2><p class="lede">Three ways in, from a first sketch to a ten-month fellowship.</p></div></div>
+    <div class="svc">
+      <article class="g"><b></b><h3>Prototype</h3><p>Eight specialist facilities, from 3D printing to CNC machining, to take your device from sketch to field-ready prototype.</p></article>
+      <article class="g"><b></b><h3>Train</h3><p>Practical, hands-on training that builds local skill in design, fabrication and the Biodesign method.</p></article>
+      <article class="g"><b></b><h3>Fellowship</h3><p>A ten-month innovator training programme with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="studio">
+  <div class="wrap">
+    <div class="head"><div><h2>Inside the Launchpad Design Studio</h2><p class="lede">Eight equipped spaces where East African innovators take a medical technology idea from first sketch to a working prototype.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter photos"></div></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="sec" id="fellowship">
+  <div class="wrap fell">
+    <div class="car" id="car" aria-roledescription="carousel" aria-label="Fellowship photos">
+      <div class="ctl"><span class="cap g" id="ccap" aria-live="polite"></span><span class="dots" id="dots" aria-hidden="true"></span>
+        <button class="g" id="cp" aria-label="Previous photo"><svg><use href="#i-l"/></svg></button>
+        <button class="g" id="cn" aria-label="Next photo"><svg><use href="#i-r"/></svg></button></div>
+    </div>
+    <div class="fcard">
+      <span class="k">East Africa Biodesign Fellowship</span>
+      <h2>Ten months from clinical need to invention</h2>
+      <p>The fellowship is a Kenyatta University initiative run with the Stanford Mussallem Center for Biodesign and the University of Global Health Equity.</p>
+      <p>Over ten months, fellows learn the Biodesign process of need-driven innovation through project-based learning, classroom teaching, hands-on practice and mentorship.</p>
+      <div class="acts"><a class="pill solid" href="https://eabiodesign.org/">Visit the fellowship website</a><a class="pill ghost" href="#contact">Ask us about the fellowship</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tour">
+  <div class="wrap">
+    <div class="head"><div><h2>Walk the studio</h2><p class="lede">Pick a station to see what it holds.</p></div></div>
+    <div class="tour"><div class="plan" id="plan"><span class="tag">Illustrative layout, not to scale</span></div><div class="tcard g" id="tcard"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="head"><div><h2>News from the accelerator</h2><p class="lede">Stories from the East Africa Biodesign Fellowship and the MedTech Accelerator community.</p></div></div>
+    <div class="news" id="newsg"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact"><div class="wrap">
+  <div><strong>MedTech Accelerator</strong>Kenyatta University, Main Campus, Thika Road, Nairobi<br>Monday to Friday, 8 am to 5 pm</div>
+  <div><strong>Talk to us</strong>stanfordbiodesignproject@ku.ac.ke<br>+254 723 525 361<br>+254 725 385 688</div>
+  <div><strong>Partners</strong><div class="partners"><img src="img/kenyatta-university.png" alt="Kenyatta University"><img src="img/east-africa-biodesign.png" alt="East Africa Biodesign"><img src="img/university-of-rwanda.png" alt="University of Rwanda"></div></div>
+</div></footer>
+
+<dialog class="ov" id="lbox" aria-label="Studio photos"><div class="lb"><img alt=""><span class="cap g" aria-live="polite"></span>
+  <button class="x g" data-lb="x" aria-label="Close studio photos" autofocus><svg width="18" height="18"><use href="#i-x"/></svg></button>
+  <button class="pv g" data-lb="-1" aria-label="Previous"><svg width="18" height="18"><use href="#i-l"/></svg></button>
+  <button class="nx g" data-lb="1" aria-label="Next"><svg width="18" height="18"><use href="#i-r"/></svg></button></div></dialog>
+
+<dialog class="page-search" id="page-search" aria-labelledby="search-label">
+  <form method="dialog"><button class="ibtn" aria-label="Close search"><svg><use href="#i-x"/></svg></button></form>
+  <label id="search-label" for="search-input">Search this page</label>
+  <input id="search-input" type="search" autofocus>
+  <ul id="search-results"></ul>
+  <p id="search-empty" role="status" hidden>No matching sections.</p>
+</dialog>
+
+<div class="palsw g" id="palsw" role="group" aria-label="Sample palette"><button data-p="lab" aria-pressed="true">Lab green</button><button data-p="clinic" aria-pressed="false">Clinic teal</button><button data-p="ink" aria-pressed="false">Ink and green</button><button data-m="light" aria-pressed="true">Light</button><button data-m="dark" aria-pressed="false">Dark</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const PH=[
+ {s:'hero.webp',a:'The MedTech studio building on the Kenyatta University campus',k:'Spaces'},
+ {s:'studio-coworking.webp',a:'The co-working room with long timber tables and a screen',k:'Spaces'},
+ {s:'prototype.webp',a:'A 3D printer in the prototyping studio',k:'Making'},
+ {s:'studio-workbench.webp',a:'Workbenches and machines in the prototyping space',k:'Making'},
+ {s:'train.webp',a:'Two trainees working together at a laptop',k:'People'},
+ {s:'studio-design-desks.webp',a:'Design desks with workstations',k:'Making'},
+ {s:'studio-lounge.webp',a:'The brainstorming lounge',k:'Spaces'},
+ {s:'hero-studio-demo.webp',a:'Innovators show their work to visitors',k:'People'},
+ {s:'studio-sign.webp',a:'The MED TECH sign on the studio wall',k:'Spaces'},
+ {s:'studio-office.webp',a:'An office in the studio',k:'Spaces'}];
+
+/* gallery with FLIP: tiles glide to new places, slower than the Lab (650 ms) */
+const gal=$('#gal');
+const Z=['big','','','wide','','','wide','','',''];
+gal.innerHTML=PH.map((p,i)=>`<button class="tile" data-i="${i}" data-k="${p.k}" data-z="${Z[i]}"><img src="img/${p.s}" alt="${p.a}" loading="lazy"><span class="cap g">${p.a}</span></button>`).join('');
+const tiles=[...gal.children];
+$('#chips').innerHTML=['All','Spaces','Making','People'].map((c,i)=>`<button aria-pressed="${!i}">${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;
+  $('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.textContent;
+  const first=new Map(tiles.filter(t=>!t.hidden).map(t=>[t,t.getBoundingClientRect()]));
+  tiles.forEach(t=>t.hidden=!(k==='All'||t.dataset.k===k));
+  /* reorder visible tiles so the bento pattern restarts */
+  if(motionPreference.matches)return;
+  tiles.filter(t=>!t.hidden).forEach((t,n)=>{const l=t.getBoundingClientRect(),f=first.get(t);
+    if(f){const dx=f.left-l.left,dy=f.top-l.top,sx=f.width/l.width,sy=f.height/l.height;
+      t.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:'0 0',transform:'none'}],{duration:650,easing:'cubic-bezier(.22,.61,.36,1)'})}
+    else t.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:500,delay:80+n*50,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})})});
+
+/* Lightbox navigation follows the active studio filter. */
+const lbox=$('#lbox');
+let lightboxTiles=[], lightboxIndex=0, lightboxTrigger;
+function showPhoto(index){
+  lightboxIndex=(index+lightboxTiles.length)%lightboxTiles.length;
+  const photo=PH[lightboxTiles[lightboxIndex].dataset.i];
+  const picture=lbox.querySelector('img');
+  picture.src='img/'+photo.s;
+  picture.alt=photo.a;
+  lbox.querySelector('.cap').textContent=photo.a;
+}
+gal.addEventListener('click',event=>{
+  const tile=event.target.closest('.tile');
+  if(!tile)return;
+  lightboxTrigger=tile;
+  lightboxTiles=tiles.filter(item=>!item.hidden);
+  showPhoto(lightboxTiles.indexOf(tile));
+  lbox.showModal();
+});
+lbox.addEventListener('click',event=>{
+  const button=event.target.closest('[data-lb]');
+  if(event.target===lbox||button?.dataset.lb==='x')lbox.close();
+  else if(button)showPhoto(lightboxIndex+Number(button.dataset.lb));
+});
+lbox.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    event.preventDefault();
+    showPhoto(lightboxIndex+(event.key==='ArrowRight'?1:-1));
+  }
+});
+lbox.addEventListener('close',()=>lightboxTrigger?.focus({preventScroll:true}));
+
+/* Hero photo playback and manual controls. */
+const hs=[...$('#hph').children],heroControls=$('.hsl'),heroCount=$('#hc'),playButton=$('#hpl');
+let hi=0,hplay=!motionPreference.matches,ht;
+function hshow(index){
+  hi=(index+hs.length)%hs.length;
+  hs.forEach((image,i)=>{
+    image.classList.toggle('on',i===hi);
+    image.setAttribute('aria-hidden',i!==hi);
+  });
+  heroCount.textContent=`${hi+1} of ${hs.length}`;
+}
+function setPlayback(play){
+  hplay=play;
+  clearInterval(ht);
+  playButton.innerHTML=`<svg><use href="#i-${play?'p':'y'}"/></svg>`;
+  playButton.setAttribute('aria-label',play?'Pause hero photos':'Play hero photos');
+  heroCount.setAttribute('aria-live',play?'off':'polite');
+  if(play)ht=setInterval(()=>hshow(hi+1),6500);
+}
+heroControls.addEventListener('focusin',event=>{
+  if(hplay&&event.target!==playButton)setPlayback(false);
+});
+$('#hn').onclick=()=>{setPlayback(false);hshow(hi+1)};
+$('#hp').onclick=()=>{setPlayback(false);hshow(hi-1)};
+playButton.onclick=()=>setPlayback(!hplay);
+motionPreference.addEventListener('change',event=>{if(event.matches)setPlayback(false)});
+hshow(0);
+setPlayback(hplay);
+
+/* fellowship carousel: crossfade with a slow settle, dots stretch on a spring */
+const CP=[{s:'hero-studio-demo.webp',a:'Innovators show a prototype to visitors in the studio'},{s:'train.webp',a:'Trainees working together at a laptop'},{s:'studio-coworking.webp',a:'Teams in the co-working room'},{s:'hero-building-front.webp',a:'The studio on the Kenyatta University campus'}];
+const car=$('#car');car.insertAdjacentHTML('afterbegin',CP.map((p,i)=>`<img class="${i?'':'on'}" src="img/${p.s}" alt="${p.a}" loading="${i?'lazy':'eager'}">`).join(''));
+$('#dots').innerHTML=CP.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+let ci=0;const cimgs=[...car.querySelectorAll('img')],cdots=[...$('#dots').children];
+const cshow=i=>{ci=(i+CP.length)%CP.length;cimgs.forEach((im,k)=>{im.classList.toggle('on',k===ci);im.setAttribute('aria-hidden',k!==ci)});cdots.forEach((d,k)=>d.classList.toggle('on',k===ci));$('#ccap').textContent=CP[ci].a};
+$('#cn').onclick=()=>cshow(ci+1);$('#cp').onclick=()=>cshow(ci-1);cshow(0);
+let swipeStart=null;
+car.addEventListener('pointerdown',event=>{
+  if(event.isPrimary&&event.button===0&&!event.target.closest('button'))swipeStart=event.clientX;
+});
+car.addEventListener('pointerup',event=>{
+  if(swipeStart!==null&&Math.abs(event.clientX-swipeStart)>40)cshow(ci+(event.clientX<swipeStart?1:-1));
+  swipeStart=null;
+});
+car.addEventListener('pointercancel',()=>swipeStart=null);
+
+/* tour, Lab data and plan */
+const ST=[
+ {n:'3D Printing',l:'FDM and SLA printing for fast, precise prototypes, from biodegradable plastics to engineering-grade resins.',img:'prototype.webp',x:30,y:30,w:230,h:170},
+ {n:'Design studio',l:'Sketching tools, industry-standard CAD software and powerful workstations for every stage of product design.',img:'studio-design-desks.webp',x:270,y:30,w:200,h:170},
+ {n:'Co-working and brainstorming',l:'A space for teams of engineers, clinicians, designers and researchers to think out loud together.',img:'studio-coworking.webp',x:480,y:30,w:290,h:170},
+ {n:'Electrical and electronics lab',l:'Oscilloscopes, microcontrollers and circuit design software for electronic and biomedical systems.',x:30,y:210,w:170,h:110},
+ {n:'Robotics',l:'Where mechanics, electronics and software meet to build and program working robotic systems.',x:30,y:330,w:170,h:100},
+ {n:'CNC machining and laser cutting',l:'Computer-controlled precision across wood, metal, acrylic and engineering plastics.',x:210,y:210,w:220,h:220},
+ {n:'Metalworking',l:'Milling machines, welding stations and expert staff to make custom metal parts.',x:440,y:210,w:160,h:220},
+ {n:'Woodworking',l:'Concept models and structural pieces, made by hand in one of design’s most versatile materials.',x:610,y:210,w:160,h:220}];
+let st=0;
+const plan=()=>`<svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative studio plan">${ST.map((s,i)=>`<rect class="room ${i===st?'on':''}" data-st="${i}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="14"/><text x="${s.x+14}" y="${s.y+26}">${s.w<200?s.n.split(' ')[0]:s.n.replace(' and brainstorming','')}</text>`).join('')}${ST.map((s,i)=>`<g class="pin" data-st="${i}" transform="translate(${s.x+s.w/2},${s.y+s.h/2+12})"><circle class="halo" r="16"/><circle class="c" r="16"/><text y="5">${i+1}</text></g>`).join('')}</svg>`;
+const rtour=()=>{$('#plan').querySelector('svg')?.remove();$('#plan').insertAdjacentHTML('afterbegin',plan());const s=ST[st];
+ $('#tcard').innerHTML=`<div class="tph">${s.img?`<img src="img/${s.img}" alt="">`:'Photo from the new shoot'}</div><span class="k num">Station ${st+1} of ${ST.length}</span><h3>${s.n}</h3><p>${s.l}</p><div class="tnav"><button data-t="-1" aria-label="Previous station"><svg><use href="#i-l"/></svg></button><button data-t="1" aria-label="Next station"><svg><use href="#i-r"/></svg></button><a class="pill solid" href="#contact">Ask about this space</a></div>`};
+$('#plan').addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t){st=+t.dataset.st;rtour()}});
+$('#tcard').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){const direction=t.dataset.t;st=(st+Number(direction)+ST.length)%ST.length;rtour();$('#tcard [data-t="'+direction+'"]').focus({preventScroll:true})}});
+rtour();
+
+/* news, only posts with a photo on file */
+const NW=[
+ {t:'Stanford-led invention bootcamp brings both teams together',d:'April 2025',s:'Both fellowship teams met at Kenyatta University for a week-long invention bootcamp led by Dr. Daniel Ross Venook of Stanford.',i:'invention-bootcamp'},
+ {t:'Fellows visit Stanford University',d:'May 2025',s:'Both East Africa Biodesign teams visited Stanford, seeing global Biodesign methods and research facilities first hand.',i:'stanford-visit'},
+ {t:'Clinical immersions across East Africa',d:'February 2025',s:'Four weeks of clinical immersion, with three weeks observing hospitals in the fellows\' own countries.',i:'clinical-immersions'},
+ {t:'Dr. George Otieno graduates from Stanford\'s GFIT programme',d:'March 2025',s:'Dr. Otieno brings Stanford\'s faculty innovation training back to the fellowship.',i:'otieno-graduates'}];
+$('#newsg').innerHTML=NW.map((n,i)=>`<article><div class="nph"><img src="img/news/${n.i}.jpg" alt="" loading="lazy"></div><div class="nb"><time>${n.d}</time><h3>${n.t}</h3><p>${n.s}</p></div></article>`).join('');
+
+/* Nav: condense the island and track the current section. */
+const nav=$('#nav'),links=$('#links'),lens=$('#lens');
+const cur=()=>links.querySelector('a.on');
+const lensTo=a=>{a=a||cur();if(!a){lens.style.width=0;return}lens.style.left=a.offsetLeft+'px';lens.style.width=a.offsetWidth+'px'};
+links.addEventListener('pointerover',e=>{if(e.target.tagName==='A')lensTo(e.target)});
+links.addEventListener('pointerleave',()=>lensTo());
+const ids=['about','studio','fellowship','news','contact'];
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>40);
+  let c=null;ids.forEach(id=>{const el=document.getElementById(id);if(el.offsetTop-160<=y)c=id});
+  if(innerHeight+y>=document.documentElement.scrollHeight-4)c='contact';
+  links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));
+  if(!links.matches(':hover'))lensTo()};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>lensTo());
+requestAnimationFrame(()=>{onScroll();lensTo()});
+
+
+/* Compact navigation reuses the same links as the desktop island. */
+const menuToggle=$('.menu-toggle'),siteLinks=$('#site-links'),compactNav=matchMedia('(max-width: 920px)');
+function setMenu(open){
+  menuToggle.setAttribute('aria-expanded',open);
+}
+menuToggle.addEventListener('click',()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true'));
+siteLinks.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||!compactNav.matches)return;
+  setMenu(false);
+  const target=document.querySelector(link.hash);
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+});
+nav.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+nav.addEventListener('focusout',event=>{if(!nav.contains(event.relatedTarget))setMenu(false)});
+document.addEventListener('pointerdown',event=>{if(!nav.contains(event.target))setMenu(false)});
+compactNav.addEventListener('change',event=>{
+  const active=document.activeElement;
+  if(event.matches&&siteLinks.contains(active))menuToggle.focus();
+  if(!event.matches&&active===menuToggle)siteLinks.querySelector('a').focus();
+  setMenu(false);
+});
+
+/* Search indexes the existing section labels and headings. */
+const searchDialog=$('#page-search'),searchInput=$('#search-input'),searchResults=$('#search-results');
+const searchEntries=[...links.querySelectorAll('a')].map(link=>{
+  const result=link.cloneNode(true);
+  result.removeAttribute('class');
+  const section=document.querySelector(link.hash);
+  const terms=(link.textContent+' '+(section.querySelector('h2')?.textContent||'')).toLowerCase();
+  const row=document.createElement('li');
+  row.append(result);
+  searchResults.append(row);
+  return {row,terms};
+});
+function filterSections(){
+  const query=searchInput.value.trim().toLowerCase();
+  searchEntries.forEach(({row,terms})=>row.hidden=!terms.includes(query));
+  $('#search-empty').hidden=searchEntries.some(({row})=>!row.hidden);
+}
+$('#search-open').addEventListener('click',()=>searchDialog.showModal());
+searchInput.addEventListener('input',filterSections);
+searchResults.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link)return;
+  searchDialog.close();
+  const target=document.querySelector(link.hash);
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+});
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!lbox.open){
+    event.preventDefault();
+    if(!searchDialog.open)searchDialog.showModal();
+  }
+});
+
+/* specular highlight follows the pointer on glass */
+addEventListener('pointermove',e=>{const g=e.target.closest?.('.g');if(!g)return;const b=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-b.left)+'px');g.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true});
+
+/* palette sample switch */
+$('#palsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p?'p':'m';
+ if(k==='p')document.documentElement.dataset.pal=b.dataset.p;else document.documentElement.dataset.theme=b.dataset.m;
+ $('#palsw').querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+if(matchMedia('(prefers-color-scheme: dark)').matches)$('#palsw [data-m=dark]').click();
+}
+</script>
+</body>
+</html>
