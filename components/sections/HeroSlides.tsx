@@ -11,11 +11,12 @@
   so first paint costs one image, as before.
 
   Autoplay never starts for visitors who ask for reduced motion, and it stops
-  while the pointer or keyboard focus is on the controls. Pause, previous and
-  next are always available.
+  while the pointer or keyboard focus is on the controls. 2026-12-12 (M5): no
+  counter and no arrows; one dot per photograph, the current one a bar that
+  fills while it shows. Pause stays, because the slides move on their own.
 */
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import type { Photo } from "@/content/types";
 import type { heroSlidesCopy } from "@/content/ui";
@@ -62,9 +63,9 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
     return () => window.clearTimeout(timer);
   }, [running, index, interval, total]);
 
-  const step = (by: number) => {
+  const show = (at: number) => {
     setReady(true);
-    setIndex((at) => (at + by + total) % total);
+    setIndex(at);
   };
 
   return (
@@ -96,17 +97,20 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
           }}
         >
-          <button type="button" className="hero-slide-button" aria-label={copy.previous} onClick={() => step(-1)}>
-            <span aria-hidden="true">←</span>
-          </button>
-          <p className="hero-slide-count" aria-live={running ? "off" : "polite"}>
-            {index + 1}
-            {copy.countSeparator}
-            {total}
-          </p>
-          <button type="button" className="hero-slide-button" aria-label={copy.next} onClick={() => step(1)}>
-            <span aria-hidden="true">→</span>
-          </button>
+          {Array.from({ length: total }, (_, at) => (
+            <button
+              key={at}
+              type="button"
+              className="hero-slide-dot"
+              aria-label={`${copy.dot}${at + 1}${copy.countSeparator}${total}`}
+              aria-current={index === at ? "true" : undefined}
+              data-running={index === at && running ? "true" : undefined}
+              style={{ "--slide-ms": `${interval}ms` } as CSSProperties}
+              onClick={() => show(at)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
           {calm ? null : (
             <button type="button" className="hero-slide-button" aria-label={playing ? copy.pause : copy.play} onClick={() => setPlaying((on) => !on)}>
               <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>

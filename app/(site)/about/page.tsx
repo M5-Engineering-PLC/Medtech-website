@@ -2,13 +2,15 @@
 
 import type { Metadata } from "next";
 
+import { FellowshipPanel } from "@/components/sections/FellowshipPanel";
 import { MissionVision } from "@/components/sections/MissionVision";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
 import { ServiceCards } from "@/components/sections/ServiceCards";
 import { TeamGrid } from "@/components/sections/TeamGrid";
 import { ValuesWheel } from "@/components/sections/ValuesWheel";
-import { aboutHero, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
+import { aboutHero, fellows, fellowsCopy, fellowshipDetail, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
+import { fellowship } from "@/content/home";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,8 +26,23 @@ export default function AboutPage() {
         <MissionVision items={[mission, vision]} />
       </Section>
 
-      <Section id="what-we-do" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title} tone="surface">
+      <Section id="what-we-do" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title} standfirst={whatWeDo.standfirst} tone="surface">
         <ServiceCards items={services.map(withPhoto)} />
+      </Section>
+
+      <Section id="fellowship">
+        <FellowshipPanel
+          eyebrow={fellowshipDetail.eyebrow}
+          title={fellowshipDetail.title}
+          body={fellowshipDetail.body}
+          image={available(fellowshipDetail.image)}
+          apply={{ label: fellowship.applyLabel, href: fellowship.applyHref }}
+          site={{ label: fellowship.siteLabel, href: fellowship.siteHref }}
+        />
+      </Section>
+
+      <Section id="fellows" eyebrow={fellowsCopy.eyebrow} title={fellowsCopy.title} standfirst={fellowsCopy.standfirst}>
+        <TeamGrid people={fellows.map((person) => ({ ...person, portrait: available(person.portrait) }))} />
       </Section>
 
       <Section eyebrow={valuesCopy.eyebrow} title={valuesCopy.title}>

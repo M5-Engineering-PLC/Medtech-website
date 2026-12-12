@@ -30,7 +30,6 @@ export const site = {
 export const nav: NavItem[] = [
   { label: "About Us", href: "/about", short: "About" },
   { label: "Launchpad Design Studio", href: "/studio", short: "Studio" },
-  { label: "Newsletters", href: "/newsletter", short: "News" },
   { label: "Media", href: "/media", short: "Media" },
   { label: "Contact", href: "/contact", short: "Contact" },
 ];
@@ -43,7 +42,9 @@ export const dock: NavItem[] = nav;
   Two numbers were in use on the old site; both are kept until the team names
   one. The email shown on the old site was stanfordbiodesignproject@ku.ac.ke,
   but its mail link sent to sales@medtech.co.ke. The visible address is used;
-  the conflict is recorded in docs/BUILD_PLAN.md.
+  the conflict is recorded in docs/BUILD_PLAN.md. 2026-12-12 (M5): every mail
+  link and the contact form go to this one working address, as the final
+  document asks; sales@medtech.co.ke is not used anywhere.
 */
 export const contact = {
   email: "stanfordbiodesignproject@ku.ac.ke",
@@ -52,8 +53,6 @@ export const contact = {
     { label: "+254 725 385 688", href: "tel:+254725385688" },
   ],
   hours: "Monday to Friday, 8 am to 5 pm",
-  /** The same hours as data, Nairobi time, for the open-now pill. Weekdays 1 to 5 are Monday to Friday. */
-  openHours: { days: [1, 2, 3, 4, 5], opens: 8, closes: 17, timeZone: "Africa/Nairobi" },
   location: "Kenyatta University, Main Campus, Thika Road, Nairobi",
   mapHref: "https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Main+Campus",
 } as const;
@@ -61,7 +60,7 @@ export const contact = {
 export type SocialId = "linkedin" | "instagram" | "facebook" | "x" | "tiktok";
 
 export const socialAccounts: { id: SocialId; label: string; href: string }[] = [
-  { id: "linkedin", label: "MedTech on LinkedIn", href: "https://www.linkedin.com/in/medtechacceak-medtech-accelerator-east-africa-kenya-92a590310/" },
+  { id: "linkedin", label: "MedTech on LinkedIn", href: "https://www.linkedin.com/in/medtech-kenyattauniversity/" }, // 2026-12-12 (M5)
   { id: "instagram", label: "MedTech on Instagram", href: "https://www.instagram.com/medtechaccelerator/" },
   { id: "facebook", label: "MedTech on Facebook", href: "https://www.facebook.com/profile.php?id=61560257332727" },
   { id: "x", label: "MedTech on X", href: "https://x.com/eak_med62812" },

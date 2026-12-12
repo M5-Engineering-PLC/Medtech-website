@@ -1,13 +1,15 @@
-// Media page: event and studio photographs with a lightbox, then the latest newsletter stories. Modelled on the CDIE media page.
+// Media page: every newsletter, then event and studio photographs with a lightbox. Modelled on the CDIE media page.
+// 2026-12-12 (M5): the Newsletters page merged in here; old /newsletter addresses redirect.
 
+import { EventCards } from "@/components/blocks/EventCards";
 import { NewsletterGrid } from "@/components/blocks/NewsletterGrid";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
-import { mediaCopy, mediaGroups } from "@/content/media";
+import { events, mediaCopy, mediaGroups } from "@/content/media";
 import { posts } from "@/content/newsletter";
 import { galleryCopy } from "@/content/ui";
-import { withPhoto } from "@/lib/photo";
+import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: mediaCopy.title, description: mediaCopy.description, path: "/media" });
@@ -16,14 +18,18 @@ export default function MediaPage() {
   return (
     <>
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
-      {mediaGroups.map(({ title, photos }) => (
-        <Section key={title} title={title}>
+      <Section id="newsletters" title={mediaCopy.stories}>
+        <NewsletterGrid items={posts.map(withPhoto)} />
+      </Section>
+      {/* 2026-12-12 (M5): events are cards with a short description, linking to the social post. */}
+      <Section id="events" title={mediaCopy.events} standfirst={mediaCopy.eventsStandfirst} tone="surface">
+        <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} />
+      </Section>
+      {mediaGroups.map(({ title, photos }, index) => (
+        <Section key={title} title={title} tone={index % 2 === 0 ? undefined : "surface"}>
           <MediaGallery photos={photos} copy={galleryCopy.lightbox} />
         </Section>
       ))}
-      <Section title={mediaCopy.stories} tone="surface">
-        <NewsletterGrid items={posts.slice(0, 3).map(withPhoto)} />
-      </Section>
     </>
   );
 }

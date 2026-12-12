@@ -34,7 +34,6 @@ export function TeamGrid({ people }: { people: Person[] }) {
             {person.linkedin ? (
               <a href={person.linkedin} target="_blank" rel="noreferrer" className="link-arrow">
                 LinkedIn<span className="sr-only"> profile of {person.name} (opens in a new tab)</span>
-                <span className="arrow" aria-hidden="true">↗</span>
               </a>
             ) : null}
           </div>

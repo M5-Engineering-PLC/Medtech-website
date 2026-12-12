@@ -108,7 +108,6 @@ export function EnquiryForm({
       <button type="submit" disabled={state === "sending"} className="button button-green w-full sm:w-auto sm:self-start">
         {state === "sending" ? <span className="spinner" aria-hidden="true" /> : null}
         {state === "sending" ? sending : submit}
-        {state === "sending" ? null : <span className="arrow" aria-hidden="true">→</span>}
       </button>
     </form>
   );

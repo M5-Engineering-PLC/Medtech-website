@@ -8,7 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { PhotoGrid } from "@/components/sections/PhotoGrid";
 import { Section } from "@/components/sections/Section";
 import { galleryDesign } from "@/content/design";
-import { facilities, studioHero, studioPhotos, studioVisit } from "@/content/studio";
+import { facilities, facilityActionHref, facilityPhotoSources, studioHero, studioPhotos, studioVisit } from "@/content/studio";
 import { galleryCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
@@ -19,11 +19,12 @@ export default function StudioPage() {
   return (
     <>
       <PageHero {...studioHero} />
+      {/* 2026-12-12 (M5): facilities first, each with its photograph; the other photographs after. */}
       <Section>
-        <PhotoGrid photos={studioPhotos.flatMap((photo) => available(photo) ?? [])} copy={galleryCopy} design={galleryDesign} />
+        <FacilityList items={facilities.map((facility) => ({ ...facility, photo: available(facility.photo) }))} actionHref={facilityActionHref} />
       </Section>
       <Section tone="surface">
-        <FacilityList items={facilities} />
+        <PhotoGrid photos={studioPhotos.filter((photo) => !facilityPhotoSources.includes(photo.src)).flatMap((photo) => available(photo) ?? [])} copy={galleryCopy} design={galleryDesign} />
         <CallToAction {...studioVisit} />
       </Section>
     </>

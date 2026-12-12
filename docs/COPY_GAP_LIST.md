@@ -47,7 +47,7 @@ approach, so most gaps below are decisions, not typing.
 
 ### 2.4 East Africa Biodesign
 
-- No page on the site. The final document asks for an overview, partners, a LinkedIn button (https://www.linkedin.com/company/east-africa-biodesign/), Meet the Fellows (Class of 2025: Susan Giatu, Longinus Okumu, Edwin Lubanga, Lisa Nzau), an always-present How to Apply block, and a Meet the Faculty page that refers to eabiodesign.org.
+- No page on the site. The final document asks for an overview, partners, a LinkedIn button (https://www.linkedin.com/company/east-africa-biodesign/), Meet the Fellows (Class of 2025: Susan Gitau, Longinus Okumu, Edwin Lubanga, Lisa Nzau), an always-present How to Apply block, and a Meet the Faculty page that refers to eabiodesign.org.
 - The home fellowship panel names Stanford and UGHE, but not the University of Rwanda. The final document names all three.
 
 ### 2.5 Newsletter and Events
@@ -85,6 +85,19 @@ approach, so most gaps below are decisions, not typing.
 | Not listed | Prof. Anthony Wanyoro, Dr. Kenneth Iloka, Prof. George Otieno (EAB Fellowship Faculty) |
 
 The final document also mentions a "Prof. Agina" whose title is to be supplied, but does not list them.
+
+### 3.3 About Us, "What we do" paragraph
+
+Added 2026-12-12 and approved by M5 for the site. It replaces the old second
+mission paragraph, which the final document says not to carry forward. The
+client verifies the wording at the review:
+
+"Our aim is a lasting health technology innovation ecosystem in East Africa.
+With Stanford Biodesign, the University of Global Health Equity and the
+University of Rwanda, we bring academic, local and international partners
+together to train the people who teach innovation, run the East Africa
+Biodesign Fellowship, and give innovators the space and tools to turn ideas
+into working devices, in service of global health equity."
 
 ## 4. Assets still needed (from section 8 of the final document)
 

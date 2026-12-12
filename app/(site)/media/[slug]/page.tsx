@@ -1,9 +1,11 @@
 // One newsletter post, retyped from the old site. Every post is built at deploy time.
+// 2026-12-12 (M5): Newsletters merged into Media, so posts live at /media/<id>.
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PostBody } from "@/components/blocks/PostBody";
+import { mediaCopy } from "@/content/media";
 import { posts } from "@/content/newsletter";
 import { available } from "@/lib/photo";
 import { postParagraphs } from "@/lib/posts";
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((item) => item.id === slug);
-  return post ? pageMetadata({ title: post.title, description: post.summary, path: `/newsletter/${post.id}` }) : {};
+  return post ? pageMetadata({ title: post.title, description: post.summary, path: `/media/${post.id}` }) : {};
 }
 
 export default async function PostPage({ params }: Params) {
@@ -30,7 +32,7 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <PostBody
-      back={{ label: "← All newsletters", href: "/newsletter" }}
+      back={{ label: mediaCopy.back, href: "/media#newsletters" }}
       title={post.title}
       date={post.date}
       image={available(post.image)}

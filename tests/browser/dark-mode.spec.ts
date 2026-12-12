@@ -116,10 +116,6 @@ for (const scheme of ["light", "dark"] as const) {
       ".home-hero-content .hero-lead",
     ]);
 
-    await page.keyboard.press("Control+k");
-    await expect(page.getByRole("dialog", { name: "Search the site" }).getByRole("option", { selected: true })).toBeVisible();
-    await expectTextContrast(page, ['.palette [role="option"][aria-selected="true"]']);
-
     await page.goto("/studio");
     await page.locator(".cta-panel").scrollIntoViewIfNeeded();
     await expectTextContrast(page, [".cta-panel h2", ".cta-panel p"]);

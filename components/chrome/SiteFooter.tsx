@@ -10,9 +10,8 @@ import Link from "next/link";
 
 import type { SocialId } from "@/content/site";
 import type { NavItem } from "@/content/types";
-import type { openHoursCopy, wordmarkCopy } from "@/content/ui";
+import type { wordmarkCopy } from "@/content/ui";
 
-import { OpenNow, type OpenHours } from "./OpenNow";
 import { SocialIcon } from "./SocialIcon";
 
 export type SiteFooterProps = {
@@ -21,18 +20,16 @@ export type SiteFooterProps = {
     email: string;
     phones: readonly { label: string; href: string }[];
     hours: string;
-    openHours: OpenHours;
     location: string;
     mapHref: string;
   };
   longName: string;
   institution: string;
   wordmark: typeof wordmarkCopy;
-  hoursCopy: typeof openHoursCopy;
   socialAccounts: { id: SocialId; label: string; href: string }[];
 };
 
-export function SiteFooter({ items, contact, longName, institution, wordmark, hoursCopy, socialAccounts }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts }: SiteFooterProps) {
   return (
     <footer className="site-footer relative mt-(--band-y) overflow-hidden">
       <div aria-hidden="true" className="blueprint-grid grid-under-text absolute inset-0" />
@@ -72,7 +69,8 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, ho
               </li>
             ))}
             <li className="flex min-h-hit items-center text-footer-fg-muted">
-              <OpenNow hours={contact.openHours} label={contact.hours} copy={hoursCopy} />
+              {/* 2026-12-12 (M5): plain hours, no open or closed state. */}
+              {contact.hours}
             </li>
             <li>
               <a href={contact.mapHref} target="_blank" rel="noreferrer" className="footer-link">

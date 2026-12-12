@@ -586,14 +586,74 @@
     box-shadow: none;
   }
 
-  .hero-slide-count {
-    min-width: 3.25rem;
-    font-family: var(--font-display);
-    font-size: var(--text-fine);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    letter-spacing: 0.04em;
+  /* 2026-12-12 (M5): dots replace the counter and arrows. Each dot has a full touch target; the current one is a bar that fills while its photograph shows. */
+  .hero-slide-dot {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: var(--spacing-hit);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hero-slide-dot > span {
+    position: relative;
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: 0 0 0 1px rgb(4 40 27 / 0.35);
+    transition: width var(--motion-glide) var(--ease-out-expo), background-color var(--motion-swift);
+  }
+
+  .hero-slide-dot:hover > span {
+    background: rgb(255 255 255 / 0.85);
+  }
+
+  .hero-slide-dot[aria-current] > span {
+    width: 1.75rem;
+    background: rgb(255 255 255 / 0.45);
+  }
+
+  .hero-slide-dot[aria-current] > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-on-dark);
+    transform-origin: left;
+  }
+
+  .hero-slide-dot[data-running] > span::after {
+    animation: hero-dot-fill var(--slide-ms, 6500ms) linear both;
+  }
+
+  .hero-slide-dot:focus-visible {
+    outline: none;
+  }
+
+  .hero-slide-dot:focus-visible > span {
+    outline: 2px solid var(--color-on-dark);
+    outline-offset: 3px;
+  }
+
+  .hero-slide-controls .hero-slide-button {
+    margin-inline-start: 0.5rem;
+    font-size: var(--text-micro);
+  }
+
+  @keyframes hero-dot-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide-dot > span { transition: none; }
+    .hero-slide-dot[data-running] > span::after { animation: none; }
   }
 
   /* Phones: keep the slider controls clear of the hero actions. */
@@ -737,6 +797,7 @@
     position: relative;
     z-index: 1;
     display: inline-flex;
+    white-space: nowrap; /* 2026-12-12: labels broke mid-word as the bar condensed. */
     align-items: center;
     height: var(--spacing-hit);
     padding-inline: 0.875rem;
@@ -750,64 +811,6 @@
   .nav-link[aria-current] {
     color: var(--color-accent-strong);
   }
-
-  .kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.375rem;
-    height: 1.375rem;
-    padding-inline: 0.3rem;
-    border: 1px solid var(--color-border);
-    border-bottom-width: 2px;
-    border-radius: var(--radius-xs);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--color-fg-subtle);
-    background: var(--color-bg-raised);
-    white-space: nowrap;
-  }
-
-  /* Command palette */
-  .palette {
-    width: min(36rem, calc(100vw - 2rem));
-    margin: 12vh auto auto;
-    padding: 0;
-    border: 1px solid var(--color-border-soft);
-    border-radius: var(--radius-lg);
-    background: var(--color-bg-raised);
-    color: var(--color-fg);
-    box-shadow: var(--shadow-3);
-  }
-
-  .palette::backdrop {
-    background: light-dark(rgb(4 40 27 / 0.35), rgb(8 23 18 / 0.72));
-    backdrop-filter: blur(4px);
-  }
-
-  .palette:focus-within {
-    outline: 2px solid light-dark(transparent, var(--color-focus));
-    outline-offset: 3px;
-  }
-
-  .palette[open] {
-    animation: palette-in var(--motion-swift) var(--ease-out-expo);
-  }
-
-  @keyframes palette-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.98);
-    }
-  }
-
-  /* Open-now status dot */
-  .status-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: currentColor;
-  }
-
 
   /*
     Work order 2026-12-04, page transitions: the logo shows once, when the site
@@ -1232,6 +1235,13 @@
     background: var(--color-border-soft);
   }
 
+  /* An odd last logo fills the row on phones rather than leaving an empty cell. */
+  @media (width < 40rem) {
+    .partner-grid > li:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+
   @media (min-width: 40rem) {
     .partner-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1249,8 +1259,8 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    min-height: 7rem;
-    padding: 1.25rem;
+    min-height: 8.5rem;
+    padding: 0.875rem;
     background: var(--color-bg-raised);
     font-family: var(--font-display);
     font-size: var(--text-fine);
@@ -1263,6 +1273,12 @@
   }
 
   /* Meeting review 2026-12-12: partner logos show in full colour, on a light pad in dark mode. */
+  /* 2026-12-12 (M5): logos a step larger; the cell padding gives way to them. */
+  .partner-logo {
+    max-height: 5.5rem;
+    max-width: 100%;
+  }
+
   .partner-cell img {
     padding: 0.4rem 0.6rem;
     border-radius: var(--radius-sm);
@@ -2091,9 +2107,28 @@
     line-height: 1.3;
   }
   .lab-index {
+    flex: 0 0 auto;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     opacity: 0.6;
     font-size: 0.75rem;
+  }
+  /* 2026-12-12 mobile check: narrow tiles split the number over two lines. Phones show the caption alone, on one line. */
+  @media (width < 40rem) {
+    .lab-caption {
+      inset: auto 0 0 0;
+      padding: 1.6rem 0.7rem 0.5rem;
+      border-radius: 0;
+      background: linear-gradient(0deg, rgb(10 11 9 / 0.72), transparent);
+      backdrop-filter: none;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 1;
+      transform: none;
+    }
+    .lab-index { display: none; }
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .lab-figure:hover img { transform: scale(1.05); }
@@ -2250,4 +2285,46 @@
     .media-frame img { object-fit: cover; }
   }
   .media-photo > span[aria-hidden] { font-size: var(--text-fine); color: var(--color-fg-muted); }
+}
+
+/* Newsletter cards, 2026-12-12: the blurred backdrop behind a small photograph shown whole. */
+@layer components {
+  .news-card-backdrop {
+    filter: blur(18px) saturate(1.1);
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+/* Studio facilities beside their photographs, 2026-12-12 (M5). Photograph and text alternate sides on wide screens. */
+@layer components {
+  .facility-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .facility-row {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .facility-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+  }
+  .facility-photo .photo-label {
+    right: 1.25rem;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  }
+  @media (min-width: 48rem) {
+    .facility-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .facility-row:nth-child(even) .facility-photo {
+      order: 2;
+    }
+  }
 }

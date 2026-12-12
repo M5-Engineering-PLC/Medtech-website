@@ -1,20 +1,3 @@
-export const paletteCopy = {
-  title: "Search the site",
-  searchLabel: "Search pages and contact options",
-  placeholder: "Go to a page or get in touch",
-  empty: "No match. Try another word.",
-  openShortcut: "Ctrl K",
-  closeShortcut: "Esc",
-};
-
-export const commandCopy = {
-  home: "Home",
-  groups: { page: "Page", action: "Action", enquiry: "Enquiry", contact: "Contact" },
-  enquiryPrefix: "Enquire: ",
-  emailPrefix: "Email ",
-  phonePrefix: "Call ",
-};
-
 export const navCopy = {
   label: "Main",
   home: "MedTech home",
@@ -24,7 +7,6 @@ export const navCopy = {
 };
 
 export const wordmarkCopy = { lead: "Med", accent: "Tech" };
-export const openHoursCopy = { open: "Open now", closed: "Closed now" };
 
 export const galleryCopy = {
   figure: "Fig.",
@@ -35,10 +17,10 @@ export const galleryCopy = {
 export const heroSlidesCopy = {
   role: "slider",
   label: "Photographs of the MedTech Accelerator",
-  controls: "Slider controls",
-  previous: "Previous photograph",
-  next: "Next photograph",
+  controls: "Choose a photograph",
+  /** Each dot reads "Photograph 2 of 4". 2026-12-12 (M5): dots, no counter or arrows. */
+  dot: "Photograph ",
+  countSeparator: " of ",
   pause: "Pause the slider",
   play: "Play the slider",
-  countSeparator: " of ",
 };

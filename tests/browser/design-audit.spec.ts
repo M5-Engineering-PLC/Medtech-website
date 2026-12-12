@@ -96,46 +96,18 @@ const atLeast44 = async (target: Locator) => {
 test("phone controls and footer social links give a 44 px hit area", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/");
-  await atLeast44(page.getByRole("button", { name: "Search the site" }));
   await atLeast44(page.getByRole("button", { name: "Open menu" }));
   const social = page.getByRole("list", { name: "Social media" }).getByRole("link");
   await expect(social).not.toHaveCount(0);
   for (const link of await social.all()) await atLeast44(link);
 });
 
-test("desktop nav links, search and Book a visit are 44 px tall", async ({ page }) => {
+test("desktop nav links and Book a visit are 44 px tall", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   const banner = page.getByRole("banner");
   for (const link of await banner.getByRole("navigation", { name: "Main", exact: true }).getByRole("link").all()) await atLeast44(link);
-  await atLeast44(banner.getByRole("button", { name: "Search the site" }));
   await atLeast44(banner.getByRole("link", { name: "Book a visit" }));
-});
-
-test("the palette opens on pages and the main action, and finds specific enquiries by name", async ({ page }) => {
-  await page.goto("/");
-  await page.keyboard.press("Control+k");
-  const options = page.getByRole("dialog", { name: "Search the site" }).getByRole("option");
-  await expect(options).toHaveCount(10);
-  await expect(options.nth(0)).toHaveText(/^Home/);
-  await expect(options.nth(5)).toHaveText(/^Book a visit/);
-  await expect(options.filter({ hasText: "Enquire:" })).toHaveText([/Enquire: General enquiry/]);
-
-  await page.keyboard.type("media");
-  await expect(options).toHaveText([/Enquire: Media/]);
-});
-
-test("the open-now pill announces a change of state, not its first reading", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-12-07T13:59:30Z") }); // Monday 16:59:30 in Nairobi
-  await page.goto("/");
-  const footer = page.getByRole("contentinfo");
-  const status = footer.getByRole("status");
-  await expect(footer.getByText("Open now", { exact: true }).first()).toBeVisible();
-  await expect(status).toHaveText("");
-
-  await page.clock.runFor(61_000);
-  await expect(footer.getByText("Closed now", { exact: true }).first()).toBeVisible();
-  await expect(status).toHaveText("Closed now");
 });
 
 for (const [width, height] of [[320, 667], [375, 667]]) {
