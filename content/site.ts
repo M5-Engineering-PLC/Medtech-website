@@ -42,7 +42,9 @@ export const dock: NavItem[] = nav;
   Two numbers were in use on the old site; both are kept until the team names
   one. The email shown on the old site was stanfordbiodesignproject@ku.ac.ke,
   but its mail link sent to sales@medtech.co.ke. The visible address is used;
-  the conflict is recorded in docs/BUILD_PLAN.md.
+  the conflict is recorded in docs/BUILD_PLAN.md. 2026-12-12 (M5): every mail
+  link and the contact form go to this one working address, as the final
+  document asks; sales@medtech.co.ke is not used anywhere.
 */
 export const contact = {
   email: "stanfordbiodesignproject@ku.ac.ke",
@@ -58,7 +60,7 @@ export const contact = {
 export type SocialId = "linkedin" | "instagram" | "facebook" | "x" | "tiktok";
 
 export const socialAccounts: { id: SocialId; label: string; href: string }[] = [
-  { id: "linkedin", label: "MedTech on LinkedIn", href: "https://www.linkedin.com/in/medtechacceak-medtech-accelerator-east-africa-kenya-92a590310/" },
+  { id: "linkedin", label: "MedTech on LinkedIn", href: "https://www.linkedin.com/in/medtech-kenyattauniversity/" }, // 2026-12-12 (M5)
   { id: "instagram", label: "MedTech on Instagram", href: "https://www.instagram.com/medtechaccelerator/" },
   { id: "facebook", label: "MedTech on Facebook", href: "https://www.facebook.com/profile.php?id=61560257332727" },
   { id: "x", label: "MedTech on X", href: "https://x.com/eak_med62812" },
