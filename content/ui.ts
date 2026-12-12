@@ -1,20 +1,3 @@
-export const paletteCopy = {
-  title: "Search the site",
-  searchLabel: "Search pages and contact options",
-  placeholder: "Go to a page or get in touch",
-  empty: "No match. Try another word.",
-  openShortcut: "Ctrl K",
-  closeShortcut: "Esc",
-};
-
-export const commandCopy = {
-  home: "Home",
-  groups: { page: "Page", action: "Action", enquiry: "Enquiry", contact: "Contact" },
-  enquiryPrefix: "Enquire: ",
-  emailPrefix: "Email ",
-  phonePrefix: "Call ",
-};
-
 export const navCopy = {
   label: "Main",
   home: "MedTech home",

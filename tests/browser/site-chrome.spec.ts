@@ -22,25 +22,6 @@ test("mobile menu opens, accepts keyboard focus and closes with Escape", async (
   await expect(page.locator("main :focus")).toHaveCount(1);
 });
 
-test("Ctrl+K finds the Fellowship and Enter preselects its enquiry reason", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
-  await page.keyboard.press("Control+k");
-
-  const dialog = page.getByRole("dialog", { name: "Search the site" });
-  await expect(dialog).toBeVisible();
-  const search = dialog.getByRole("combobox", { name: "Search pages and contact options" });
-  await expect(search).toBeFocused();
-  await page.keyboard.type("fell");
-  await expect(dialog.getByRole("option")).toHaveText([/Fellowship/]);
-
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/contact?topic=fellowship");
-  const reason = page.getByRole("combobox", { name: "What is your enquiry about?" });
-  await expect(reason).toBeVisible();
-  await expect(reason).toHaveValue("fellowship");
-});
-
 test("main navigation marks a current page and a current section", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   const nav = page.getByRole("navigation", { name: "Main", exact: true });

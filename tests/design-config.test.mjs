@@ -12,7 +12,7 @@ const css = read("app/globals.css");
 
 // The config exactly as given on 2026-12-10. A change needs Munene's approval.
 const GIVEN = {
-  navStyle: '"island"', navInd: '"lens"', navShrink: "true", navCta: "true", navSearch: "true", navOpen: "false",
+  navStyle: '"island"', navInd: '"lens"', navShrink: "true", navCta: "true", navSearch: "false", navOpen: "false",
   navTone: '"light"', mobileNav: '"dock"', heroStyle: '"bleed"', heroGlass: "true", parallax: "true",
   galLayout: '"film"', galFilter: "true", galHover: '"tilt"', galCaption: '"hover"', galLightbox: "true", galGap: "9",
   tourMode: '"guided"', tourAuto: "true", tourPin: '"pulse"', tourCard: '"side"',

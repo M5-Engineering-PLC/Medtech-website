@@ -22,7 +22,7 @@ export const design = {
   navInd: "lens",
   navShrink: true,
   navCta: true,
-  navSearch: true,
+  navSearch: false, // 2026-12-12 (M5): no site search; the site is small.
   navOpen: false, // 2026-12-12 (M5): no open or closed state anywhere on the site.
   navTone: "light",
   mobileNav: "dock",
@@ -69,7 +69,6 @@ export const navDesign = {
   indicator: design.navInd,
   shrink: design.navShrink,
   cta: design.navCta,
-  search: design.navSearch,
   tone: design.navTone,
   mobile: design.mobileNav,
 };
