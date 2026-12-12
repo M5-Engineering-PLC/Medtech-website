@@ -78,6 +78,8 @@ export const labTiles: LabTile[] = [
   { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", caption: "Co-working room" },
   { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", caption: "The front row" },
   { src: "/photos/revamp/workstations.webp", alt: "Design workstations in the studio", caption: "Design workstations", span: "wide" },
+  // 2026-12-12 (M5): one more photograph fills the gap at the right of the last rows.
+  { src: "/photos/lab/ceremony-guest-pinstripe.webp", alt: "A guest in a dark blue suit seated at the ceremony", caption: "Guests", span: "tall" },
 ];
 
 export const partnersCopy = {

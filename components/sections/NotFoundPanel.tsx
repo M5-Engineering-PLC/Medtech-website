@@ -10,7 +10,7 @@ export function NotFoundPanel({ eyebrow, title, action }: { eyebrow: string; tit
         <p className="kicker">{eyebrow}</p>
         <h1>{title}</h1>
         <Link href={action.href} className="button button-light mt-2">
-          {action.label} <span className="arrow" aria-hidden="true">→</span>
+          {action.label}
         </Link>
       </div>
     </main>

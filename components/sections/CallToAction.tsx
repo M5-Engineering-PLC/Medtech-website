@@ -14,7 +14,7 @@ export function CallToAction({ title, body, action }: CallToActionProps) {
           <p className="mt-3 text-lead text-surface/80">{body}</p>
         </div>
         <Link href={action.href} className="button button-light shrink-0">
-          {action.label} <span className="arrow" aria-hidden="true">→</span>
+          {action.label}
         </Link>
       </div>
     </div>

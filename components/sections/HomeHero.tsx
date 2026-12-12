@@ -50,7 +50,6 @@ export function HomeHero({ title, standfirst, slides, primary, secondary, place,
           <div className="hero-actions flex flex-wrap">
             <Link href={primary.href} className="button button-green">
               {primary.label}
-              <span aria-hidden="true" className="arrow">→</span>
             </Link>
             <Link href={secondary.href} className="button button-line-light">
               {secondary.label}

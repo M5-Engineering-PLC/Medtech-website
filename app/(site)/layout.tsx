@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { Backdrop } from "@/components/chrome/Backdrop";
 import type { Command } from "@/components/chrome/CommandPalette";
 import { MobileDock } from "@/components/chrome/MobileDock";
-import { OpenNow } from "@/components/chrome/OpenNow";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { SkipLink } from "@/components/chrome/SkipLink";
@@ -14,7 +13,7 @@ import { topics } from "@/content/contact";
 import { design, navDesign } from "@/content/design";
 import { contact, dock, nav, site, socialAccounts } from "@/content/site";
 import { studioVisit } from "@/content/studio";
-import { commandCopy, navCopy, openHoursCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
+import { commandCopy, navCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 
 /*
@@ -52,7 +51,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         palette={paletteCopy}
         wordmark={wordmarkCopy}
         tone={navDesign.tone}
-        status={navDesign.openNow ? <OpenNow hours={contact.openHours} copy={openHoursCopy} tone="nav" announce={false} /> : undefined}
       />
       <main id="main">{children}</main>
       {navDesign.mobile === "dock" ? <MobileDock items={dock} label={navCopy.dock} /> : null}
@@ -62,7 +60,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         longName={site.longName}
         institution={site.institution}
         wordmark={wordmarkCopy}
-        hoursCopy={openHoursCopy}
         socialAccounts={socialAccounts}
       />
       <Analytics />

@@ -23,7 +23,7 @@ export const design = {
   navShrink: true,
   navCta: true,
   navSearch: true,
-  navOpen: true,
+  navOpen: false, // 2026-12-12 (M5): no open or closed state anywhere on the site.
   navTone: "light",
   mobileNav: "dock",
   heroStyle: "bleed",
@@ -70,7 +70,6 @@ export const navDesign = {
   shrink: design.navShrink,
   cta: design.navCta,
   search: design.navSearch,
-  openNow: design.navOpen,
   tone: design.navTone,
   mobile: design.mobileNav,
 };

@@ -8,8 +8,11 @@ export const legacyRedirects: Redirect[] = [
   { source: "/about-us", destination: "/about", permanent: true },
   { source: "/contact-us", destination: "/contact", permanent: true },
   { source: "/contacts", destination: "/contact", permanent: true },
-  { source: "/newsletter-events", destination: "/newsletter", permanent: true },
-  { source: "/newsletter-events/:path*", destination: "/newsletter", permanent: true },
+  { source: "/newsletter-events", destination: "/media#newsletters", permanent: true },
+  { source: "/newsletter-events/:path*", destination: "/media#newsletters", permanent: true },
+  // 2026-12-12 (M5): Newsletters merged into Media. Post ids are listed one by one, because /newsletter/ also serves the post images.
+  { source: "/newsletter", destination: "/media#newsletters", permanent: true },
+  ...oldPostSlugs.map(({ id }) => ({ source: `/newsletter/${id}`, destination: `/media/${id}`, permanent: true })),
   { source: "/accelerator-facilities", destination: "/studio", permanent: true },
   { source: "/accelerator-facilities/:path*", destination: "/studio", permanent: true },
   { source: "/launchpad-design-studio", destination: "/studio", permanent: true },
@@ -17,5 +20,5 @@ export const legacyRedirects: Redirect[] = [
   { source: "/medtech-accelerator-programs", destination: "/about#what-we-do", permanent: true },
   { source: "/medtech-accelerator-programs/:path*", destination: "/about#what-we-do", permanent: true },
   { source: "/eabapplications", destination: "/#fellowship", permanent: true },
-  ...oldPostSlugs.map(({ id, oldSlug }) => ({ source: `/${oldSlug}`, destination: `/newsletter/${id}`, permanent: true })),
+  ...oldPostSlugs.map(({ id, oldSlug }) => ({ source: `/${oldSlug}`, destination: `/media/${id}`, permanent: true })),
 ];

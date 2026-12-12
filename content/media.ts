@@ -5,8 +5,10 @@ import type { Photo } from "./types";
 export const mediaCopy = {
   eyebrow: "MedTech",
   title: "Media",
-  description: "Browse photographs from MedTech events and the studio, and read stories from the newsletter.",
-  stories: "Stories",
+  description: "Read the newsletters and browse photographs from MedTech events and the studio.",
+  /* 2026-12-12 (M5): the Newsletters page merged into Media. */
+  stories: "Newsletters",
+  back: "All newsletters",
 };
 
 function photographs(folder: string, entries: [string, string][]): Photo[] {

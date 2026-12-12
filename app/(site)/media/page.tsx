@@ -1,4 +1,5 @@
-// Media page: event and studio photographs with a lightbox, then the latest newsletter stories. Modelled on the CDIE media page.
+// Media page: every newsletter, then event and studio photographs with a lightbox. Modelled on the CDIE media page.
+// 2026-12-12 (M5): the Newsletters page merged in here; old /newsletter addresses redirect.
 
 import { NewsletterGrid } from "@/components/blocks/NewsletterGrid";
 import { MediaGallery } from "@/components/sections/MediaGallery";
@@ -16,14 +17,14 @@ export default function MediaPage() {
   return (
     <>
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
-      {mediaGroups.map(({ title, photos }) => (
-        <Section key={title} title={title}>
+      <Section id="newsletters" title={mediaCopy.stories}>
+        <NewsletterGrid items={posts.map(withPhoto)} />
+      </Section>
+      {mediaGroups.map(({ title, photos }, index) => (
+        <Section key={title} title={title} tone={index % 2 === 0 ? "surface" : undefined}>
           <MediaGallery photos={photos} copy={galleryCopy.lightbox} />
         </Section>
       ))}
-      <Section title={mediaCopy.stories} tone="surface">
-        <NewsletterGrid items={posts.slice(0, 3).map(withPhoto)} />
-      </Section>
     </>
   );
 }

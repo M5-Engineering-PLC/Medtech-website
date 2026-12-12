@@ -13,7 +13,11 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
         <li key={post.id} className="card-hit group flex flex-col overflow-hidden rounded-lg border border-border-soft bg-bg-raised shadow-1">
           <div className="relative aspect-[16/10] overflow-hidden bg-accent-quiet">
             {post.image ? (
-              <Image src={post.image.src} alt={post.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+              <>
+                {/* 2026-12-12: most newsletter photographs are small. The whole photograph shows, never stretched to fill; a soft copy of it fills the frame behind. */}
+                <Image src={post.image.src} alt="" aria-hidden="true" fill sizes="64px" className="news-card-backdrop object-cover" />
+                <Image src={post.image.src} alt={post.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain" />
+              </>
             ) : (
               <span aria-hidden="true" className="brand-panel absolute inset-0" />
             )}
@@ -25,7 +29,7 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
             {post.href ? (
               <div className="mt-auto border-t border-border-soft pt-4">
                 <Link href={post.href} className="stretch link-arrow">
-                  Read more <span className="arrow" aria-hidden="true">→</span>
+                  Read more
                 </Link>
               </div>
             ) : null}

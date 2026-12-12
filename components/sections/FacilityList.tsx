@@ -19,7 +19,6 @@ export function FacilityList({ items, actionHref }: { items: readonly Facility[]
             {facility.action ? (
               <Link href={actionHref} className="link-arrow">
                 {facility.action}
-                <span aria-hidden="true" className="arrow">→</span>
               </Link>
             ) : null}
           </div>

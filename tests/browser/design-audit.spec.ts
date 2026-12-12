@@ -122,20 +122,7 @@ test("the palette opens on pages and the main action, and finds specific enquiri
   await expect(options.filter({ hasText: "Enquire:" })).toHaveText([/Enquire: General enquiry/]);
 
   await page.keyboard.type("media");
-  await expect(options).toHaveText([/Enquire: Media/]);
-});
-
-test("the open-now pill announces a change of state, not its first reading", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-12-07T13:59:30Z") }); // Monday 16:59:30 in Nairobi
-  await page.goto("/");
-  const footer = page.getByRole("contentinfo");
-  const status = footer.getByRole("status");
-  await expect(footer.getByText("Open now", { exact: true }).first()).toBeVisible();
-  await expect(status).toHaveText("");
-
-  await page.clock.runFor(61_000);
-  await expect(footer.getByText("Closed now", { exact: true }).first()).toBeVisible();
-  await expect(status).toHaveText("Closed now");
+  await expect(options.filter({ hasText: "Enquire:" })).toHaveText([/Enquire: Media/]);
 });
 
 for (const [width, height] of [[320, 667], [375, 667]]) {

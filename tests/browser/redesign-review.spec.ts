@@ -172,8 +172,8 @@ test("redesign copy renders with the existing wording and comes from content", a
   await page.clock.setFixedTime(new Date("2026-12-08T07:00:00Z"));
   await page.goto("/studio");
   await expect(page.getByRole("banner").getByRole("link", { name: "MedTech home" })).toHaveText("MedTech");
-  await expect(page.getByRole("contentinfo").getByText("Open now", { exact: true })).toBeVisible();
-  await expect(page.getByRole("group", { name: "Filter photos" }).getByRole("button", { name: /Spaces/ })).toBeVisible();
+  await expect(page.getByRole("contentinfo").getByText(/Open now|Closed now/)).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Filter photos" }).getByRole("button", { name: /Rooms/ })).toBeVisible();
   await page.getByRole("button", { name: "The co-working room with long timber tables and a screen" }).click();
   await expect(page.getByRole("button", { name: "Next photo" })).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -187,7 +187,6 @@ test("redesign copy renders with the existing wording and comes from content", a
   const rules = [
     ["app/(site)/layout.tsx", /Enquire: |Email \$\{|Call \$\{|label: "Home"/],
     ["components/chrome/CommandPalette.tsx", /Go to a page or get in touch|No match\. Try another word\./],
-    ["components/chrome/OpenNow.tsx", /Open now|Closed now/],
     ["components/chrome/Wordmark.tsx", /Med<span|1\.0625rem/],
     ["components/chrome/SiteNav.tsx", /0\.9375rem/],
     ["components/blocks/GalleryChips.tsx", /"All"|"Spaces"|"Making"|"People"|Filter photos/],

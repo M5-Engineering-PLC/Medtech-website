@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import type { NavItem, Photo } from "@/content/types";
 import type { navCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
@@ -26,13 +26,11 @@ export type SiteNavProps = {
   wordmark: typeof wordmarkCopy;
   /** Revamp config `navTone`: the island's glass tone. */
   tone?: "light" | "dark";
-  /** Revamp config `navOpen`: the open-now pill, shown on wide screens. */
-  status?: ReactNode;
 };
 
 type Lens = { left: number; width: number; shown: boolean };
 
-export function SiteNav({ items, name, institution, logo, mark, cta, commands, copy, palette, wordmark, tone, status }: SiteNavProps) {
+export function SiteNav({ items, name, institution, logo, mark, cta, commands, copy, palette, wordmark, tone }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -118,7 +116,6 @@ export function SiteNav({ items, name, institution, logo, mark, cta, commands, c
             </nav>
 
             <div className="flex items-center gap-1.5">
-              {status ? <span className="hidden items-center pr-1 text-fine text-fg-muted xl:inline-flex">{status}</span> : null}
               <CommandPalette commands={commands} copy={palette} />
               <Link href={cta.href} className="button button-green hidden px-4! text-nav sm:inline-flex">
                 {cta.label}

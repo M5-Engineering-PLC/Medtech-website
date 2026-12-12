@@ -22,7 +22,7 @@ export function ServiceCards({ items }: { items: ServiceCard[] }) {
               <h3 className="text-title font-extrabold">{item.title}</h3>
               <p className="mt-2 text-surface/85">{item.summary}</p>
               <Link href={item.href} className="stretch link-arrow">
-                {item.action} <span className="arrow" aria-hidden="true">→</span>
+                {item.action}
               </Link>
             </div>
           </li>

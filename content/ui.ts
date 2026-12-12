@@ -24,7 +24,6 @@ export const navCopy = {
 };
 
 export const wordmarkCopy = { lead: "Med", accent: "Tech" };
-export const openHoursCopy = { open: "Open now", closed: "Closed now" };
 
 export const galleryCopy = {
   figure: "Fig.",
@@ -35,10 +34,10 @@ export const galleryCopy = {
 export const heroSlidesCopy = {
   role: "slider",
   label: "Photographs of the MedTech Accelerator",
-  controls: "Slider controls",
-  previous: "Previous photograph",
-  next: "Next photograph",
+  controls: "Choose a photograph",
+  /** Each dot reads "Photograph 2 of 4". 2026-12-12 (M5): dots, no counter or arrows. */
+  dot: "Photograph ",
+  countSeparator: " of ",
   pause: "Pause the slider",
   play: "Play the slider",
-  countSeparator: " of ",
 };

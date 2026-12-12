@@ -33,15 +33,14 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
             {paragraph}
           </p>
         ))}
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href={apply.href} target="_blank" rel="noreferrer" className="button button-green text-center">
+        {/* 2026-12-12 (M5): the enquiry is a bordered button, stacked under the main one at the same width. */}
+        <div className="mt-3 grid w-full gap-3 sm:w-fit">
+          <a href={apply.href} target="_blank" rel="noreferrer" className="button button-green justify-center text-center">
             {apply.label}
-            <span aria-hidden="true" className="arrow">↗</span>
             <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
           </a>
-          <Link href={site.href} className="link-arrow">
+          <Link href={site.href} className="button button-outline justify-center text-center">
             {site.label}
-            <span aria-hidden="true" className="arrow">→</span>
           </Link>
         </div>
       </div>
