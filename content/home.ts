@@ -44,7 +44,7 @@ export const fellowship = {
   body: [
     "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign and the University of Global Health Equity.",
   ],
-  image: { src: "/photos/lab/cohort-certificates.webp", alt: "East Africa Biodesign fellows holding their certificates at the closing ceremony" } satisfies Photo,
+  image: { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty, partners and a fellow on stage in front of an East Africa Biodesign banner" } satisfies Photo,
   /*
     Decision 2026-12-04 (M5): eabiodesign.org carries the application status
     and details. This site does not repeat them; its main action sends the
@@ -73,7 +73,7 @@ export const labTiles: LabTile[] = [
   { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio", caption: "Workshop benches" },
   { src: "/photos/revamp/high-bench.webp", alt: "A high prototyping bench in the studio", caption: "Prototyping bench" },
   { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", caption: "Transforming African MedTech", span: "wide" },
-  { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty and partners on stage with an East Africa Biodesign banner", caption: "Faculty and partners", span: "wide" },
+  { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", caption: "Faculty and partners", span: "wide" },
   { src: "/photos/lab/ceremony-guest-print.webp", alt: "A fellow in a yellow print outfit at the ceremony", caption: "Fellows", span: "tall" },
   { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", caption: "Co-working room" },
   { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", caption: "The front row" },

@@ -26,7 +26,7 @@ export function Wordmark({ name, institution, logo, mark, size = "nav", copy }: 
         <span className="logo-spin grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-surface shadow-[var(--shadow-1)]">
           <Image src={mark?.src ?? logo.src} alt={logo.alt} width={mark ? 320 : 412} height={mark ? 320 : 382} sizes="40px" className="h-7 w-auto" />
         </span>
-        <span aria-hidden="true" className="font-display text-wordmark font-bold tracking-tight text-fg">
+        <span aria-hidden="true" className="wordmark-text font-display text-wordmark font-bold tracking-tight text-fg">
           {copy.lead}<span className="text-accent">{copy.accent}</span>
         </span>
       </span>

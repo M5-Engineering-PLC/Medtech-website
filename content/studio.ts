@@ -39,10 +39,22 @@ export const studioVisit = {
 */
 export const studioPhotos: Photo[] = [
   { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", group: "spaces" },
-  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions", group: "making" },
+  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions", group: "spaces" },
   { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools", group: "making" },
   { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools", group: "making" },
   { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables", group: "spaces" },
   { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs", group: "spaces" },
   { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building", group: "spaces" },
+  { src: "/photos/prototype.jpg", alt: "A workshop bench with a bench drill, tools and a pallet truck", group: "making" },
+  /*
+    Meeting review 2026-12-12: the studio frames show rooms and tool benches,
+    not work in progress, so "Making" read the same as "Spaces". The filters
+    are now Workshop (tool benches), Rooms and People (event photographs from
+    the Drive folder "More photos here"). Photos of making in progress are
+    requested from the client.
+  */
+  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", group: "people" },
+  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", group: "people" },
+  { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty and partners on stage with an East Africa Biodesign banner", group: "people" },
+  { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", group: "people" },
 ];

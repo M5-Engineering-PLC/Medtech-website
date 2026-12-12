@@ -40,7 +40,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, commands, c
   const toggle = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
   const links = useRef(new Map<string, HTMLAnchorElement>());
-  const condensed = useNavScroll(bar);
+  const { condensed, hidden } = useNavScroll(bar);
 
   const currentFor = (href: string) => {
     if (pathname === href) return "page";
@@ -88,7 +88,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, commands, c
   }, [open]);
 
   return (
-    <header ref={bar} data-condensed={condensed} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
+    <header ref={bar} data-condensed={condensed} data-hidden={hidden && !open} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
       <div className="shell">
         <div className="nav-island mx-auto">
           <div className="nav-island-inner flex items-center justify-between gap-3 py-1.5 pl-2 pr-1.5 transition-[padding] duration-(--motion-glide)">

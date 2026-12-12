@@ -54,32 +54,32 @@
   --color-gold-deep: #b98c1e;
 
   /* 2. Semantic roles, light first and dark second. */
-  --color-fg: light-dark(var(--color-ink), #e7eee9);
-  --color-fg-muted: light-dark(var(--color-ink-2), #becdc5);
-  --color-fg-subtle: light-dark(var(--color-ink-3), #a1b6ac);
-  --color-bg: light-dark(var(--color-paper), #101915);
-  --color-bg-raised: light-dark(var(--color-surface), #1c2a23);
-  --color-bg-muted: light-dark(var(--color-raise), #26382f);
-  --color-accent: light-dark(var(--color-green), #88d1ad);
-  --color-accent-hover: light-dark(color-mix(in srgb, var(--color-green-live) 70%, var(--color-green)), #a8e0c2);
-  --color-accent-strong: light-dark(var(--color-green-deep), #b9e8cf);
-  --color-accent-quiet: light-dark(var(--color-green-wash), #213d32);
+  --color-fg: light-dark(var(--color-ink), #ecebe6);
+  --color-fg-muted: light-dark(var(--color-ink-2), #c4c3bb);
+  --color-fg-subtle: light-dark(var(--color-ink-3), #adaca3);
+  --color-bg: light-dark(var(--color-paper), #131412);
+  --color-bg-raised: light-dark(var(--color-surface), #1d1e1b);
+  --color-bg-muted: light-dark(var(--color-raise), #282924);
+  --color-accent: light-dark(var(--color-green), #a5c7b2);
+  --color-accent-hover: light-dark(color-mix(in srgb, var(--color-green-live) 70%, var(--color-green)), #bcd6c4);
+  --color-accent-strong: light-dark(var(--color-green-deep), #cfe0d3);
+  --color-accent-quiet: light-dark(var(--color-green-wash), #262d28);
   --color-info: light-dark(var(--color-blue), #a1c3ee);
   --color-info-hover: light-dark(var(--color-blue-live), #bdd8fa);
   --color-info-quiet: light-dark(var(--color-blue-wash), #25374b);
-  --color-border: light-dark(var(--color-line), #6d8c7d);
-  --color-border-soft: light-dark(var(--color-line-soft), #34483e);
-  --color-on-accent: light-dark(var(--color-surface), #10231a);
+  --color-border: light-dark(var(--color-line), #7a7c72);
+  --color-border-soft: light-dark(var(--color-line-soft), #373832);
+  --color-on-accent: light-dark(var(--color-surface), #141a16);
   --color-on-dark: var(--color-surface);
-  --color-on-dark-muted: light-dark(var(--color-green-wash), #d5ece0);
+  --color-on-dark-muted: light-dark(var(--color-green-wash), #dedcd4);
   --color-control-strong: var(--color-fg);
   --color-on-control-strong: var(--color-bg-raised);
   --color-on-gold: var(--color-ink);
   --color-warning: light-dark(var(--color-gold-deep), #e1b852);
-  --color-brand-bg: light-dark(var(--color-green-night), #0b1e17);
-  --color-brand-bg-mid: light-dark(var(--color-green-deep), #14362a);
-  --color-brand-bg-end: light-dark(var(--color-green), #17382d);
-  --color-photo-scrim: light-dark(var(--color-ink), #081712);
+  --color-brand-bg: light-dark(var(--color-green-night), #151613);
+  --color-brand-bg-mid: light-dark(var(--color-green-deep), #1c201b);
+  --color-brand-bg-end: light-dark(var(--color-green), #212720);
+  --color-photo-scrim: light-dark(var(--color-ink), #0e0f0d);
   --color-focus: light-dark(var(--color-ink), #b9e8cf);
   --color-focus-inner: light-dark(var(--color-surface), #0b1510);
 
@@ -94,11 +94,11 @@
     Footer colours are checked against the lightest part of the ramp,
     including the crossing of two major grid lines.
   */
-  --color-footer-bg: light-dark(var(--color-green-night), #0a1712);
-  --color-footer-bg-end: light-dark(var(--color-green-deep), #13261e);
+  --color-footer-bg: light-dark(var(--color-green-night), #10110f);
+  --color-footer-bg-end: light-dark(var(--color-green-deep), #191a17);
   --color-footer-fg: var(--color-on-dark);
-  --color-footer-fg-muted: light-dark(var(--color-mist), #c2d5ca);
-  --color-footer-accent: light-dark(var(--color-green-glow), #a2dfbd);
+  --color-footer-fg-muted: light-dark(var(--color-mist), #c9c8c0);
+  --color-footer-accent: light-dark(var(--color-green-glow), #b3cfbd);
   --color-footer-rule: light-dark(rgb(255 255 255 / 0.16), rgb(155 216 183 / 0.21));
 
   /* 3a. Type: a fluid modular scale (about 1.25 on phones, 1.333 wide) */
@@ -135,7 +135,7 @@
   --spacing-hit: 2.75rem;
 
   /* 3d. Elevation: tinted by the deep green, never pure black */
-  --color-shadow-tint: light-dark(var(--color-green-night), #060d09);
+  --color-shadow-tint: light-dark(var(--color-green-night), #080907);
   --shadow-1: 0 1px 2px color-mix(in srgb, var(--color-shadow-tint) 6%, transparent), 0 1px 1px color-mix(in srgb, var(--color-shadow-tint) 4%, transparent);
   --shadow-2: 0 10px 24px -12px color-mix(in srgb, var(--color-shadow-tint) 22%, transparent), 0 2px 6px -2px color-mix(in srgb, var(--color-shadow-tint) 8%, transparent);
   --shadow-3: 0 28px 56px -24px color-mix(in srgb, var(--color-shadow-tint) 38%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--color-shadow-tint) 12%, transparent);
@@ -693,7 +693,7 @@
   .nav-island {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background: light-dark(rgb(255 255 255 / 0.9), rgb(28 42 35 / 0.96));
+    background: light-dark(rgb(255 255 255 / 0.9), rgb(30 31 28 / 0.96));
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-1);
     transition:
@@ -704,7 +704,7 @@
   }
 
   .site-nav[data-condensed="true"] .nav-island {
-    background: light-dark(rgb(255 255 255 / 0.96), rgb(28 42 35 / 0.98));
+    background: light-dark(rgb(255 255 255 / 0.96), rgb(30 31 28 / 0.98));
     box-shadow: var(--shadow-2);
   }
 
@@ -1262,25 +1262,17 @@
       color var(--motion-swift);
   }
 
+  /* Meeting review 2026-12-12: partner logos show in full colour, on a light pad in dark mode. */
   .partner-cell img {
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
     background-color: light-dark(transparent, var(--color-surface));
-    filter: grayscale(1);
-    opacity: 0.6;
-    transition:
-      filter var(--motion-glide) var(--ease-glide),
-      opacity var(--motion-glide) var(--ease-glide);
   }
 
   .partner-cell:hover,
   .partner-cell:focus-visible {
     background: var(--color-accent-quiet);
     color: var(--color-accent-strong);
-  }
-
-  .partner-cell:hover img,
-  .partner-cell:focus-visible img {
-    filter: none;
-    opacity: 1;
   }
 
   .partner-cell:focus-visible {
@@ -1791,13 +1783,13 @@
   --dock-h: 4.5rem;
   --glass-fill: calc(100% - var(--glass-tint));
   --glass-ground-light: #ffffff;
-  --glass-ground-dark: #0b1e17;
+  --glass-ground-dark: #151613;
   --glass-edge-light: #ffffff;
-  --glass-edge-dark: #88d1ad;
+  --glass-edge-dark: #c9cfc4;
   --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.55);
-  --blob-green: rgb(18 137 92 / 0.34);
-  --blob-blue: rgb(44 104 196 / 0.26);
-  --blob-gold: rgb(217 173 60 / 0.12);
+  --blob-green: rgb(120 150 125 / 0.14);
+  --blob-blue: rgb(120 130 150 / 0.10);
+  --blob-gold: rgb(200 160 110 / 0.10);
 }
 
 /*
@@ -2103,6 +2095,9 @@
     opacity: 0.6;
     font-size: 0.75rem;
   }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lab-figure:hover img { transform: scale(1.05); }
+  }
   @media (hover: hover) {
     .lab-caption { opacity: 0; transform: translateY(6px); }
     .lab-figure:hover .lab-caption,
@@ -2111,7 +2106,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .lab-caption { transition: opacity 300ms ease, transform 300ms ease; }
     .lab-photo img, img.lab-photo { transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .lab-figure:hover img { transform: scale(1.05); }
     @supports (animation-timeline: view()) {
       .lab-tile {
         animation: lab-rise linear both;
@@ -2124,17 +2118,109 @@
     from { opacity: 0; transform: translateY(2.5rem) scale(0.97); }
     to { opacity: 1; transform: none; }
   }
-
-  /* Astra 6.3 review, 2026-12-12: fellowship photo zoom and partner logos that wake on hover or focus. */
-  @media (prefers-reduced-motion: no-preference) {
+  /* Astra 6.3 review, 2026-12-12: the fellowship photograph leans in on hover or focus (pointer devices only). */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .fellowship-card img { transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
     .fellowship-card:hover img,
     .fellowship-card:focus-within img { transform: scale(1.04); }
-    .partner-cell img { transition: filter 400ms ease, opacity 400ms ease; }
   }
-  @media (hover: hover) {
-    .partner-cell img { filter: grayscale(1); opacity: 0.7; }
-    .partner-cell:hover img,
-    .partner-cell:focus-visible img { filter: none; opacity: 1; }
+}
+
+@layer components {
+  /*
+    Meeting review 2026-12-12 (Munene).
+    1. Dynamic bar: once condensed, the island narrows, the name folds into
+       the turning badge, and the bar steps aside while scrolling down.
+    2. Hero: the photograph shows. A soft scrim at the foot replaces the
+       full-width shade; the glass card is smaller and lighter, and on phones
+       it sits at the bottom with the title and actions only.
+    3. Touch: nothing depends on hover. Lab captions become a slim line on
+       phones; zooms and lifts run only for a pointer that can hover.
+  */
+  .site-nav {
+    transition: translate var(--motion-glide) var(--ease-out-expo);
+  }
+  .site-nav[data-hidden="true"] {
+    translate: 0 -120%;
+  }
+  .site-nav[data-condensed="true"] .nav-island {
+    max-width: 62rem;
+  }
+  .wordmark-text {
+    display: inline-block;
+    max-width: 7rem;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width var(--motion-glide) var(--ease-out-expo), opacity var(--motion-glide);
+  }
+  @media (width < 64rem) {
+    .site-nav[data-condensed="true"] .wordmark-text {
+      max-width: 0;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav,
+    .wordmark-text {
+      transition: none;
+    }
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgb(10 11 9 / 0.45) 0%, transparent 22%),
+      linear-gradient(0deg, rgb(10 11 9 / 0.78) 0%, rgb(10 11 9 / 0.35) 38%, transparent 62%),
+      linear-gradient(90deg, rgb(10 11 9 / 0.4) 0%, transparent 55%);
+  }
+  .hero-glass.glass-dark {
+    max-width: 34rem;
+    background: color-mix(in srgb, var(--glass-ground-dark) 38%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  }
+  .home-hero-content h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.1rem);
+  }
+  @media (width < 40rem) {
+    .home-hero-content {
+      justify-content: flex-end;
+      padding-bottom: 6.5rem;
+    }
+    .home-hero .hero-glass {
+      padding: 1rem 1.1rem;
+    }
+    .home-hero .hero-glass .kicker,
+    .home-hero .hero-lead {
+      display: none;
+    }
+    .home-hero-content h1 {
+      font-size: 1.65rem;
+      line-height: 1.12;
+    }
+    .home-hero .hero-glass .hero-actions {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (hover: none) {
+    .lab-caption {
+      inset: auto 0 0 0;
+      padding: 1.6rem 0.7rem 0.5rem;
+      border-radius: 0;
+      background: linear-gradient(0deg, rgb(10 11 9 / 0.72), transparent);
+      backdrop-filter: none;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lab-index {
+      display: none;
+    }
+  }
+  @media (width < 64rem) {
+    .lab-mosaic {
+      grid-auto-rows: 9.5rem;
+    }
   }
 }

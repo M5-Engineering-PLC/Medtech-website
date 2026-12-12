@@ -28,7 +28,7 @@ export const openHoursCopy = { open: "Open now", closed: "Closed now" };
 
 export const galleryCopy = {
   figure: "Fig.",
-  filters: { label: "Filter photos", options: { all: "All", spaces: "Spaces", making: "Making", people: "People" } },
+  filters: { label: "Filter photos", options: { all: "All", spaces: "Rooms", making: "Workshop", people: "People" } },
   lightbox: { close: "Close", previous: "Previous photo", next: "Next photo", countSeparator: " of " },
 };
 
