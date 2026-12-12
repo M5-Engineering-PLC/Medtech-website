@@ -138,6 +138,10 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-10 | Radius and motion | The revamp config sets radius 22, gallery tilt, parallax and a scroll-linked logo spin. Section 10 asked for small radii and no decorative motion | The config wins, as the plan says. Every motion is off under reduced motion |
 | 2026-12-10 | Third hero photo | "Medtech Article 3.jpg" is 2048 px wide, under the 2400 px hero minimum | Replaced by the co-working room (_RSL5448) until the original arrives |
 | 2026-12-10 | Studio frames with another sign | _RSL5471, _RSL5475 and _RSL5477 show a blue "GAIDI" sign on the desks. The partner list is closed | Left out of the gallery |
+| 2026-12-12 | Facility copy | The final document (section 5.3) gives two paragraphs, a slogan and a call to action per facility, to publish verbatim. The old-site text review (`REPORT.md` in the project files) recommends dropping slogans and unbacked claims such as "eliminates the margin for error" | Studio uses the final document's fixed facility names, and one condensed line per facility built from its copy: equipment, use, staff help. Slogans and claims left out until the team decides |
+| 2026-12-12 | About "What we do" paragraph | The old second mission paragraph dated the programme (2024, "2 and a half-year") and the final document says not to carry that forward; it gives no replacement | A new paragraph, drafted from facts already on the site, stands under What we do. For the team's review |
+| 2026-12-12 | Fellowship detail | The final document puts it on an East Africa Biodesign page (C3, open). The 12 December meeting keeps one line on Home | About carries the overview, the Nairobi and Kigali teams, and Identify, Invent, Implement, with the same two actions as Home. No application dates |
+| 2026-12-12 | Susan's surname | The final document writes "Susan Giatu". The old EAB page writes "Susan Njeri Gitau", and her own post mentions meeting her namesake, Dr. Njeri Gitau | Not shown anywhere yet. The team confirms the spelling before a fellows strip goes up |
 
 ## 10. Design system v2
 

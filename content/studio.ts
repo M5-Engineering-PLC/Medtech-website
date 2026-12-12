@@ -15,15 +15,21 @@ export const studioHero = {
     "Eight equipped spaces where East African innovators take a medical technology idea from first sketch to a working prototype.",
 };
 
+/*
+  2026-12-12: names fixed by the client's final document (section 9). Each line
+  condenses that document's facility copy (section 5.3) to its equipment, its
+  use and the staff help, per the old-site text review (REPORT.md). Slogans and
+  claims such as "eliminates the margin for error" are left out.
+*/
 export const facilities = [
-  { id: "3d-printing", name: "3D Printing", line: "FDM and SLA printing for fast, precise prototypes, from biodegradable plastics to engineering-grade resins." },
-  { id: "coworking", name: "Co-working and brainstorming", line: "A space for teams of engineers, clinicians, designers and researchers to think out loud together." },
-  { id: "design", name: "Design studio", line: "Sketching tools, industry-standard CAD software and powerful workstations for every stage of product design." },
-  { id: "electronics", name: "Electrical and electronics lab", line: "Oscilloscopes, microcontrollers and circuit design software for electronic and biomedical systems." },
-  { id: "metalworking", name: "Metalworking", line: "Milling machines, welding stations and expert staff to make custom metal parts." },
-  { id: "woodworking", name: "Woodworking", line: "Concept models and structural pieces, made by hand in one of design's most versatile materials." },
-  { id: "cnc-laser", name: "CNC machining and laser cutting", line: "Computer-controlled precision across wood, metal, acrylic and engineering plastics." },
-  { id: "robotics", name: "Robotics", line: "Where mechanics, electronics and software meet to build and program working robotic systems." },
+  { id: "3d-printing", name: "3D Printing", line: "FDM and SLA printers for iterating on medical device prototypes, from concept to a physical part, fast. Our team builds practical skills with materials from biodegradable plastics to engineering-grade resins." },
+  { id: "coworking", name: "Co-Working & Brainstorming Space", line: "A room for interdisciplinary teams. Engineers, clinicians, designers and researchers meet here for group discussions and brainstorming, to challenge assumptions and shape solutions for African healthcare." },
+  { id: "design", name: "Launchpad Design Studio", line: "Sketching tools, industry-standard computer-aided design software and high-powered workstations, for every stage from the first rough concept to a refined design. Engineers, creatives and healthcare thinkers share the same room." },
+  { id: "electronics", name: "Electrical & Electronics Lab", line: "Oscilloscopes, microcontrollers, circuit design software and signal processing modules to prototype, test and refine electronic systems, whether for a biomedical device, telecommunications or robotics." },
+  { id: "metalworking", name: "Metalworking", line: "Milling machines, welding stations, hacksaws and more to cut, shape and assemble metal components. Our staff bring expertise in mechanical systems design and guide you from concept to a durable, working part." },
+  { id: "woodworking", name: "Woodworking Workshop", line: "Equipped for wood-based components, concept models and prototypes, from early-stage models to refined structural pieces, on their own or as part of a multi-material project." },
+  { id: "cnc-laser", name: "CNC Machining & Laser Cutting", line: "Computer-controlled cutting, engraving and machining in wood, metal, acrylic and engineering-grade plastics. Our team guides you from a digital design file to a finished component." },
+  { id: "robotics", name: "Robotics", line: "Where mechanical engineering, electronics and software meet to design, build and program robotic systems. It works alongside the electronics lab and the Launchpad Design Studio, so a concept drawn in CAD can be wired, coded and set in motion." },
 ] as const;
 
 export const studioVisit = {

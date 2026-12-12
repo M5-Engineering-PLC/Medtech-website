@@ -34,6 +34,14 @@ export const vision = {
 export const whatWeDo = {
   eyebrow: "What we do",
   title: "Prototype, train, and grow innovators",
+  /*
+    2026-12-12 (old-site text review, REPORT.md): replaces the old second
+    "What is our mission?" paragraph. Drafted for review; not yet in the
+    client's final document. The "2.5-year" and "2024" phrasing is dropped,
+    as the final document asks.
+  */
+  standfirst:
+    "Our aim is a lasting health technology innovation ecosystem in East Africa. With Stanford Biodesign, the University of Global Health Equity and the University of Rwanda, we bring academic, local and international partners together to train the people who teach innovation, run the East Africa Biodesign Fellowship, and give innovators the space and tools to turn ideas into working devices, in service of global health equity.",
 };
 
 export const services: ServiceCard[] = [
@@ -48,7 +56,7 @@ export const services: ServiceCard[] = [
   {
     id: "train",
     title: "Train",
-    summary: "Practical, hands-on training that builds local skill in design, fabrication and the Biodesign method.",
+    summary: "Practical, hands-on training that builds local capacity in design, fabrication and the Biodesign method.",
     image: { src: "/photos/train.jpg", alt: "Two trainees working together at a laptop" },
     href: "/contact?topic=training",
     action: "Ask about training",
@@ -56,12 +64,31 @@ export const services: ServiceCard[] = [
   {
     id: "fellowship",
     title: "Fellowship",
-    summary: "A ten-month innovator training programme with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda.",
+    summary: "An intensive ten-month programme with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda that trains innovators to identify, invent and implement solutions to real clinical needs.",
     image: { src: "/photos/fellowship.jpg", alt: "East Africa Biodesign fellows at work" },
-    href: "/#fellowship",
+    href: "/about#fellowship",
     action: "About the fellowship",
   },
 ];
+
+/*
+  2026-12-12: the fellowship detail lives here (meeting 2026-12-12: home keeps
+  one line). Overview from the old /east-africa-biodesign/ page and the final
+  document, section 5.4, trimmed per REPORT.md; the three steps from the old
+  /program-fellowship/ page. No application dates or status: eabiodesign.org
+  carries those (decision 2026-12-04).
+*/
+export const fellowshipDetail = {
+  eyebrow: "Fellowship",
+  title: "East Africa Biodesign Fellowship",
+  body: [
+    "The East Africa Biodesign Fellowship is a Kenyatta University initiative delivered with the Stanford Mussallem Center for Biodesign, the University of Global Health Equity and the University of Rwanda.",
+    "Over ten months, fellows learn the Biodesign process of need-driven innovation through project-based learning, classroom teaching, hands-on practice and mentorship. They learn to find unmet clinical needs, test them with research, and design, prototype and plan solutions that advance equitable healthcare.",
+    "Fellows work in two teams, at Kenyatta University in Nairobi and the University of Global Health Equity in Kigali, immersed in the East African healthcare system.",
+    "Identify: fellows work inside clinical settings to find and validate unmet needs. Invent: needs become concepts, prototyped in the Accelerator's facilities. Implement: fellows plan the path to adoption, from regulation and business to reaching patients.",
+  ],
+  image: { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them" },
+};
 
 export const valuesCopy = {
   eyebrow: "Core values",

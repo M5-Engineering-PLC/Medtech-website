@@ -42,7 +42,7 @@ export const fellowship = {
   title: "East Africa Biodesign Fellowship",
   // Meeting 2026-12-12: one line on the landing page; the detail stays on eabiodesign.org and About.
   body: [
-    "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign and the University of Global Health Equity.",
+    "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign, the University of Global Health Equity and the University of Rwanda.",
   ],
   image: { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty, partners and a fellow on stage in front of an East Africa Biodesign banner" } satisfies Photo,
   /*
