@@ -20,14 +20,22 @@ export const site = {
     src: "/brand/medtech-logo.png",
     alt: "MedTech Accelerator, Kenyatta University",
   } satisfies Photo,
+  /* The round symbol cut from the logo above (no text), so it can turn in the bar. Replace with the client's SVG when supplied. */
+  mark: {
+    src: "/brand/medtech-mark.png",
+    alt: "MedTech Accelerator, Kenyatta University",
+  } satisfies Photo,
 } as const;
 
 export const nav: NavItem[] = [
-  { label: "About Us", href: "/about" },
-  { label: "Launchpad Design Studio", href: "/studio" },
-  { label: "Newsletters", href: "/newsletter" },
-  { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about", short: "About" },
+  { label: "Launchpad Design Studio", href: "/studio", short: "Studio" },
+  { label: "Newsletters", href: "/newsletter", short: "News" },
+  { label: "Contact", href: "/contact", short: "Contact" },
 ];
+
+/** The phone dock: home first, then the bar's pages. */
+export const dock: NavItem[] = [{ label: "Home", href: "/", short: "Home" }, ...nav];
 
 /*
   Two numbers were in use on the old site; both are kept until the team names

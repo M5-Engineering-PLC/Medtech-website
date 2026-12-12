@@ -2,7 +2,7 @@
 
 Repository: M5-Engineering-PLC/Medtech-website
 Date: 2026-12-10
-Status: plan for the next session. No code changes are made yet.
+Status: steps 1 to 6 done on 2026-12-10, step 7 in review. See section 10.
 Next date: client review on Saturday 12 December 2026, 14:00 EAT.
 
 ## 1. Goal
@@ -176,3 +176,17 @@ a source goes into `pending`.
 On 2026-12-10 the office network blocked GitHub (ports 443 and 22 timed out).
 Other sites worked. Use a different network to push. Do not tunnel around the
 block.
+
+## 10. Progress, 2026-12-10
+
+| Step | State | Where |
+|---|---|---|
+| 1. Review findings, merge PR #3 | Done. All four findings were already fixed (PR #2 commit 0379994, PR #3 commit ae4a546). PR #3 merged with Munene's approval | main |
+| 2. Copy gap list | Done | `docs/COPY_GAP_LIST.md` |
+| 3. Design config and tokens | Done. The glass nav and CDIE tour could not be checked from this session: hackcessible-website and CDIE are outside its repository access. The existing island nav, lens, palette and lightbox were reused | `content/design.ts`, `app/globals.css`, `tests/design-config.test.mjs` |
+| 4. Logo spin | Done with the round mark cut from the current logo. Swap in the client's SVG when it arrives | `public/brand/medtech-mark.png`, `.logo-spin` |
+| 5. High-resolution photos | Partly done. Eight frames exported from the 6000 px originals already in the project folder. The Drive folder has 48 frames (_RSL5433 to _RSL5480, 2.9 to 8.4 MB each, listed 2026-12-10); the other frames, including _RSL5441, _RSL5443, _RSL5465 and _RSL5470 named in the final document, still need copying into the project folder | `scripts/import-revamp-photos.mjs`, `public/photos/revamp/` |
+| 6. Checks | Done. Lint, typecheck, 23 unit tests, build, 32 browser tests, screenshots at 1366 and 375 px | |
+| 7. Preview | See the pull request | |
+
+The tour keys (`tourMode`, `tourAuto`, `tourPin`, `tourCard`) are stored but not rendered: the 3D tour is on hold until its assets exist (decision D2).

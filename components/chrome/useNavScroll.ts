@@ -1,0 +1,30 @@
+"use client";
+
+/*
+  Scroll state for the bar. Returns whether the island is condensed (revamp
+  config `navShrink`). Where CSS scroll timelines are missing, it also turns
+  the logo badge: two turns over the length of the page, set as --logo-turn
+  on the bar (see .logo-spin in globals.css).
+*/
+
+import { useEffect, useState, type RefObject } from "react";
+
+export function useNavScroll(bar: RefObject<HTMLElement | null>) {
+  const [condensed, setCondensed] = useState(false);
+
+  useEffect(() => {
+    const timeline = CSS.supports("animation-timeline: scroll()");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onScroll = () => {
+      setCondensed(window.scrollY > 24);
+      if (timeline || calm.matches) return;
+      const range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.current?.style.setProperty("--logo-turn", `${Math.round((window.scrollY / range) * 720)}deg`);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [bar]);
+
+  return condensed;
+}

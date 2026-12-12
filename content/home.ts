@@ -21,14 +21,16 @@ export const homeHero = {
   /*
     Slider photographs, in order. The first one paints first. The second and
     third come from the Drive "Hero page" folder (2026-12-10): _RSL5446.JPG
-    and "Medtech Article 3.jpg". The folder's group photo and Stanford collage
+    and "Medtech Article 3.jpg". Visual revamp 2026-12-10: "Medtech Article
+    3.jpg" is 2048 px wide, under the 2400 px hero minimum, so the co-working
+    room (_RSL5448) replaces it until the original arrives. The folder's group photo and Stanford collage
     are 603 and 800 px wide, too small for a full-width hero, and two more
     files are over the connector's 10 MB limit; see BUILD_PLAN.md.
   */
   slides: [
-    { src: "/photos/hero.jpg", alt: "The MedTech studio building on the Kenyatta University campus" },
-    { src: "/photos/hero-building-front.jpg", alt: "The front of the MedTech studio building, with its MED TECH sign and blue gate" },
-    { src: "/photos/hero-studio-demo.jpg", alt: "Young innovators show their work on a laptop to a group of visitors" },
+    { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
+    { src: "/photos/hero-building-front.jpg", alt: "The front of the MedTech Accelerator building, with its MED TECH sign and blue gate" },
+    { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
   secondary: { label: "Visit the studio", href: "/studio" },

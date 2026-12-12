@@ -32,12 +32,17 @@ export const studioVisit = {
   action: { label: "Book a visit", href: "/contact?topic=facilities" },
 };
 
-/* Photographs from the 2026 shoot on the old site, checked by hand on 2026-12-04. */
+/*
+  Visual revamp 2026-12-10: high-resolution frames from the Drive folder
+  "Launchpad design studio captures", exported by scripts/import-revamp-photos.mjs.
+  Frames whose desks carry another organisation's sign are left out.
+*/
 export const studioPhotos: Photo[] = [
-  { src: "/photos/studio-coworking.jpg", alt: "The co-working room with long timber tables and a screen", group: "spaces" },
-  { src: "/photos/studio-workbench.jpg", alt: "Workbenches and machines in the prototyping space", group: "making" },
-  { src: "/photos/studio-design-desks.jpg", alt: "Design desks with workstations", group: "making" },
-  { src: "/photos/studio-lounge.jpg", alt: "The brainstorming lounge", group: "spaces" },
-  { src: "/photos/train.jpg", alt: "The training room", group: "spaces" },
-  { src: "/photos/studio-office.jpg", alt: "An office in the studio", group: "spaces" },
+  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", group: "spaces" },
+  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions", group: "making" },
+  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools", group: "making" },
+  { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools", group: "making" },
+  { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables", group: "spaces" },
+  { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs", group: "spaces" },
+  { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building", group: "spaces" },
 ];

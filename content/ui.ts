@@ -20,6 +20,7 @@ export const navCopy = {
   home: "MedTech home",
   openMenu: "Open menu",
   closeMenu: "Close menu",
+  dock: "Pages",
 };
 
 export const wordmarkCopy = { lead: "Med", accent: "Tech" };

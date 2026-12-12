@@ -132,8 +132,18 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-08 | Site Lab preview | The configurable preview combines About and Studio sections on the homepage and shows its own wording and navigation controls. The 4 December work order gives those sections separate pages | Use the preview to assess visual options. The site map and Actual Copy will govern site structure and wording once approved |
 | 2026-12-08 | Search palette on open | The design audit asked the palette to hide enquiry and contact entries until a query matches. Three existing browser tests open the palette with an empty query and need the general enquiry (on `/contact` and `/studio`) and the last phone number (on `/`) | With an empty query the palette shows the five pages, Book a visit, the general enquiry, the email and both phones: 10 entries, down from 15. The five specific enquiry topics appear only when the query matches them. Hiding the rest needs those tests changed first |
 | 2026-12-10 | Home hero slider | The 4 December work order asked for one hero photograph and no slider, for speed. The Drive folder shared on 10 December (Hero page, note "Slider suggestion") asks for a slider and supplies photos | The hero is a slider. The first photograph still loads alone and preloaded; the others load once the page is idle. Autoplay is off for reduced motion and can be paused. Two new photos are used: `_RSL5446.JPG` (building front) and `Medtech Article 3.jpg` (laptop demonstration). The group photo (603 px) and the Stanford collage (800 px) are too small for a full-width hero. `7I4A0365 (1).JPG` and `FRA_4851.jpg` are over the Drive connector's 10 MB limit and were not seen. The team confirms consent for the people in the demonstration photo |
+| 2026-12-10 | Revamp approach | The client's final copy document ("Medtech Final Website Revamp Document (Use this).docx") says to fix the WordPress site in place, not rebuild | The rebuild continues as approved on 2026-12-04. Raised with Munene in `docs/COPY_GAP_LIST.md` (C1) |
+| 2026-12-10 | MedTech and CDIE | The final copy document rules that CDIE is a separate entity: no page may name it, link to it or imply MedTech belongs to it. This answers D1 from the client's side | No page names CDIE. D1 stays open until Munene confirms (C2) |
+| 2026-12-10 | Colour scheme | The revamp config sets `mode: "dark"`. Section 10 said the site follows the system scheme | The root element carries `data-theme="dark"`, so the site is dark under both system schemes. The contrast tests run in both and pass |
+| 2026-12-10 | Radius and motion | The revamp config sets radius 22, gallery tilt, parallax and a scroll-linked logo spin. Section 10 asked for small radii and no decorative motion | The config wins, as the plan says. Every motion is off under reduced motion |
+| 2026-12-10 | Third hero photo | "Medtech Article 3.jpg" is 2048 px wide, under the 2400 px hero minimum | Replaced by the co-working room (_RSL5448) until the original arrives |
+| 2026-12-10 | Studio frames with another sign | _RSL5471, _RSL5475 and _RSL5477 show a blue "GAIDI" sign on the desks. The partner list is closed | Left out of the gallery |
 
 ## 10. Design system v2
+
+Updated 2026-12-10 by the visual revamp: the values in `content/design.ts`
+now lead (dark mode, glass, radius 22, Plus Jakarta Sans for all text, film
+gallery, phone dock, logo spin). The drawing-sheet marks below stay.
 
 The tokens live in `app/globals.css`. The drawing-sheet motif was added on 2026-12-08, after a design audit called the glass capsule nav, the oversized photo slogan and the gradient panels a recognisable preset.
 

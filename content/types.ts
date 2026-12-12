@@ -1,6 +1,7 @@
 // Shared shapes for the content records. Routes read content and pass it down.
 
-export type NavItem = { label: string; href: string };
+/** A page link. `short` is the label in the phone dock, where space is tight. */
+export type NavItem = { label: string; href: string; short?: string };
 
 /** What a gallery photograph shows, for the filter chips. */
 export type PhotoGroup = "spaces" | "making" | "people";

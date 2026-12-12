@@ -1,6 +1,9 @@
 "use client";
 
 /*
+  Visual revamp 2026-12-10: the layout, tilt, filter and lightbox follow the
+  design config; "film" is one sideways-scrolling row of frames.
+
   The studio gallery: a grid of numbered figures whose captions show on hover
   or focus, filter chips, and a lightbox. A figure keeps its number when a
   filter hides its neighbours. Each
@@ -30,7 +33,10 @@ function withMotion(update: () => void) {
   else document.startViewTransition(() => flushSync(update));
 }
 
-export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof galleryCopy }) {
+/** Revamp config gallery keys (content/design.ts). Captions show on hover or focus, and always on touch. */
+export type GalleryDesign = { layout: "film" | "bento"; filter: boolean; hover: "tilt" | "none"; lightbox: boolean };
+
+export function PhotoGrid({ photos, copy, design }: { photos: Photo[]; copy: typeof galleryCopy; design: GalleryDesign }) {
   const [filter, setFilter] = useState<GalleryFilter>("all");
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -45,12 +51,13 @@ export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof gall
   };
 
   return (
-    <div className="gallery">
-      <GalleryChips counts={countByFilter(photos)} active={filter} onChange={(next) => withMotion(() => setFilter(next))} copy={copy.filters} />
+    <div className="gallery" data-layout={design.layout} data-hover={design.hover}>
+      {design.filter ? <GalleryChips counts={countByFilter(photos)} active={filter} onChange={(next) => withMotion(() => setFilter(next))} copy={copy.filters} /> : null}
 
       <ul className="gallery-grid">
         {shown.map((photo, index) => {
           const shape = tileShape(index, shown.length);
+          const sizes = design.layout === "film" ? "(min-width: 48rem) 34rem, 82vw" : tileSizes(shape);
 
           return (
             <li
@@ -63,13 +70,14 @@ export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof gall
               <button
                 type="button"
                 className="gallery-tile"
-                aria-haspopup="dialog"
+                aria-haspopup={design.lightbox ? "dialog" : undefined}
+                disabled={!design.lightbox}
                 onClick={(event) => {
                   opener.current = event.currentTarget;
                   setOpen(index);
                 }}
               >
-                <Image src={photo.src} alt={photo.alt} fill sizes={tileSizes(shape)} className="object-cover" />
+                <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />
                 <span className="fig-label" aria-hidden="true">
                   {copy.figure} {String(photos.indexOf(photo) + 1).padStart(2, "0")}
                 </span>
@@ -82,7 +90,7 @@ export function PhotoGrid({ photos, copy }: { photos: Photo[]; copy: typeof gall
         })}
       </ul>
 
-      <Lightbox photos={shown} index={open} onIndex={setOpen} onClose={close} copy={copy.lightbox} />
+      {design.lightbox ? <Lightbox photos={shown} index={open} onIndex={setOpen} onClose={close} copy={copy.lightbox} /> : null}
     </div>
   );
 }

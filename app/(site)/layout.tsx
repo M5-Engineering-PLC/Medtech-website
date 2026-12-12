@@ -1,14 +1,18 @@
-// The visitor site's chrome: skip link, first-load splash, island nav with search palette, and the one footer every page shares.
+// The visitor site's chrome: skip link, backdrop, first-load splash, island nav with search palette, phone dock, and the one footer every page shares. Settings come from content/design.ts.
 
 import { Analytics } from "@vercel/analytics/next";
 
+import { Backdrop } from "@/components/chrome/Backdrop";
 import type { Command } from "@/components/chrome/CommandPalette";
+import { MobileDock } from "@/components/chrome/MobileDock";
+import { OpenNow } from "@/components/chrome/OpenNow";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { Splash } from "@/components/chrome/Splash";
 import { topics } from "@/content/contact";
-import { contact, nav, site, socialAccounts } from "@/content/site";
+import { design, navDesign } from "@/content/design";
+import { contact, dock, nav, site, socialAccounts } from "@/content/site";
 import { studioVisit } from "@/content/studio";
 import { commandCopy, navCopy, openHoursCopy, paletteCopy, wordmarkCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
@@ -34,19 +38,24 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SkipLink />
+      <Backdrop blobs={design.blobs} />
       <Splash name={site.name} institution={site.institution} logo={logo} copy={wordmarkCopy} />
       <SiteNav
         items={nav}
         name={site.name}
         institution={site.institution}
         logo={logo}
+        mark={available(site.mark)}
         cta={studioVisit.action}
         commands={commands}
         copy={navCopy}
         palette={paletteCopy}
         wordmark={wordmarkCopy}
+        tone={navDesign.tone}
+        status={navDesign.openNow ? <OpenNow hours={contact.openHours} copy={openHoursCopy} tone="nav" announce={false} /> : undefined}
       />
       <main id="main">{children}</main>
+      {navDesign.mobile === "dock" ? <MobileDock items={dock} label={navCopy.dock} /> : null}
       <SiteFooter
         items={nav}
         contact={contact}

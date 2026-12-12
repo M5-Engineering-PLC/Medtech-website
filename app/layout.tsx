@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Nunito_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
+import { design } from "@/content/design";
 import { defaultDescription, pageMetadata, siteName, siteTitle, siteUrl } from "@/lib/seo";
 
 import "./globals.css";
 
-// Site Lab theme: Plus Jakarta Sans for display, Nunito Sans (optical size axis) for reading. Both variable.
+// Revamp config `font: "jakarta"`: Plus Jakarta Sans, variable, for display and reading alike.
 const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
-const body = Nunito_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-body-face", display: "swap" });
 
 const homeShare = pageMetadata({ description: defaultDescription, path: "/" });
 
@@ -29,7 +29,7 @@ const splashOnce = `try{if(sessionStorage.getItem("mt-splash")){document.documen
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-KE" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en-KE" className={display.variable} data-theme={design.mode} data-motion={design.motion} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: splashOnce }} />
       </head>

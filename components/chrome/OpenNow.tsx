@@ -20,7 +20,23 @@ const isOpen = ({ days, opens, closes, timeZone }: OpenHours) => {
   return days.includes(day) && hour >= opens && hour < closes;
 };
 
-export function OpenNow({ hours, label, copy }: { hours: OpenHours; label: string; copy: typeof openHoursCopy }) {
+export type OpenNowProps = {
+  hours: OpenHours;
+  /** The opening hours in words, beside the pill. */
+  label?: string;
+  copy: typeof openHoursCopy;
+  /** "nav" for the light island, "footer" for the dark footer. */
+  tone?: "nav" | "footer";
+  /** Only one copy on a page announces changes; the bar's copy stays quiet. */
+  announce?: boolean;
+};
+
+const pillTone = {
+  footer: { open: "border-footer-accent/50 text-footer-accent", closed: "border-footer-rule text-footer-fg-muted" },
+  nav: { open: "border-accent/40 text-accent-strong", closed: "border-border text-fg-muted" },
+};
+
+export function OpenNow({ hours, label, copy, tone = "footer", announce = true }: OpenNowProps) {
   const [open, setOpen] = useState<boolean | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const last = useRef<boolean | null>(null);
@@ -40,13 +56,13 @@ export function OpenNow({ hours, label, copy }: { hours: OpenHours; label: strin
   return (
     <span className="inline-flex items-center gap-2">
       {open === null ? null : (
-        <span className={`inline-flex items-center gap-1.5 rounded-(--radius-xs) border px-2 py-0.5 font-mono text-micro font-semibold ${open ? "border-footer-accent/50 text-footer-accent" : "border-footer-rule text-footer-fg-muted"}`}>
+        <span className={`inline-flex items-center gap-1.5 rounded-(--radius-xs) border px-2 py-0.5 font-mono text-micro font-semibold ${open ? pillTone[tone].open : pillTone[tone].closed}`}>
           <span className="status-dot" />
           {open ? copy.open : copy.closed}
         </span>
       )}
-      <span>{label}</span>
-      <span role="status" className="sr-only">{announcement}</span>
+      {label ? <span>{label}</span> : null}
+      {announce ? <span role="status" className="sr-only">{announcement}</span> : null}
     </span>
   );
 }
