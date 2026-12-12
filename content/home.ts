@@ -28,8 +28,10 @@ export const homeHero = {
     files are over the connector's 10 MB limit; see BUILD_PLAN.md.
   */
   slides: [
-    // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg) and Medtech Article 3.
+    // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg), FRA_4851, 7I4A0365 and Medtech Article 3.
     { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
+    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop" },
+    { src: "/photos/revamp/hero-7i4a0365.webp", alt: "A speaker at a lectern beside an East Africa Biodesign banner" },
     { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests" },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
