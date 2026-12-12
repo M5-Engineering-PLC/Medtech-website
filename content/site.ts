@@ -31,6 +31,8 @@ export const nav: NavItem[] = [
   { label: "About Us", href: "/about", short: "About" },
   { label: "Launchpad Design Studio", href: "/studio", short: "Studio" },
   { label: "Media", href: "/media", short: "Media" },
+  // Post-meeting 2026-12-12 (M5): the fellowship gets a menu item that leads straight to eabiodesign.org (via the /east-africa-biodesign redirect). Name not final; "EAB Fellowship" for now.
+  { label: "EAB Fellowship", href: "/east-africa-biodesign", short: "EAB" },
   { label: "Contact", href: "/contact", short: "Contact" },
 ];
 
@@ -59,10 +61,9 @@ export const contact = {
 
 export type SocialId = "linkedin" | "instagram" | "facebook" | "x" | "tiktok";
 
+// Post-meeting 2026-12-12 (M5): MedTech has no Instagram or TikTok account; both links removed.
 export const socialAccounts: { id: SocialId; label: string; href: string }[] = [
   { id: "linkedin", label: "MedTech on LinkedIn", href: "https://www.linkedin.com/in/medtech-kenyattauniversity/" }, // 2026-12-12 (M5)
-  { id: "instagram", label: "MedTech on Instagram", href: "https://www.instagram.com/medtechaccelerator/" },
   { id: "facebook", label: "MedTech on Facebook", href: "https://www.facebook.com/profile.php?id=61560257332727" },
   { id: "x", label: "MedTech on X", href: "https://x.com/eak_med62812" },
-  { id: "tiktok", label: "MedTech on TikTok", href: "https://www.tiktok.com/@medtechaccelerator" },
 ];

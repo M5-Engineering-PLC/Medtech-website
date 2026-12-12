@@ -16,10 +16,11 @@ const site = read("content/site.ts");
 const home = read("content/home.ts");
 const about = read("content/about.ts");
 
-test("the bar has no What we do and no East Africa Biodesign link, and keeps the studio", () => {
+// Post-meeting 2026-12-12 (M5): the bar gains "EAB Fellowship", which leads straight to eabiodesign.org through the redirect.
+test("the bar has no What we do, an EAB Fellowship item through the redirect, and keeps the studio", () => {
   const nav = site.slice(site.indexOf("export const nav"), site.indexOf("];", site.indexOf("export const nav")));
   assert.doesNotMatch(nav, /What we do/);
-  assert.doesNotMatch(nav, /eabiodesign/);
+  assert.match(nav, /label: "EAB Fellowship", href: "\/east-africa-biodesign"/);
   assert.match(nav, /\/studio/);
 });
 

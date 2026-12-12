@@ -1,4 +1,4 @@
-// Home "inside the lab" mosaic: photographs first, one short caption each.
+// Home "inside the lab" mosaic: photographs only. Captions removed after the client meeting, 2026-12-12.
 /*
   Meeting 2026-12-12 (Munene): the landing page carries less text and shows
   what goes on in the lab. Tiles reveal as they scroll in (CSS view timeline,
@@ -13,7 +13,7 @@ export function LabMosaic({ tiles }: { tiles: LabTile[] }) {
   if (tiles.length === 0) return null;
   return (
     <ul className="lab-mosaic">
-      {tiles.map((tile, index) => (
+      {tiles.map((tile) => (
         <li key={tile.src} className="lab-tile" data-span={tile.span ?? "one"}>
           <figure className="lab-figure">
             <PhotoFrame
@@ -21,10 +21,6 @@ export function LabMosaic({ tiles }: { tiles: LabTile[] }) {
               sizes={tile.span === "big" || tile.span === "wide" ? "(min-width: 64rem) 50vw, 100vw" : "(min-width: 64rem) 25vw, 50vw"}
               className="lab-photo"
             />
-            <figcaption className="lab-caption">
-              <span className="lab-index">{String(index + 1).padStart(2, "0")}</span>
-              {tile.caption}
-            </figcaption>
           </figure>
         </li>
       ))}
