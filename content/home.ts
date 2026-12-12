@@ -60,27 +60,32 @@ export const fellowship = {
 /*
   Home "inside the lab" mosaic, meeting 2026-12-12. Camera originals from the
   Drive folder "Images to use / More photos here" (7I4A*, FRA_*), exported to
-  WebP at 2400 px (landscape) or 1600 px (portrait). Captions name no people:
-  names wait for the client's approval (docs/VISUAL_REVAMP_PLAN.md, section 7).
+  WebP at 2400 px (landscape) or 1600 px (portrait).
 */
 export const labCopy = {
   eyebrow: "Inside the lab",
   title: "Where ideas get built",
 };
 
+/*
+  Post-meeting 2026-12-12 (M5): the mosaic shows different events, not only
+  the graduation and the studio, and carries no captions. The newsletter
+  photographs are the old site's small copies (470 to 836 px); they sit in
+  single tiles until the originals arrive (meeting list I14 to I21).
+*/
 export const labTiles: LabTile[] = [
-  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", caption: "A cohort completes the fellowship", span: "big" },
-  { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", caption: "Closing ceremony", span: "tall" },
-  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio", caption: "Workshop benches" },
-  { src: "/photos/revamp/high-bench.webp", alt: "A high prototyping bench in the studio", caption: "Prototyping bench" },
-  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", caption: "Transforming African MedTech", span: "wide" },
-  { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", caption: "Faculty and partners", span: "wide" },
-  { src: "/photos/lab/ceremony-guest-print.webp", alt: "A fellow in a yellow print outfit at the ceremony", caption: "Fellows", span: "tall" },
-  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", caption: "Co-working room" },
-  { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", caption: "The front row" },
-  { src: "/photos/revamp/workstations.webp", alt: "Design workstations in the studio", caption: "Design workstations", span: "wide" },
-  // 2026-12-12 (M5): one more photograph fills the gap at the right of the last rows.
-  { src: "/photos/lab/ceremony-guest-pinstripe.webp", alt: "A guest in a dark blue suit seated at the ceremony", caption: "Guests", span: "tall" },
+  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", span: "big" },
+  { src: "/newsletter/fellowship-launch.webp", alt: "Three fellows in black T-shirts at the launch of the 2025 fellowship", span: "tall" },
+  { src: "/newsletter/clinical-immersions.webp", alt: "Fellows in white coats outside Moi-Voi County Referral Hospital during clinical immersions" },
+  { src: "/newsletter/invention-bootcamp.webp", alt: "Fellows working at laptops during the invention bootcamp" },
+  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", span: "wide" },
+  { src: "/newsletter/otieno-starts.webp", alt: "A group holding mugs at the start of the Stanford GFIT programme", span: "wide" },
+  { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", span: "tall" },
+  { src: "/newsletter/stanford-meeting.webp", alt: "Visitors on a tour of the Stanford Mussallem Center for Biodesign" },
+  { src: "/newsletter/externship.webp", alt: "Fellows and hosts sharing a meal during the externship" },
+  { src: "/newsletter/otieno-graduates.webp", alt: "Faculty and colleagues on a campus lawn after the Stanford GFIT programme" },
+  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio" },
+  { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", span: "wide" },
 ];
 
 export const partnersCopy = {
