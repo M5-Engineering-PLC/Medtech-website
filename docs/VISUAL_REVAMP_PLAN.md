@@ -16,7 +16,7 @@ Then move the site to a live deployment for final polish.
 | Item | State |
 |---|---|
 | Vercel project | `medtech-website` in the nenemwanikis-projects team |
-| Production URL | https://medtech-website.vercel.app answers 200 |
+| Production URL | https://medtech-website-delta.vercel.app (public). Note: medtech-website.vercel.app belongs to another Vercel account and is not this site. |
 | PR #3 preview | Protected. The URL answers 302 (sign-in). Do not send it to the client. |
 | Old site | https://medtech.co.ke still answers 200 |
 | PR #2 | First iteration of the new site |
