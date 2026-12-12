@@ -2224,3 +2224,30 @@
     }
   }
 }
+
+/* Media page gallery (components/sections/MediaGallery.tsx), 2026-12-12. */
+@layer components {
+  .media-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--gallery-gap);
+  
+    .media-photo {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+      text-align: left;
+      cursor: zoom-in;
+    }
+  
+    .media-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+    }
+  
+    .media-frame img { object-fit: cover; }
+  }
+  .media-photo > span[aria-hidden] { font-size: var(--text-fine); color: var(--color-fg-muted); }
+}

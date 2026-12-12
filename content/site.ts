@@ -31,11 +31,13 @@ export const nav: NavItem[] = [
   { label: "About Us", href: "/about", short: "About" },
   { label: "Launchpad Design Studio", href: "/studio", short: "Studio" },
   { label: "Newsletters", href: "/newsletter", short: "News" },
+  { label: "Media", href: "/media", short: "Media" },
   { label: "Contact", href: "/contact", short: "Contact" },
 ];
 
 /** The phone dock: home first, then the bar's pages. */
-export const dock: NavItem[] = [{ label: "Home", href: "/", short: "Home" }, ...nav];
+// 2026-12-12: six pages no longer fit a phone dock; Home leaves it (the logo goes home).
+export const dock: NavItem[] = nav;
 
 /*
   Two numbers were in use on the old site; both are kept until the team names
