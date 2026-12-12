@@ -20,5 +20,8 @@ export const legacyRedirects: Redirect[] = [
   { source: "/medtech-accelerator-programs", destination: "/about#what-we-do", permanent: true },
   { source: "/medtech-accelerator-programs/:path*", destination: "/about#what-we-do", permanent: true },
   { source: "/eabapplications", destination: "/#fellowship", permanent: true },
+  // 2026-12-12 (client review): the old East Africa Biodesign page goes to the programme's own site.
+  { source: "/east-africa-biodesign", destination: "https://eabiodesign.org/", permanent: false },
+  { source: "/east-africa-biodesign/:path*", destination: "https://eabiodesign.org/", permanent: false },
   ...oldPostSlugs.map(({ id, oldSlug }) => ({ source: `/${oldSlug}`, destination: `/media/${id}`, permanent: true })),
 ];

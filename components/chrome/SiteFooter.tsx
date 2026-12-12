@@ -9,9 +9,10 @@
 import Link from "next/link";
 
 import type { SocialId } from "@/content/site";
-import type { NavItem } from "@/content/types";
+import type { NavItem, Partner } from "@/content/types";
 import type { wordmarkCopy } from "@/content/ui";
 
+import { FooterPartners } from "./FooterPartners";
 import { SocialIcon } from "./SocialIcon";
 
 export type SiteFooterProps = {
@@ -27,9 +28,11 @@ export type SiteFooterProps = {
   institution: string;
   wordmark: typeof wordmarkCopy;
   socialAccounts: { id: SocialId; label: string; href: string }[];
+  partners: Partner[];
+  partnersLabel: string;
 };
 
-export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts, partners, partnersLabel }: SiteFooterProps) {
   return (
     <footer className="site-footer relative mt-(--band-y) overflow-hidden">
       <div aria-hidden="true" className="blueprint-grid grid-under-text absolute inset-0" />
@@ -53,6 +56,8 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
             </ul>
           </nav>
         </div>
+
+        <FooterPartners label={partnersLabel} partners={partners} />
 
         <div className="flex flex-col gap-4 py-4 text-fine md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap items-center gap-x-5">

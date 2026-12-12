@@ -8,11 +8,29 @@
 
 import type { Photo } from "./types";
 
+/*
+  2026-12-12 (client review, via M5): this page is the Launchpad Design
+  Studio, so the old "Facility Launchpad" text is the page's own description
+  and Launchpad is no longer an item in the facility list.
+*/
 export const studioHero = {
   eyebrow: "Launchpad Design Studio",
   title: "From sketch to working prototype",
   standfirst:
-    "Eight equipped spaces where East African innovators take a medical technology idea from first sketch to a working prototype.",
+    "Launchpad, our design studio, is where imagination meets intention. Equipped with a comprehensive range of sketching tools, industry-standard computer-aided design software, and high-powered workstations, it's built to support innovators at every stage of their product journey, from the first rough concept to a refined, market-ready design.",
+};
+
+export const studioMeta = {
+  description:
+    "Launchpad, the MedTech Accelerator design studio at Kenyatta University, and its specialist spaces for taking a medical technology idea from first sketch to a working prototype.",
+};
+
+export const studioIntro = {
+  eyebrow: "Inside Launchpad",
+  title: "Good design doesn't happen by accident. Ours is built for it.",
+  standfirst:
+    "Whether you're working solo or alongside a cross-disciplinary team, the space is designed to encourage the kind of collaborative thinking that produces well-rounded, thoughtful solutions. Here, engineers, creatives, and healthcare thinkers share the same room, and the results speak for themselves.",
+  action: "Talk to us about Launchpad access, then come sketch, model, and refine.",
 };
 
 /*
@@ -23,15 +41,15 @@ export const studioHero = {
 */
 /*
   2026-12-12 (M5): each facility shows with its matching photograph, as the
-  final document assigns them: Launchpad _RSL5478, the co-working room, and
+  final document assigns them: the co-working room and
   the workshop benches (_RSL5462) as the document's interim Woodworking image.
-  The other five have no photograph yet (meeting list, I1 to I5).
+  The other five have no photograph yet (meeting list, I1 to I5). The
+  Launchpad workstations photograph now sits in the gallery below the list.
 */
 export type Facility = { id: string; name: string; paragraphs: string[]; tagline: string; action?: string; photo?: Photo };
 
 const facilityPhotos: Record<string, Photo> = {
   coworking: { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
-  design: { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions" },
   woodworking: { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
 };
 
@@ -57,16 +75,6 @@ const facilityCopy: Facility[] = [
     ],
     tagline: "Because the most pressing challenges facing our hospitals and health facilities deserve more than one point of view.",
     action: "Reserve a desk or book the space for your team.",
-  },
-  {
-    id: "design",
-    name: "Launchpad Design Studio",
-    paragraphs: [
-      "Launchpad, our design studio, is where imagination meets intention. Equipped with a comprehensive range of sketching tools, industry-standard computer-aided design software, and high-powered workstations, it's built to support innovators at every stage of their product journey, from the first rough concept to a refined, market-ready design.",
-      "Whether you're working solo or alongside a cross-disciplinary team, the space is designed to encourage the kind of collaborative thinking that produces well-rounded, thoughtful solutions. Here, engineers, creatives, and healthcare thinkers share the same room, and the results speak for themselves.",
-    ],
-    tagline: "Good design doesn't happen by accident. Ours is built for it.",
-    action: "Talk to us about Launchpad access, then come sketch, model, and refine.",
   },
   {
     id: "electronics",
