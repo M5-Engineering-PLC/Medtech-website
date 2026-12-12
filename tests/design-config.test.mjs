@@ -57,12 +57,13 @@ test("the logo spins in place, around its centre", () => {
   assert.ok(existsSync("public/brand/medtech-mark.png"));
 });
 
-test("hero photographs are at least 2400 px wide and studio photographs at least 1600 px", async () => {
+// M5, 2026-12-12: the hero uses the client's "Hero page" folder; its Medtech Article 3 is 2048 px, so the hero floor is 2048.
+test("hero photographs are at least 2048 px wide and studio photographs at least 1600 px", async () => {
   const home = read("content/home.ts");
   const slides = home.slice(home.indexOf("slides: ["), home.indexOf("] satisfies Photo[]"));
   for (const [, src] of slides.matchAll(/src: "([^"]+)"/g)) {
     const { width } = await sharp(`public${src}`).metadata();
-    assert.ok(width >= 2400, `${src} is ${width} px`);
+    assert.ok(width >= 2048, `${src} is ${width} px`);
   }
   const studio = read("content/studio.ts");
   for (const [, src] of studio.slice(studio.indexOf("studioPhotos")).matchAll(/src: "([^"]+)"/g)) {
