@@ -92,10 +92,12 @@ export const fellowshipDetail = {
 
 /*
   2026-12-12 (M5): the Class of 2025 Kenya-based fellows, named as in the
-  final document, section 5.4 (Susan's surname is Gitau, per M5). Initials
-  only: no portrait shows until the fellow consents (final document,
-  section 8). The How to Apply block stays off (M5).
+  final document, section 5.4 (Susan's surname is Gitau, per M5).
+  Portraits are the ones the old site's East Africa Biodesign page showed
+  (M5, 2026-12-12: the consent given for the old site carries over), padded
+  to 4:5. The How to Apply block stays off (M5).
 */
+const fellowPortrait = (id: string, name: string) => ({ src: `/team/${id}.webp`, alt: `Portrait of ${name}` });
 export const fellowsCopy = {
   eyebrow: "Meet the Fellows",
   title: "Class of 2025",
@@ -103,10 +105,10 @@ export const fellowsCopy = {
 };
 
 export const fellows: Person[] = [
-  { id: "susan-gitau", name: "Susan Gitau", role: "East Africa Biodesign Fellow, Class of 2025" },
-  { id: "longinus-okumu", name: "Longinus Okumu", role: "East Africa Biodesign Fellow, Class of 2025" },
-  { id: "edwin-lubanga", name: "Edwin Lubanga", role: "East Africa Biodesign Fellow, Class of 2025" },
-  { id: "lisa-nzau", name: "Lisa Nzau", role: "East Africa Biodesign Fellow, Class of 2025" },
+  { id: "susan-gitau", name: "Susan Gitau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("susan-gitau", "Susan Gitau") },
+  { id: "longinus-okumu", name: "Longinus Okumu", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("longinus-okumu", "Longinus Okumu") },
+  { id: "edwin-lubanga", name: "Edwin Lubanga", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("edwin-lubanga", "Edwin Lubanga") },
+  { id: "lisa-nzau", name: "Lisa Nzau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("lisa-nzau", "Lisa Nzau") },
 ];
 
 export const valuesCopy = {

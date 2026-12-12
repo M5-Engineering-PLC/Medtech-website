@@ -42,7 +42,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="fellows" eyebrow={fellowsCopy.eyebrow} title={fellowsCopy.title} standfirst={fellowsCopy.standfirst}>
-        <TeamGrid people={fellows} />
+        <TeamGrid people={fellows.map((person) => ({ ...person, portrait: available(person.portrait) }))} />
       </Section>
 
       <Section eyebrow={valuesCopy.eyebrow} title={valuesCopy.title}>
