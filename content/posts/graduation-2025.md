@@ -15,7 +15,7 @@ Eight fellows, based in Kenya and Rwanda, crossed the finish line of an intensiv
 
 The graduation was a memorable ceremony. Representing Kenyatta University’s leadership was Prof. Bernard Kivunge, Registrar Academic, whose presence underscored the institution’s commitment to embedding innovation at the heart of its academic mission.
 
-Among the graduating cohort, four Kenya-based fellows were recognised for completing the programme: Susan Giatu, Longinus Okumu, Edwin Lubanga, and Lisa Nzau.
+Among the graduating cohort, four Kenya-based fellows were recognised for completing the programme: Susan Gitau, Longinus Okumu, Edwin Lubanga, and Lisa Nzau.
 
 For Dr. Kilonzo, Dr. Madete, and the broader MedTech – Kenyatta University team, this graduation represents far more than a project milestone. It is proof of concept.
 
