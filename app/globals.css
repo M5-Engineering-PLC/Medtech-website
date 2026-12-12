@@ -1688,6 +1688,38 @@
     mask-image: none;
   }
 
+  /* 2026-12-12 (client review): partner logos in the footer, in full colour on a white pad. */
+  .footer-partners {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .footer-partner {
+    display: grid;
+    place-items: center;
+    /* A fixed box, so the footer does not reflow as the logos load. */
+    width: 6.5rem;
+    height: 3.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-size: var(--text-micro);
+    font-weight: 700;
+    color: var(--color-green-night);
+    transition: opacity var(--motion-swift);
+  }
+
+  .footer-partner:hover {
+    opacity: 0.85;
+  }
+
+  .footer-partner-logo {
+    max-height: 2.75rem;
+    max-width: 100%;
+  }
+
   .footer-link {
     display: inline-flex;
     align-items: center;

@@ -86,6 +86,23 @@ test("old WordPress addresses redirect", () => {
   for (const old of ["/about-us", "/contact-us", "/contacts", "/newsletter-events", "/accelerator-facilities"]) {
     assert.match(redirects, new RegExp(`source: "${old}"`));
   }
+  // 2026-12-12 (client review): the old East Africa Biodesign page goes to the programme's own site.
+  assert.match(redirects, /source: "\/east-africa-biodesign", destination: "https:\/\/eabiodesign\.org\/"/);
+});
+
+test("Launchpad is the studio page's own description, not an item in its facility list", () => {
+  const studio = read("content/studio.ts");
+  assert.doesNotMatch(studio, /id: "design"/);
+  assert.match(studio, /standfirst:\s*"Launchpad, our design studio/);
+  assert.doesNotMatch(studio, /name: "Facility /);
+});
+
+test("the footer carries the five partner logos", () => {
+  assert.match(read("app/(site)/layout.tsx"), /partners=\{partners/);
+  const home = read("content/home.ts");
+  for (const href of ["https://www.ku.ac.ke/", "https://eabiodesign.org/", "https://med.stanford.edu/biodesign.html", "https://ughe.org/", "https://ur.ac.rw/"]) {
+    assert.ok(home.includes(`href: "${href}"`), href);
+  }
 });
 
 test("every newsletter post has its text and a read-more page, and old post addresses redirect", () => {

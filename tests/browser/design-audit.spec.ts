@@ -61,6 +61,8 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
+    // The phone dock floats over whatever sits under it; the footer's own bottom spacer clears it at the end of the page.
+    await page.addStyleTag({ content: ".mobile-dock{visibility:hidden!important}" });
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
     const lines = await footerLines(page);
