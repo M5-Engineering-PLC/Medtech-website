@@ -40,3 +40,6 @@ export type NewsletterPost = {
 };
 
 export type Value = { id: string; name: string; line: string; icon: string };
+
+/** A home "inside the lab" mosaic tile: a photograph with one short caption and an optional desktop span. */
+export type LabTile = Photo & { caption: string; span?: "big" | "wide" | "tall" };

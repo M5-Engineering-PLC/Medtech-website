@@ -12,12 +12,12 @@
     eabiodesign.org to check the 2026 application status.
 */
 
-import type { Partner, Photo } from "./types";
+import type { LabTile, Partner, Photo } from "./types";
 
 export const homeHero = {
   title: "We don't just imagine the future of African healthcare. We build it.",
-  standfirst:
-    "The MedTech Accelerator at Kenyatta University gives East Africa's innovators training, mentorship and well-equipped facilities to turn unmet clinical needs into medical technologies.",
+  // Meeting 2026-12-12: the landing page carries less text. The full sentence moves to About.
+  standfirst: "Training, mentorship and a hands-on studio for East Africa's medtech innovators.",
   /*
     Slider photographs, in order. The first one paints first. The second and
     third come from the Drive "Hero page" folder (2026-12-10): _RSL5446.JPG
@@ -28,8 +28,9 @@ export const homeHero = {
     files are over the connector's 10 MB limit; see BUILD_PLAN.md.
   */
   slides: [
+    { src: "/photos/lab/conference-crossed-arms.webp", alt: "MedTech innovators in conference lanyards in front of a Transforming African MedTech backdrop" },
     { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
-    { src: "/photos/hero-building-front.jpg", alt: "The front of the MedTech Accelerator building, with its MED TECH sign and blue gate" },
+    { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio" },
     { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
@@ -39,11 +40,11 @@ export const homeHero = {
 export const fellowship = {
   eyebrow: "Fellowship",
   title: "East Africa Biodesign Fellowship",
+  // Meeting 2026-12-12: one line on the landing page; the detail stays on eabiodesign.org and About.
   body: [
-    "The fellowship is a Kenyatta University initiative run with the Stanford Mussallem Center for Biodesign and the University of Global Health Equity.",
-    "Over ten months, fellows learn the Biodesign process of need-driven innovation through project-based learning, classroom teaching, hands-on practice and mentorship.",
+    "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign and the University of Global Health Equity.",
   ],
-  image: { src: "/photos/fellowship.jpg", alt: "East Africa Biodesign fellows at work" } satisfies Photo,
+  image: { src: "/photos/lab/cohort-certificates.webp", alt: "East Africa Biodesign fellows holding their certificates at the closing ceremony" } satisfies Photo,
   /*
     Decision 2026-12-04 (M5): eabiodesign.org carries the application status
     and details. This site does not repeat them; its main action sends the
@@ -54,6 +55,30 @@ export const fellowship = {
   siteLabel: "Ask us about the fellowship",
   siteHref: "/contact?topic=fellowship",
 };
+
+/*
+  Home "inside the lab" mosaic, meeting 2026-12-12. Camera originals from the
+  Drive folder "Images to use / More photos here" (7I4A*, FRA_*), exported to
+  WebP at 2400 px (landscape) or 1600 px (portrait). Captions name no people:
+  names wait for the client's approval (docs/VISUAL_REVAMP_PLAN.md, section 7).
+*/
+export const labCopy = {
+  eyebrow: "Inside the lab",
+  title: "Where ideas get built",
+};
+
+export const labTiles: LabTile[] = [
+  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", caption: "A cohort completes the fellowship", span: "big" },
+  { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", caption: "Closing ceremony", span: "tall" },
+  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio", caption: "Workshop benches" },
+  { src: "/photos/revamp/high-bench.webp", alt: "A high prototyping bench in the studio", caption: "Prototyping bench" },
+  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", caption: "Transforming African MedTech", span: "wide" },
+  { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty and partners on stage with an East Africa Biodesign banner", caption: "Faculty and partners", span: "wide" },
+  { src: "/photos/lab/ceremony-guest-print.webp", alt: "A fellow in a yellow print outfit at the ceremony", caption: "Fellows", span: "tall" },
+  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", caption: "Co-working room" },
+  { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", caption: "The front row" },
+  { src: "/photos/revamp/workstations.webp", alt: "Design workstations in the studio", caption: "Design workstations", span: "wide" },
+];
 
 export const partnersCopy = {
   eyebrow: "Partners",

@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 
 import { FellowshipPanel } from "@/components/sections/FellowshipPanel";
 import { HomeHero } from "@/components/sections/HomeHero";
+import { LabMosaic } from "@/components/sections/LabMosaic";
 import { PartnerStrip } from "@/components/sections/PartnerStrip";
 import { Section } from "@/components/sections/Section";
 import { heroDesign } from "@/content/design";
-import { fellowship, homeHero, partners, partnersCopy } from "@/content/home";
+import { fellowship, homeHero, labCopy, labTiles, partners, partnersCopy } from "@/content/home";
 import { site } from "@/content/site";
 import { heroSlidesCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
@@ -27,6 +28,10 @@ export default function HomePage() {
         glass={heroDesign.glass}
         parallax={heroDesign.parallax}
       />
+
+      <Section id="lab" eyebrow={labCopy.eyebrow} title={labCopy.title}>
+        <LabMosaic tiles={labTiles.filter((tile) => available(tile) !== undefined)} />
+      </Section>
 
       <Section id="fellowship">
         <FellowshipPanel
