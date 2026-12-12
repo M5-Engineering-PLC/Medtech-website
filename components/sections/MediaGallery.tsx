@@ -16,7 +16,6 @@ export function MediaGallery({ photos, copy }: Props) {
           <span className="media-frame">
             <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw" />
           </span>
-          <span aria-hidden="true">{photo.alt}</span>
         </button>
       ))}
       <Lightbox photos={photos} copy={copy} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />

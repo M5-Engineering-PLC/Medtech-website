@@ -109,7 +109,8 @@ export function Lightbox({ photos, index, onIndex, onClose, copy }: Props) {
             <div key={photo.src} className="lightbox-frame">
               <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 80rem) 72rem, 100vw" className="object-contain" />
             </div>
-            <figcaption id={captionId} className="lightbox-caption">
+            {/* Client meeting 2026-12-12: no visible captions; the text stays for screen readers. */}
+            <figcaption id={captionId} className="sr-only">
               {photo.alt}
             </figcaption>
           </figure>
