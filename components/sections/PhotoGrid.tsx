@@ -4,7 +4,7 @@
   Visual revamp 2026-12-10: the layout, tilt, filter and lightbox follow the
   design config; "film" is one sideways-scrolling row of frames.
 
-  The studio gallery: a grid of numbered figures whose captions show on hover
+  The studio gallery: a grid of numbered figures (captions removed after the client meeting, 2026-12-12)
   or focus, filter chips, and a lightbox. A figure keeps its number when a
   filter hides its neighbours. Each
   photo is resized by next/image for the tile it fills. A filter change morphs
@@ -80,9 +80,6 @@ export function PhotoGrid({ photos, copy, design }: { photos: Photo[]; copy: typ
                 <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />
                 <span className="fig-label" aria-hidden="true">
                   {copy.figure} {String(photos.indexOf(photo) + 1).padStart(2, "0")}
-                </span>
-                <span className="gallery-caption" aria-hidden="true">
-                  {photo.alt}
                 </span>
               </button>
             </li>
