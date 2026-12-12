@@ -49,7 +49,7 @@ export const services: ServiceCard[] = [
     id: "prototype",
     title: "Prototype",
     summary: "Eight specialist facilities, from 3D printing to CNC machining, to take your device from sketch to field-ready prototype.",
-    image: { src: "/photos/prototype.jpg", alt: "A 3D printer in the MedTech prototyping studio" },
+    image: { src: "/photos/prototype.jpg", alt: "A workshop bench with a bench drill and tools in the MedTech studio" },
     href: "/studio",
     action: "See the studio",
   },

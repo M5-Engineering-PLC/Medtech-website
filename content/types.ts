@@ -9,6 +9,9 @@ export type PhotoGroup = "spaces" | "making" | "people";
 /** A photograph. `src` is a path under public/. It renders only if the file exists. */
 export type Photo = { src: string; alt: string; group?: PhotoGroup };
 
+/** An event card on Media: links to its social post once the address is supplied. */
+export type EventCard = { id: string; title: string; date?: string; summary: string; image: Photo; href?: string; source?: string };
+
 export type Partner = { id: string; name: string; href: string; logo?: Photo };
 
 export type Person = {

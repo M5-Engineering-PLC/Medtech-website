@@ -1,6 +1,6 @@
 // Media page content, 2026-12-12 (drafted by Astra, after the CDIE media page). Alt text names no people.
 
-import type { Photo } from "./types";
+import type { EventCard, Photo } from "./types";
 
 export const mediaCopy = {
   eyebrow: "MedTech",
@@ -8,6 +8,8 @@ export const mediaCopy = {
   description: "Read the newsletters and browse photographs from MedTech events and the studio.",
   /* 2026-12-12 (M5): the Newsletters page merged into Media. */
   stories: "Newsletters",
+  events: "Events",
+  eventsStandfirst: "Moments from MedTech events, as shared on our social channels.",
   back: "All newsletters",
 };
 
@@ -16,21 +18,6 @@ function photographs(folder: string, entries: [string, string][]): Photo[] {
 }
 
 export const mediaGroups = [
-  {
-    title: "Events",
-    photos: photographs("lab", [
-      ["ceremony-stage", "A group holds a framed certificate on stage"],
-      ["ceremony-front-row", "Guests seated in the front row"],
-      ["ceremony-podium", "A group beside the lectern"],
-      ["cohort-certificates", "Rows of people holding certificates"],
-      ["conference-crossed-arms", "A group with arms crossed on a red carpet"],
-      ["conference-team", "An outdoor portrait with the front row kneeling"],
-      ["ceremony-guest-blue", "A seated guest in a blue checked jacket"],
-      ["ceremony-guest-pinstripe", "A seated guest in a dark blue suit"],
-      ["ceremony-guest-print", "A guest in a yellow patterned dress"],
-      ["ceremony-guest-smile", "A smiling guest in a red top"],
-    ]),
-  },
   {
     title: "Studio",
     photos: photographs("revamp", [
@@ -43,5 +30,31 @@ export const mediaGroups = [
       ["workshop-benches", "Tools on a bench beneath a window"],
       ["workstations", "Desks with laptops and shelves"],
     ]),
+  },
+];
+
+/*
+  Events as cards, 2026-12-12 (M5): "cards pulled from LinkedIn or their
+  socials with a small description". Each card links to its social post once
+  M5 supplies the post address (`href`); until then it links to the matching
+  newsletter, or to nothing. Descriptions repeat only what the newsletter or
+  the photograph itself shows.
+*/
+
+export const events: EventCard[] = [
+  {
+    id: "graduation-2025",
+    title: "East Africa Biodesign graduation",
+    date: "October 2025",
+    summary: "The first East Africa Biodesign fellows, including the first Kenya-based cohort, received their certificates.",
+    image: { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty, partners and a fellow on stage in front of an East Africa Biodesign banner" },
+    href: "/media/graduation-2025",
+    source: "Newsletter",
+  },
+  {
+    id: "transforming-african-medtech",
+    title: "Transforming African MedTech conference",
+    summary: "The MedTech team and fellow innovators at the Transforming African MedTech conference.",
+    image: { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop" },
   },
 ];

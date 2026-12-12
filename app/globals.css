@@ -2327,3 +2327,36 @@
     opacity: 0.85;
   }
 }
+
+/* Studio facilities beside their photographs, 2026-12-12 (M5). Photograph and text alternate sides on wide screens. */
+@layer components {
+  .facility-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .facility-row {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .facility-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+  }
+  .facility-photo .photo-label {
+    right: 1.25rem;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  }
+  @media (min-width: 48rem) {
+    .facility-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .facility-row:nth-child(even) .facility-photo {
+      order: 2;
+    }
+  }
+}

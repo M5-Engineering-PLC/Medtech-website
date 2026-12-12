@@ -21,11 +21,23 @@ export const studioHero = {
   call to action. Names are fixed by section 9. The document's photo
   placeholders are not rendered.
 */
-export type Facility = { id: string; name: string; paragraphs: string[]; tagline: string; action?: string };
+/*
+  2026-12-12 (M5): each facility shows with its matching photograph, as the
+  final document assigns them: Launchpad _RSL5478, the co-working room, and
+  the workshop benches (_RSL5462) as the document's interim Woodworking image.
+  The other five have no photograph yet (meeting list, I1 to I5).
+*/
+export type Facility = { id: string; name: string; paragraphs: string[]; tagline: string; action?: string; photo?: Photo };
+
+const facilityPhotos: Record<string, Photo> = {
+  coworking: { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
+  design: { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions" },
+  woodworking: { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
+};
 
 export const facilityActionHref = "/contact?topic=facilities";
 
-export const facilities: Facility[] = [
+const facilityCopy: Facility[] = [
   {
     id: "3d-printing",
     name: "3D Printing",
@@ -105,6 +117,11 @@ export const facilities: Facility[] = [
   },
 ];
 
+export const facilities: Facility[] = facilityCopy.map((facility) => ({ ...facility, photo: facilityPhotos[facility.id] }));
+
+/** The studio photographs not already shown beside a facility. */
+export const facilityPhotoSources = Object.values(facilityPhotos).map((photo) => photo.src);
+
 export const studioVisit = {
   title: "See it for yourself",
   body: "Book a walk-through of the studio or ask to use a facility. Tell us which space you need and what you plan to make.",
@@ -124,7 +141,6 @@ export const studioPhotos: Photo[] = [
   { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables", group: "spaces" },
   { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs", group: "spaces" },
   { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building", group: "spaces" },
-  { src: "/photos/prototype.jpg", alt: "A workshop bench with a bench drill, tools and a pallet truck", group: "making" },
   /*
     Meeting review 2026-12-12: the studio frames show rooms and tool benches,
     not work in progress, so "Making" read the same as "Spaces". The filters
