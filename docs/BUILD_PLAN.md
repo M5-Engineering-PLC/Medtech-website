@@ -144,6 +144,7 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-12 | Susan's surname | The final document misspells the surname. The old EAB page writes "Susan Njeri Gitau", and her own post mentions meeting her namesake, Dr. Njeri Gitau | M5 confirmed Gitau (2026-12-12). Every instance in the repository now reads Gitau |
 | 2026-12-12 | Social links (C6) | The final document hides the X, Instagram and Facebook icons until real URLs arrive and gives a different Facebook URL | M5 decided the footer keeps all five links copied from the old site; M5 verifies each account from the links |
 | 2026-12-12 | Items left out | The old site had Train programme paragraphs, a "Trainer of Trainers" label and a "Become a Partner" line. The final document does not include them. EAB fellows, faculty and How to Apply wait on C3 | M5 decided to leave them out (2026-12-12) |
+| 2026-12-12 | Fellows and How to Apply | The final document asks for a Meet the Fellows strip and an always-present How to Apply block with window dates on an East Africa Biodesign page (C3, open) | M5 decided: the four Class of 2025 Kenya-based fellows show on About, by name with initials, until each consents to a portrait. How to Apply stays off. Both are on the client review list, `docs/MEETING_2026-12-12.md` |
 
 ## 10. Design system v2
 

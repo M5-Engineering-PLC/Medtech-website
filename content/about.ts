@@ -90,6 +90,25 @@ export const fellowshipDetail = {
   image: { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them" },
 };
 
+/*
+  2026-12-12 (M5): the Class of 2025 Kenya-based fellows, named as in the
+  final document, section 5.4 (Susan's surname is Gitau, per M5). Initials
+  only: no portrait shows until the fellow consents (final document,
+  section 8). The How to Apply block stays off (M5).
+*/
+export const fellowsCopy = {
+  eyebrow: "Meet the Fellows",
+  title: "Class of 2025",
+  standfirst: "Kenyatta University's first cohort of Kenya-based fellows, Class of 2025.",
+};
+
+export const fellows: Person[] = [
+  { id: "susan-gitau", name: "Susan Gitau", role: "East Africa Biodesign Fellow, Class of 2025" },
+  { id: "longinus-okumu", name: "Longinus Okumu", role: "East Africa Biodesign Fellow, Class of 2025" },
+  { id: "edwin-lubanga", name: "Edwin Lubanga", role: "East Africa Biodesign Fellow, Class of 2025" },
+  { id: "lisa-nzau", name: "Lisa Nzau", role: "East Africa Biodesign Fellow, Class of 2025" },
+];
+
 export const valuesCopy = {
   eyebrow: "Core values",
   title: "What guides our work",

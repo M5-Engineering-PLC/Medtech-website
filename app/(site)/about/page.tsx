@@ -9,7 +9,7 @@ import { Section } from "@/components/sections/Section";
 import { ServiceCards } from "@/components/sections/ServiceCards";
 import { TeamGrid } from "@/components/sections/TeamGrid";
 import { ValuesWheel } from "@/components/sections/ValuesWheel";
-import { aboutHero, fellowshipDetail, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
+import { aboutHero, fellows, fellowsCopy, fellowshipDetail, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
 import { fellowship } from "@/content/home";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
@@ -39,6 +39,10 @@ export default function AboutPage() {
           apply={{ label: fellowship.applyLabel, href: fellowship.applyHref }}
           site={{ label: fellowship.siteLabel, href: fellowship.siteHref }}
         />
+      </Section>
+
+      <Section id="fellows" eyebrow={fellowsCopy.eyebrow} title={fellowsCopy.title} standfirst={fellowsCopy.standfirst}>
+        <TeamGrid people={fellows} />
       </Section>
 
       <Section eyebrow={valuesCopy.eyebrow} title={valuesCopy.title}>
