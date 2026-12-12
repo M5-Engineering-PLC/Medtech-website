@@ -90,12 +90,14 @@ export const partnersCopy = {
 /*
   The five partners the old site linked from every page. The work order notes
   the list may need updating; that is tracked in the progress document. Logos
-  render only when the file is in public/partners/.
+  render only when the file is in public/partners/. 2026-12-12 (M5): the
+  Stanford and UGHE logos are stand-ins M5 supplied; the official files, with
+  each partner's permission, are on the meeting list (I28).
 */
 export const partners: Partner[] = [
   { id: "ku", name: "Kenyatta University", href: "https://www.ku.ac.ke/", logo: { src: "/partners/kenyatta-university.png", alt: "Kenyatta University" } },
   { id: "eab", name: "East Africa Biodesign", href: "https://eabiodesign.org/", logo: { src: "/partners/east-africa-biodesign.png", alt: "East Africa Biodesign" } },
-  { id: "stanford", name: "Stanford Biodesign", href: "https://med.stanford.edu/biodesign.html", logo: { src: "/partners/stanford-biodesign.png", alt: "Stanford Biodesign" } },
+  { id: "stanford", name: "Stanford Biodesign", href: "https://med.stanford.edu/biodesign.html", logo: { src: "/partners/stanford-biodesign.png", alt: "Stanford Mussallem Center for Biodesign" } },
   { id: "ughe", name: "University of Global Health Equity", href: "https://ughe.org/", logo: { src: "/partners/ughe.png", alt: "University of Global Health Equity" } },
   { id: "ur", name: "University of Rwanda", href: "https://ur.ac.rw/", logo: { src: "/partners/university-of-rwanda.png", alt: "University of Rwanda" } },
 ];

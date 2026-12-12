@@ -1310,8 +1310,8 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    min-height: 7rem;
-    padding: 1.25rem;
+    min-height: 8.5rem;
+    padding: 0.875rem;
     background: var(--color-bg-raised);
     font-family: var(--font-display);
     font-size: var(--text-fine);
@@ -1324,6 +1324,12 @@
   }
 
   /* Meeting review 2026-12-12: partner logos show in full colour, on a light pad in dark mode. */
+  /* 2026-12-12 (M5): logos a step larger; the cell padding gives way to them. */
+  .partner-logo {
+    max-height: 5.5rem;
+    max-width: 100%;
+  }
+
   .partner-cell img {
     padding: 0.4rem 0.6rem;
     border-radius: var(--radius-sm);
