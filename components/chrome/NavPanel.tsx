@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 
+import { NavAnchor } from "@/components/chrome/NavAnchor";
 import type { NavItem } from "@/content/types";
 
 export type NavPanelProps = {
@@ -31,14 +32,15 @@ export function NavPanel({ items, cta, label, open, currentFor, onNavigate }: Na
               const current = currentFor(item.href);
               return (
                 <li key={item.href}>
-                  <Link
+                  <NavAnchor
                     href={item.href}
+                    newTab={item.newTab}
                     onClick={onNavigate}
                     aria-current={current}
                     className={`flex min-h-12 items-center justify-between rounded-(--radius-sm) px-4 text-lead font-semibold transition-colors ${current ? "bg-accent-quiet text-accent-strong" : "text-fg-muted hover:bg-bg-muted"}`}
                   >
                     {item.label}
-                  </Link>
+                  </NavAnchor>
                 </li>
               );
             })}

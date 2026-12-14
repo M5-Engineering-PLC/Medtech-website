@@ -139,10 +139,10 @@ const portrait = (id: string, name: string) => ({ src: `/team/${id}.jpg`, alt: `
   Iloka pointed to Noel Waithaka's profile, so it is left out.
 */
 export const leadership: Person[] = [
-  { id: "fidelis-kilonzo", name: "Dr. Eng. Fidelis Kilonzo", role: "Principal Investigator", linkedin: "https://www.linkedin.com/in/kilonzo-fidelis-a8522410/" },
+  { id: "fidelis-kilonzo", name: "Dr. Eng. Fidelis Kilonzo", role: "Principal Investigator" },
   { id: "june-madete", name: "Dr. June Madete", role: "Principal Investigator", portrait: portrait("june-madete", "Dr. June Madete"), linkedin: "https://www.linkedin.com/in/junemadete/" },
   { id: "anthony-wanyoro", name: "Prof. Anthony Wanyoro", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("anthony-wanyoro", "Prof. Anthony Wanyoro"), linkedin: "https://www.linkedin.com/in/anthony-wanyoro-37839512a/" },
-  { id: "kenneth-iloka", name: "Dr. Kenneth Iloka", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("kenneth-iloka", "Dr. Kenneth Iloka") },
+  { id: "kenneth-iloka", name: "Dr. Kenneth Iloka", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("kenneth-iloka", "Dr. Kenneth Iloka"), linkedin: "https://www.linkedin.com/in/kenneth-iloka-phd-b781a416/" },
   { id: "george-otieno", name: "Prof. George Otieno", role: "East Africa Biodesign Fellowship Faculty" },
   { id: "jacqueline-muitungu", name: "Jacqueline Muitungu", role: "Project Administrator", portrait: portrait("jacqueline-muitungu", "Jacqueline Muitungu"), linkedin: "https://www.linkedin.com/in/wambuimuitungu/" },
   { id: "noel-waithaka", name: "Noel Waithaka", role: "Design Studio Manager", portrait: portrait("noel-waithaka", "Noel Waithaka"), linkedin: "https://www.linkedin.com/in/noel-waithaka/" },

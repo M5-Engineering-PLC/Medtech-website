@@ -1,5 +1,6 @@
 "use client";
 
+import { NavAnchor } from "@/components/chrome/NavAnchor";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -97,8 +98,9 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
                 <span aria-hidden="true" className="nav-lens" style={{ left: lens.left, width: lens.width, opacity: lens.shown ? 1 : 0 }} />
                 {items.map((item) => (
                   <li key={item.href}>
-                    <Link
+                    <NavAnchor
                       href={item.href}
+                      newTab={item.newTab}
                       ref={(node) => void (node ? links.current.set(item.href, node) : links.current.delete(item.href))}
                       aria-current={currentFor(item.href)}
                       onMouseEnter={() => setHovered(item.href)}
@@ -107,7 +109,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
                       className="nav-link"
                     >
                       {item.label}
-                    </Link>
+                    </NavAnchor>
                   </li>
                 ))}
               </ul>

@@ -6,7 +6,7 @@
   its own footer colour roles so every line clears 4.5:1 on its ground.
 */
 
-import Link from "next/link";
+import { NavAnchor } from "@/components/chrome/NavAnchor";
 
 import type { SocialId } from "@/content/site";
 import type { NavItem, Partner } from "@/content/types";
@@ -48,9 +48,9 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
             <ul className="flex flex-wrap gap-x-6 text-fine font-semibold">
               {items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="footer-link">
+                  <NavAnchor href={item.href} newTab={item.newTab} className="footer-link">
                     {item.label}
-                  </Link>
+                  </NavAnchor>
                 </li>
               ))}
             </ul>
