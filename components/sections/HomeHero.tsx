@@ -1,4 +1,4 @@
-// Home hero. The first photograph is rendered on the server with priority; the others join a slow slider once the page is idle.
+// Home hero. Photograph and copy never overlap, so no face is covered. The first photograph is rendered on the server with priority; the others join a slow slider once the page is idle.
 /*
   Work order 2026-12-04: "We require this hero section to load much faster."
   Design pass 2026-12-08: the photograph runs under the floating island nav,
@@ -38,7 +38,7 @@ export function HomeHero({ title, standfirst, slides, primary, secondary, place,
   return (
     <section className={`home-hero pull-under-nav registration hero-frame relative isolate overflow-hidden bg-green-deep text-surface ${parallax ? "hero-parallax" : ""}`}>
       <HeroSlides
-        first={<PhotoFrame photo={slides[0]} sizes="100vw" priority className="absolute inset-0 h-full w-full" />}
+        first={<PhotoFrame photo={slides[0]} sizes="(min-width: 64rem) 75vw, (max-width: 40rem) 130vw, 100vw" priority className="absolute inset-0 h-full w-full" />}
         rest={slides.slice(1)}
         copy={slideCopy}
       />

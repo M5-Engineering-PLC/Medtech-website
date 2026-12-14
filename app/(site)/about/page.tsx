@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 
+import { FellowsSet } from "@/components/sections/FellowsSet";
 import { FellowshipPanel } from "@/components/sections/FellowshipPanel";
 import { MissionVision } from "@/components/sections/MissionVision";
 import { PageHero } from "@/components/sections/PageHero";
@@ -11,6 +12,7 @@ import { TeamGrid } from "@/components/sections/TeamGrid";
 import { ValuesWheel } from "@/components/sections/ValuesWheel";
 import { aboutHero, fellows, fellowsCopy, fellowshipDetail, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
 import { fellowship } from "@/content/home";
+import { fellowsSet } from "@/content/photos";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -43,6 +45,7 @@ export default function AboutPage() {
 
       <Section id="fellows" eyebrow={fellowsCopy.eyebrow} title={fellowsCopy.title} standfirst={fellowsCopy.standfirst}>
         <TeamGrid people={fellows.map((person) => ({ ...person, portrait: available(person.portrait) }))} />
+        <FellowsSet photos={fellowsSet.flatMap((photo) => available(photo) ?? [])} />
       </Section>
 
       <Section eyebrow={valuesCopy.eyebrow} title={valuesCopy.title}>

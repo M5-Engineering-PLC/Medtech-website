@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 
+import { focalStyle } from "@/components/blocks/focal";
+
 import type { Photo } from "@/content/types";
 
 export type PhotoFrameProps = {
@@ -30,7 +32,8 @@ export function PhotoFrame({ photo, sizes, priority = false, className = "", lab
       sizes={sizes}
       priority={priority}
       quality={priority ? 70 : 75}
-      className={`object-cover ${className}`}
+      className={`focal ${photo.whole ? "object-contain" : "object-cover"} ${className}`}
+      style={focalStyle(photo)}
     />
   );
 }
