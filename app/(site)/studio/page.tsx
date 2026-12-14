@@ -5,11 +5,10 @@ import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { FacilityList } from "@/components/sections/FacilityList";
 import { PageHero } from "@/components/sections/PageHero";
-import { PhotoGrid } from "@/components/sections/PhotoGrid";
+import { MediaGallery } from "@/components/sections/MediaGallery";
 import { Section } from "@/components/sections/Section";
-import { galleryDesign } from "@/content/design";
-import { facilities, facilityActionHref, facilityPhotoSources, studioHero, studioIntro, studioMeta, studioPhotos, studioVisit } from "@/content/studio";
-import { galleryCopy } from "@/content/ui";
+import { facilities, facilityActionHref, studioHero, studioIntro, studioMeta, studioPhotos, studioVisit } from "@/content/studio";
+import { galleryCopy, railCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,8 +23,9 @@ export default function StudioPage() {
       <Section eyebrow={studioIntro.eyebrow} title={studioIntro.title} standfirst={studioIntro.standfirst}>
         <FacilityList items={facilities.map((facility) => ({ ...facility, photo: available(facility.photo) }))} actionHref={facilityActionHref} leadAction={studioIntro.action} />
       </Section>
-      <Section tone="surface">
-        <PhotoGrid photos={studioPhotos.filter((photo) => !facilityPhotoSources.includes(photo.src)).flatMap((photo) => available(photo) ?? [])} copy={galleryCopy} design={galleryDesign} />
+      {/* 2026-12-14 (M5): one endless, edge-to-edge carousel of rooms, machines and workspaces; no filters or figure numbers. */}
+      <Section tone="surface" bleed={<MediaGallery title={studioHero.title} layout="strip" photos={studioPhotos.flatMap((photo) => available(photo) ?? [])} copy={galleryCopy.lightbox} labels={railCopy} />} />
+      <Section>
         <CallToAction {...studioVisit} />
       </Section>
     </>

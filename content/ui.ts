@@ -10,8 +10,6 @@ export const navCopy = {
 export const wordmarkCopy = { lead: "Med", accent: "Tech" };
 
 export const galleryCopy = {
-  figure: "Fig.",
-  filters: { label: "Filter photos", options: { all: "All", spaces: "Rooms", making: "Workshop", people: "People" } },
   lightbox: { close: "Close", previous: "Previous photo", next: "Next photo", countSeparator: " of " },
 };
 

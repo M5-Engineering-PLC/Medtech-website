@@ -170,3 +170,20 @@ Every file in the client Drive folders "Client photos (Jacqueline, Dec 2026)" an
 | Medetch 2.jpeg | `1hbNvhpVZyjsPV__tx1Q_v2waWtnc-mFQ` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
 | Medtech 1.jpeg | `1utTelkT8ueYaANAmCcvfn48-LvZev0LH` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
 | Stanford Logo.png | `1gfN6zCC2Q-0cM8QCH1wIsm1i6YWPyH-q` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
+
+## Lab photographs added 2026-12-14 (top level of the shared Drive folder)
+
+63 files, `20261214_*.jpg`. Ten are placed on the Studio page. Eight are over 10 MB and were not opened: 141324, 141328, 141335, 141339, 141345, 141353, 141405, 141414. The rest are repeats or weaker views.
+
+| Drive file | Site file (public/photos/studio/) | Where |
+|---|---|---|
+| 20261214_140646 | 3d-printer.webp | 3D Printing |
+| 20261214_142513 (cropped) | drill-press.webp | Metalworking |
+| 20261214_141644 | robot-kits.webp | Robotics |
+| 20261214_141105 | laser-cutter.webp | CNC and laser cutting |
+| 20261214_140657 (cropped) | 3d-print-detail.webp | Gallery |
+| 20261214_140908 (cropped) | laser-front.webp | Gallery |
+| 20261214_141016 | laser-head.webp | Gallery |
+| 20261214_141219 | cnc-router.webp | Gallery |
+| 20261214_142159 | oscilloscope-bench.webp | Gallery |
+| 20261214_142521 | electronics-desk.webp | Gallery |

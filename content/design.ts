@@ -9,7 +9,7 @@
   - nav*: components/chrome/SiteNav.tsx, the island, its lens and its tone.
   - mobileNav: components/chrome/MobileDock.tsx.
   - hero*, parallax: components/sections/HomeHero.tsx and the hero CSS.
-  - gal*: components/sections/PhotoGrid.tsx.
+  - gal*: kept as given; since 2026-12-14 the Studio gallery is a plain carousel (components/sections/MediaGallery.tsx).
   - tour*: kept for the 3D tour, which is on hold until its assets exist.
   - blur, sat, tint, edge, refract, specular: the glass recipe in globals.css.
   - blobs: components/chrome/Backdrop.tsx.
@@ -54,15 +54,6 @@ export const design = {
 } as const;
 
 export type Design = typeof design;
-
-/** The gallery settings a route passes to the studio gallery. */
-export const galleryDesign = {
-  layout: design.galLayout,
-  filter: design.galFilter,
-  hover: design.galHover,
-  caption: design.galCaption,
-  lightbox: design.galLightbox,
-};
 
 /** The nav settings a route passes to the bar. */
 export const navDesign = {
