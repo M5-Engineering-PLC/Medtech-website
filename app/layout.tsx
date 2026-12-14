@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   twitter: homeShare.twitter,
 };
 
+/* A visitor's own light or dark choice is applied before the first paint; without one the design config decides. */
+const savedTheme = `try{var t=localStorage.getItem("mt-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}`;
+
 /*
   The splash runs once per browser session. This script runs before the first
   paint, so a visitor who has already seen it never sees it flash.
@@ -31,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-KE" className={display.variable} data-theme={design.mode} data-motion={design.motion} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
         <script dangerouslySetInnerHTML={{ __html: splashOnce }} />
       </head>
       <body>{children}</body>

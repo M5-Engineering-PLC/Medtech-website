@@ -804,6 +804,27 @@
     pointer-events: none;
   }
 
+  /* Light and dark switch (M5, 2026-12-14): sun or moon only. */
+  .theme-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--spacing-hit);
+    height: var(--spacing-hit);
+    border-radius: var(--radius-sm);
+    color: var(--color-fg);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-accent-quiet);
+  }
+
+  :root[data-theme="dark"] .theme-moon,
+  :root[data-theme="light"] .theme-sun {
+    display: none;
+  }
+
   .nav-link {
     position: relative;
     z-index: 1;

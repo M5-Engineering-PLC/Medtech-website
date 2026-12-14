@@ -4,6 +4,7 @@ export const navCopy = {
   openMenu: "Open menu",
   closeMenu: "Close menu",
   dock: "Pages",
+  theme: "Switch between light and dark theme",
 };
 
 export const wordmarkCopy = { lead: "Med", accent: "Tech" };
