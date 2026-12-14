@@ -34,10 +34,6 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/contact", short: "Contact" },
 ];
 
-/** The phone dock: home first, then the bar's pages. */
-// 2026-12-12: six pages no longer fit a phone dock; Home leaves it (the logo goes home).
-export const dock: NavItem[] = nav;
-
 /*
   Two numbers were in use on the old site; both are kept until the team names
   one. The email shown on the old site was stanfordbiodesignproject@ku.ac.ke,

@@ -1,53 +1,66 @@
 "use client";
 
-// The phone menu: a sheet that unfolds under the island. `inert` keeps the closed sheet out of the tab order.
-
 import Link from "next/link";
-
+import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/types";
+import { MenuIcon } from "./MenuIcon";
 
-export type NavPanelProps = {
+type Props = {
   items: NavItem[];
   cta: NavItem;
-  label: string;
-  open: boolean;
+  copy: Record<"label" | "openMenu" | "closeMenu" | "menu" | "search" | "empty", string>;
   currentFor: (href: string) => "page" | "true" | undefined;
-  onNavigate: () => void;
 };
 
-export function NavPanel({ items, cta, label, open, currentFor, onNavigate }: NavPanelProps) {
+export function NavPanel({ items, cta, copy, currentFor }: Props) {
+  const sheet = useRef<HTMLDialogElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const matches = [...items, cta].filter(({ label }) => label.toLowerCase().includes(query.trim().toLowerCase()));
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 64rem)");
+    const close = () => sheet.current?.close();
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
+
+  function open(withSearch: boolean) {
+    setSearching(withSearch);
+    setQuery("");
+    sheet.current?.showModal();
+    if (withSearch) requestAnimationFrame(() => search.current?.focus());
+  }
+
   return (
-    <nav
-      id="mobile-nav"
-      aria-label={label}
-      inert={!open}
-      data-open={open}
-      className="invisible mt-2 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-(--motion-glide) ease-(--ease-out-expo) data-[open=true]:visible data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 lg:hidden"
-    >
-      <div className="min-h-0 overflow-hidden">
-        <div className="nav-island nav-panel-scroll rounded-(--radius-lg)! p-2">
-          <ul className="flex flex-col">
-            {items.map((item) => {
-              const current = currentFor(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={current}
-                    className={`flex min-h-12 items-center justify-between rounded-(--radius-sm) px-4 text-lead font-semibold transition-colors ${current ? "bg-accent-quiet text-accent-strong" : "text-fg-muted hover:bg-bg-muted"}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <Link href={cta.href} onClick={onNavigate} className="button button-green mt-2 w-full sm:hidden">
-            {cta.label}
-          </Link>
+    <div className="phone-tools">
+      <button type="button" aria-label={copy.openMenu} aria-haspopup="dialog" onClick={() => open(false)}>
+        <MenuIcon open={false} />{copy.menu}
+      </button>
+      <button type="button" aria-label={copy.search} aria-haspopup="dialog" onClick={() => open(true)}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+        </svg>
+      </button>
+      <dialog id="mobile-nav" aria-label={searching ? copy.search : copy.menu} ref={sheet}
+        onClick={(event) => { if (event.target === event.currentTarget) sheet.current?.close(); }}>
+        <div className="sheet-body">
+          <div className="menu-heading">
+            <strong>{searching ? copy.search : copy.menu}</strong>
+            <button type="button" aria-label={copy.closeMenu} onClick={() => sheet.current?.close()}><MenuIcon open /></button>
+          </div>
+          {searching && <input ref={search} type="search" aria-label={copy.search} value={query}
+            onChange={(event) => setQuery(event.target.value)} />}
+          <nav aria-label={copy.label}>
+            {matches.map(({ label, href }) => (
+              <Link key={href} href={href} aria-current={currentFor(href)} onClick={() => sheet.current?.close()}>
+                {label}<span aria-hidden="true">&rarr;</span>
+              </Link>
+            ))}
+            {!matches.length && <p role="status">{copy.empty}</p>}
+          </nav>
         </div>
-      </div>
-    </nav>
+      </dialog>
+    </div>
   );
 }

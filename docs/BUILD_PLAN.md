@@ -156,6 +156,14 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 
 ## 10. Design system v2
 
+Owner decision, 2026-12-14: Liquid replaces the drawing-sheet motif on the
+home page and shared chrome. The following earlier rules remain a record
+for inner pages. System colour preference replaces forced dark mode. The
+phone sheet and search replace the dock. What we do returns to the home
+page as well as About. Visitors choose the hero photo instead of a timer.
+Headings, body and media enter once on arrival, not in proportion to scroll.
+Only the logo turns with scroll. Reduced motion shows everything at once.
+
 Updated 2026-12-10 by the visual revamp: the values in `content/design.ts`
 now lead (dark mode, glass, radius 22, Plus Jakarta Sans for all text, film
 gallery, phone dock, logo spin). The drawing-sheet marks below stay.

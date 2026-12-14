@@ -133,12 +133,10 @@ test("only the hero image gets priority", () => {
   }
 });
 
-test("the home hero slider paints one photograph first", () => {
-  const home = read(path.join("content", "home.ts"));
-  assert.match(home, /slides:\s*\[/);
-  const hero = read(path.join("components", "sections", "HomeHero.tsx"));
-  assert.match(hero, /first=\{<PhotoFrame photo=\{slides\[0\]\}[^}]*priority/);
-  const slider = read(path.join("components", "sections", "HeroSlides.tsx"));
-  assert.match(slider, /\{ready\s*\?\s*rest\.map/, "later slides mount only once the page is idle");
-  assert.match(slider, /prefers-reduced-motion: reduce/, "autoplay respects reduced motion");
+test("the home hero requests one responsive photograph and never advances on a timer", () => {
+  const hero = read("components/sections/HomeHero.tsx");
+  assert.match(hero, /<source media=\{portraitQuery\}/);
+  assert.match(hero, /fetchPriority="high"/);
+  assert.doesNotMatch(hero, /setInterval|setTimeout/);
+  assert.match(hero, /prefers-reduced-motion: reduce/);
 });

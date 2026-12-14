@@ -21,18 +21,9 @@ export const metadata: Metadata = {
   twitter: homeShare.twitter,
 };
 
-/*
-  The splash runs once per browser session. This script runs before the first
-  paint, so a visitor who has already seen it never sees it flash.
-*/
-const splashOnce = `try{if(sessionStorage.getItem("mt-splash")){document.documentElement.dataset.splash="seen"}else{sessionStorage.setItem("mt-splash","1")}}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-KE" className={display.variable} data-theme={design.mode} data-motion={design.motion} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: splashOnce }} />
-      </head>
       <body>{children}</body>
     </html>
   );

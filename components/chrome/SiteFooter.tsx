@@ -35,7 +35,6 @@ export type SiteFooterProps = {
 export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts, partners, partnersLabel }: SiteFooterProps) {
   return (
     <footer className="site-footer relative mt-(--band-y) overflow-hidden">
-      <div aria-hidden="true" className="blueprint-grid grid-under-text absolute inset-0" />
       <div className="shell relative">
         <div className="flex flex-col gap-4 border-b border-footer-rule py-7 md:flex-row md:items-center md:justify-between">
           <p className="font-display text-sub font-bold tracking-tight">
@@ -95,8 +94,7 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
           </ul>
         </div>
 
-        <p className="flex items-center gap-2.5 border-t border-footer-rule py-5 font-mono text-micro tracking-wide text-footer-fg-muted">
-          <span aria-hidden="true" className="reg-mark" />
+        <p className="flex items-center gap-2.5 border-t border-footer-rule py-5 text-fine text-footer-fg-muted">
           © {new Date().getFullYear()} {longName}, {institution}.
         </p>
       </div>

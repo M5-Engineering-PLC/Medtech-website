@@ -93,9 +93,8 @@ async function expectTextContrast(page: Page, selectors: string[]) {
   expect(failures).toEqual([]);
 }
 
-// Revamp config `mode: "dark"` (content/design.ts) sets data-theme="dark" on the root, so both system schemes render dark.
 for (const scheme of ["light", "dark"] as const) {
-  test(`system ${scheme} scheme renders the configured dark page colors and readable chrome`, async ({ page }) => {
+  test(`system ${scheme} scheme renders the matching page colors and readable chrome`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
@@ -104,7 +103,7 @@ for (const scheme of ["light", "dark"] as const) {
       scheme: getComputedStyle(document.documentElement).colorScheme,
       background: getComputedStyle(document.body).backgroundColor,
     }));
-    expect(pageColors.scheme).toContain("dark");
+    expect(pageColors.scheme).toContain(scheme);
     expect(pageColors.background).not.toBe("rgba(0, 0, 0, 0)");
 
     await page.locator('.home-hero-content').evaluate(async (hero) => {
@@ -113,7 +112,6 @@ for (const scheme of ["light", "dark"] as const) {
     await expectTextContrast(page, [
       'header a[aria-label="MedTech home"]',
       ".home-hero-content h1",
-      ".home-hero-content .hero-lead",
     ]);
 
     await page.goto("/studio");
@@ -140,5 +138,5 @@ test("dark mobile menu text remains readable on its raised surface", async ({ pa
   const about = menu.getByRole("link", { name: "About Us" });
   await expect(about).toBeVisible();
   await expect(about).toHaveAttribute("aria-current", "page");
-  await expectTextContrast(page, ["#mobile-nav .nav-island"]);
+  await expectTextContrast(page, ["#mobile-nav .sheet-body"]);
 });

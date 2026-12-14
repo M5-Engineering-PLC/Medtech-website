@@ -19,6 +19,8 @@ test("mobile menu opens, accepts keyboard focus and closes with Escape", async (
   await expect(sheet).toBeHidden();
   await expect(openMenu).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Search the site" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.locator("main :focus")).toHaveCount(1);
 });
 
@@ -59,10 +61,10 @@ for (const path of ["/", "/about", "/studio", "/media", "/contact"]) {
   });
 }
 
-test("the first-load splash is suppressed with reduced motion", async ({ page }) => {
+test("the home page opens without a splash or dock", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".splash")).toHaveCSS("display", "none");
+  await expect(page.locator(".splash, .mobile-dock")).toHaveCount(0);
 });
 
 // 2026-12-12 (M5): the bar broke labels over two lines as it condensed past the hero.
@@ -87,4 +89,20 @@ test("the hero moves between photographs with dots, not a counter or arrows", as
   await expect(page.getByText(/^\d of \d$/)).toHaveCount(0);
   await dots.nth(2).click();
   await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
+});
+
+test("portrait hero omits the group and offers tap-sized manual controls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
+  await expect(dots).toHaveCount(3);
+  await expect.poll(() => page.locator(".hero-photo img").evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
+  for (const dot of await dots.all()) {
+    const box = await dot.boundingBox();
+    expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
+    await dot.click();
+    await expect(dot).toHaveAttribute("aria-current", "true");
+    await expect(page.locator(".photo-preview")).toHaveCount(0);
+  }
 });

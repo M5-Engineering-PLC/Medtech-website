@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import type { NavItem, Photo } from "@/content/types";
 import type { navCopy, wordmarkCopy } from "@/content/ui";
 
-import { MenuIcon } from "./MenuIcon";
 import { NavPanel } from "./NavPanel";
 import { useNavScroll } from "./useNavScroll";
 import { Wordmark } from "./Wordmark";
@@ -29,10 +28,8 @@ type Lens = { left: number; width: number; shown: boolean };
 
 export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordmark, tone }: SiteNavProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>({ left: 0, width: 0, shown: false });
-  const toggle = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
   const links = useRef(new Map<string, HTMLAnchorElement>());
   const { condensed, hidden } = useNavScroll(bar);
@@ -42,12 +39,6 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
     if (pathname?.startsWith(`${href}/`)) return "true";
   };
   const currentHref = items.find((item) => currentFor(item.href))?.href ?? null;
-
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
 
   // Lens follows hover intent, then settles back on the current page.
   useLayoutEffect(() => {
@@ -60,30 +51,8 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
     return () => window.removeEventListener("resize", place);
   }, [hovered, currentHref]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog:modal")) return;
-      setOpen(false);
-      toggle.current?.focus();
-    };
-    const onOutside = (event: PointerEvent) => {
-      if (!bar.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = () => wide.matches && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onOutside);
-    wide.addEventListener("change", onWide);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onOutside);
-      wide.removeEventListener("change", onWide);
-    };
-  }, [open]);
-
   return (
-    <header ref={bar} data-condensed={condensed} data-hidden={hidden && !open} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
+    <header ref={bar} data-condensed={condensed} data-hidden={hidden} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
       <div className="shell">
         <div className="nav-island mx-auto">
           <div className="nav-island-inner flex items-center justify-between gap-3 py-1.5 pl-2 pr-1.5 transition-[padding] duration-(--motion-glide)">
@@ -100,7 +69,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
                       href={item.href}
                       ref={(node) => void (node ? links.current.set(item.href, node) : links.current.delete(item.href))}
                       aria-current={currentFor(item.href)}
-                      onMouseEnter={() => setHovered(item.href)}
+                      onMouseEnter={() => matchMedia("(hover: hover)").matches && setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
                       onBlur={() => setHovered(null)}
                       className="nav-link"
@@ -112,25 +81,10 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
               </ul>
             </nav>
 
-            <div className="flex items-center gap-1.5">
-              <Link href={cta.href} className="button button-green hidden px-4! text-nav sm:inline-flex">
-                {cta.label}
-              </Link>
-              <button
-                ref={toggle}
-                type="button"
-                onClick={() => setOpen((value) => !value)}
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                className="grid size-hit place-items-center rounded-(--radius-sm) bg-control-strong text-on-control-strong lg:hidden"
-              >
-                <MenuIcon open={open} />
-                <span className="sr-only">{open ? copy.closeMenu : copy.openMenu}</span>
-              </button>
-            </div>
+            <Link href={cta.href} className="liquid-pill nav-visit">{cta.label}</Link>
+            <NavPanel items={items} cta={cta} copy={copy} currentFor={currentFor} />
           </div>
         </div>
-        <NavPanel items={items} cta={cta} label={copy.label} open={open} currentFor={currentFor} onNavigate={() => setOpen(false)} />
       </div>
     </header>
   );

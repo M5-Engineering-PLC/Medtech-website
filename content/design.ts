@@ -7,7 +7,7 @@
 
   Where each key lands:
   - nav*: components/chrome/SiteNav.tsx, the island, its lens and its tone.
-  - mobileNav: components/chrome/MobileDock.tsx.
+  - mobileNav: components/chrome/NavPanel.tsx.
   - hero*, parallax: components/sections/HomeHero.tsx and the hero CSS.
   - gal*: components/sections/PhotoGrid.tsx.
   - tour*: kept for the 3D tour, which is on hold until its assets exist.
@@ -22,13 +22,13 @@ export const design = {
   navInd: "lens",
   navShrink: true,
   navCta: true,
-  navSearch: false, // 2026-12-12 (M5): no site search; the site is small.
+  navSearch: true,
   navOpen: false, // 2026-12-12 (M5): no open or closed state anywhere on the site.
   navTone: "light",
-  mobileNav: "dock",
+  mobileNav: "sheet",
   heroStyle: "bleed",
-  heroGlass: true,
-  parallax: true,
+  heroGlass: false,
+  parallax: false,
   galLayout: "film",
   galFilter: true,
   galHover: "tilt",
@@ -45,11 +45,11 @@ export const design = {
   edge: 60,
   refract: false,
   specular: true,
-  blobs: true,
+  blobs: false,
   accent: "green",
   radius: 22,
   font: "jakarta",
-  mode: "dark",
+  mode: "system",
   motion: "calm",
 } as const;
 

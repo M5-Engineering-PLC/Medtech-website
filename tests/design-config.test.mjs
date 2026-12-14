@@ -12,12 +12,12 @@ const css = read("app/globals.css");
 
 // The config exactly as given on 2026-12-10. A change needs Munene's approval.
 const GIVEN = {
-  navStyle: '"island"', navInd: '"lens"', navShrink: "true", navCta: "true", navSearch: "false", navOpen: "false",
-  navTone: '"light"', mobileNav: '"dock"', heroStyle: '"bleed"', heroGlass: "true", parallax: "true",
+  navStyle: '"island"', navInd: '"lens"', navShrink: "true", navCta: "true", navSearch: "true", navOpen: "false",
+  navTone: '"light"', mobileNav: '"sheet"', heroStyle: '"bleed"', heroGlass: "false", parallax: "false",
   galLayout: '"film"', galFilter: "true", galHover: '"tilt"', galCaption: '"hover"', galLightbox: "true", galGap: "9",
   tourMode: '"guided"', tourAuto: "true", tourPin: '"pulse"', tourCard: '"side"',
-  blur: "18", sat: "180", tint: "32", edge: "60", refract: "false", specular: "true", blobs: "true",
-  accent: '"green"', radius: "22", font: '"jakarta"', mode: '"dark"', motion: '"calm"',
+  blur: "18", sat: "180", tint: "32", edge: "60", refract: "false", specular: "true", blobs: "false",
+  accent: '"green"', radius: "22", font: '"jakarta"', mode: '"system"', motion: '"calm"',
 };
 
 test("content/design.ts holds every key of the given config, with its given value", () => {
@@ -40,8 +40,8 @@ test("mode and motion are set on the root element, and Plus Jakarta Sans is the 
   assert.doesNotMatch(layout, /Nunito/);
 });
 
-test("parallax, tilt and the logo spin respect reduced motion", () => {
-  for (const name of ["hero-drift", "logo-turn"]) {
+test("tilt and the logo spin respect reduced motion", () => {
+  for (const name of ["logo-turn"]) {
     const at = css.indexOf(`animation: ${name}`);
     assert.ok(at > 0, name);
     const guard = css.lastIndexOf("@media (prefers-reduced-motion: no-preference)", at);
