@@ -4,7 +4,7 @@
   values stay on the server: the page only ever receives describe().
 */
 
-import { readDocument, writeDocument } from "./store.ts";
+import { readDocument, updateDocument, type Stored } from "./store.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -40,9 +40,11 @@ const blank = (): Settings => ({ values: {}, tests: {} });
 
 export const findIntegration = (id: string) => integrations.find((item) => item.id === id);
 
+const orBlank = (stored: Stored<Settings>) => (stored.state === "ok" ? stored.value : blank());
+
 export async function readSettings(env: Env = process.env): Promise<{ settings: Settings; state: string }> {
   const stored = await readDocument<Settings>(DOCUMENT, env);
-  return { settings: stored.state === "ok" ? stored.value : blank(), state: stored.state };
+  return { settings: orBlank(stored), state: stored.state };
 }
 
 function resolve(settings: Settings, id: string, field: Field, env: Env) {
@@ -87,23 +89,29 @@ export async function saveValues(integration: Integration, input: Record<string,
   const filled = integration.fields.map((field) => [field.id, (input[field.id] ?? "").trim()] as const).filter(([, value]) => value);
   if (filled.some(([, value]) => !VALUE.test(value))) throw new RangeError("A key has spaces or unexpected characters in it.");
   if (filled.length === 0) return 0;
-  const { settings } = await readSettings(env);
-  for (const [field, value] of filled) settings.values[`${integration.id}.${field}`] = value;
-  delete settings.tests[integration.id];
-  await writeDocument(DOCUMENT, settings, env);
+  await updateDocument<Settings>(DOCUMENT, (stored) => {
+    const settings = orBlank(stored);
+    for (const [field, value] of filled) settings.values[`${integration.id}.${field}`] = value;
+    delete settings.tests[integration.id];
+    return settings;
+  }, env);
   return filled.length;
 }
 
 export async function clearValues(integration: Integration, env: Env = process.env) {
-  const { settings } = await readSettings(env);
-  for (const field of integration.fields) delete settings.values[`${integration.id}.${field.id}`];
-  delete settings.tests[integration.id];
-  await writeDocument(DOCUMENT, settings, env);
+  await updateDocument<Settings>(DOCUMENT, (stored) => {
+    const settings = orBlank(stored);
+    for (const field of integration.fields) delete settings.values[`${integration.id}.${field.id}`];
+    delete settings.tests[integration.id];
+    return settings;
+  }, env);
 }
 
 export async function recordTest(id: string, result: TestResult, env: Env = process.env) {
-  const { settings, state } = await readSettings(env);
-  if (state !== "ok" && state !== "empty") return;
-  settings.tests[id] = result;
-  await writeDocument(DOCUMENT, settings, env);
+  await updateDocument<Settings>(DOCUMENT, (stored) => {
+    if (stored.state !== "ok" && stored.state !== "empty") return null;
+    const settings = orBlank(stored);
+    settings.tests[id] = result;
+    return settings;
+  }, env);
 }

@@ -96,3 +96,13 @@ test("the security policy frames only this site and LinkedIn, and the admin scre
   assert.match(readFileSync("app/admin/(secure)/linkedin/page.tsx", "utf8"), /await requireAdmin\(\)/);
   assert.match(readFileSync("app/admin/linkedin-actions.ts", "utf8"), /await requireAdminAction\(\)/);
 });
+
+test("posts saved at the same moment are all kept", async () => {
+  /* Its own folder, so the page limit is not already used up. */
+  const own = { ...env, ADMIN_DATA_DIR: path.join(dir, "overlap") };
+  const added = [1, 2, 3, 4].map((n) => embedPost(`https://www.linkedin.com/feed/update/urn:li:share:700000000000000000${n}`));
+  await Promise.all(added.map((post) => addPost(post, own)));
+  assert.equal((await readPosts(own)).posts.length, 4);
+  await Promise.all(added.slice(1).map((post) => removePost(post.id, own)));
+  assert.deepEqual((await readPosts(own)).posts.map((post) => post.id), [added[0].id]);
+});

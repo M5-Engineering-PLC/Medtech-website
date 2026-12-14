@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 
 import { embedSrc, linkedInUrl, parseEmbed, type EmbedRef } from "./linkedinEmbed.ts";
-import { readDocument, removeDocument, writeDocument } from "./store.ts";
+import { readDocument, removeDocument, updateDocument, writeDocument, type Stored } from "./store.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -18,12 +18,25 @@ export const MAX_IMAGE_BYTES = 800_000;
 
 const DOCUMENT = "linkedin";
 
+type Saved = { posts: Post[] };
+
+const postsIn = (stored: Stored<Saved>) => (stored.state === "ok" ? stored.value.posts : []);
+
 export async function readPosts(env: Env = process.env): Promise<{ posts: Post[]; state: string }> {
-  const stored = await readDocument<{ posts: Post[] }>(DOCUMENT, env);
-  return { posts: stored.state === "ok" ? stored.value.posts : [], state: stored.state };
+  const stored = await readDocument<Saved>(DOCUMENT, env);
+  return { posts: postsIn(stored), state: stored.state };
 }
 
-const save = (posts: Post[], env: Env) => writeDocument(DOCUMENT, { posts }, env);
+/* change() works on the latest list and may run again if someone else saved first; null saves nothing. */
+const changePosts = (change: (posts: Post[]) => Post[] | null, env: Env) =>
+  updateDocument<Saved>(
+    DOCUMENT,
+    (stored) => {
+      const posts = change(postsIn(stored));
+      return posts && { posts };
+    },
+    env,
+  );
 
 export function embedPost(pasted: string): Post {
   const ref = parseEmbed(pasted);
@@ -46,26 +59,29 @@ export function cardPost(input: { text: string; date: string; link: string }, im
 
 /** New posts go first. */
 export async function addPost(post: Post, env: Env = process.env) {
-  const { posts } = await readPosts(env);
-  if (posts.length >= MAX_POSTS) throw new RangeError(`The page holds ${MAX_POSTS} posts. Remove one first.`);
-  await save([post, ...posts], env);
+  await changePosts((posts) => {
+    if (posts.length >= MAX_POSTS) throw new RangeError(`The page holds ${MAX_POSTS} posts. Remove one first.`);
+    return [post, ...posts];
+  }, env);
 }
 
 export async function removePost(id: string, env: Env = process.env) {
-  const { posts } = await readPosts(env);
-  const gone = posts.find((post) => post.id === id);
-  if (!gone) return;
-  await save(posts.filter((post) => post !== gone), env);
-  if (gone.kind === "card" && gone.image) await removeDocument(`image-${gone.image.id}`, env);
+  let gone: Post | undefined;
+  await changePosts((posts) => {
+    gone = posts.find((post) => post.id === id);
+    return gone ? posts.filter((post) => post !== gone) : null;
+  }, env);
+  if (gone?.kind === "card" && gone.image) await removeDocument(`image-${gone.image.id}`, env);
 }
 
 export async function movePost(id: string, step: -1 | 1, env: Env = process.env) {
-  const { posts } = await readPosts(env);
-  const from = posts.findIndex((post) => post.id === id);
-  const to = from + step;
-  if (from < 0 || to < 0 || to >= posts.length) return;
-  [posts[from], posts[to]] = [posts[to], posts[from]];
-  await save(posts, env);
+  await changePosts((posts) => {
+    const from = posts.findIndex((post) => post.id === id);
+    const to = from + step;
+    if (from < 0 || to < 0 || to >= posts.length) return null;
+    [posts[from], posts[to]] = [posts[to], posts[from]];
+    return posts;
+  }, env);
 }
 
 /* Told apart by their first bytes, never by the name or the type the browser claims. */
