@@ -3,18 +3,21 @@
 
 import { EventCards } from "@/components/blocks/EventCards";
 import { NewsletterGrid } from "@/components/blocks/NewsletterGrid";
+import { LinkedInPosts } from "@/components/sections/LinkedInPosts";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
 import { events, mediaCopy, mediaGroups } from "@/content/media";
 import { posts } from "@/content/newsletter";
 import { galleryCopy } from "@/content/ui";
+import { publicPosts } from "@/lib/admin/publicPosts";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: mediaCopy.title, description: mediaCopy.description, path: "/media" });
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const linkedIn = await publicPosts();
   return (
     <>
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
@@ -25,6 +28,7 @@ export default function MediaPage() {
       <Section id="events" title={mediaCopy.events} standfirst={mediaCopy.eventsStandfirst} tone="surface">
         <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} />
       </Section>
+      <LinkedInPosts posts={linkedIn} />
       {mediaGroups.map(({ title, photos }, index) => (
         <Section key={title} title={title} tone={index % 2 === 0 ? undefined : "surface"}>
           <MediaGallery photos={photos} copy={galleryCopy.lightbox} />

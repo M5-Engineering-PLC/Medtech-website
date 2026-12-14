@@ -7,10 +7,10 @@
 */
 
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { BlobNotFoundError, BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
+import { BlobNotFoundError, BlobPreconditionFailedError, del, get, head, put } from "@vercel/blob";
 
 import { seal, unseal } from "./crypto.ts";
 
@@ -21,6 +21,7 @@ type Driver = {
   read(file: string): Promise<string | null>;
   version(file: string): Promise<string | null>;
   write(file: string, text: string, expected?: string | null): Promise<boolean>;
+  remove(file: string): Promise<void>;
 };
 
 export type Stored<T> = { state: "ok"; value: T } | { state: "empty" | "unreadable" | "unavailable" };
@@ -49,6 +50,9 @@ const blob: Driver = {
       if (expected === null && (await blob.version(file)) !== null) return false;
       throw error;
     }
+  },
+  async remove(file) {
+    await del(file);
   },
 };
 
@@ -84,6 +88,7 @@ const local = (root: string): Driver => {
         await writeFile(full(file), text, { mode: 0o600 });
         return true;
       }),
+    remove: (file) => inTurn(() => rm(full(file), { force: true })),
   };
 };
 
@@ -145,4 +150,8 @@ export async function updateDocument<T>(
     await new Promise((done) => setTimeout(done, Math.random() * 25 * (attempt + 1)));
   }
   throw new Error("The store kept changing while saving");
+}
+
+export async function removeDocument(name: string, env: Env = process.env) {
+  await driver(env)?.remove(fileFor(name, env));
 }
