@@ -38,7 +38,8 @@ export const mediaGroups = [
     ]),
   },
   {
-    title: "Fellowship",
+    title: "East Africa Biodesign Fellowship",
+    lockup: ["EAST AFRICA", "BIODESIGN", "FELLOWSHIP"],
     layout: "cover" as const,
     photos: [fellowsPark, ...fellowsSet, externshipLab, externshipCourtyard, externshipColleagues],
   },

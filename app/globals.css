@@ -53,6 +53,16 @@
   --color-gold: #d9ad3c;
   --color-gold-deep: #b98c1e;
 
+  /* East Africa Biodesign logo, 2026-12-14 (M5): its ground, type and squares. The same in both themes. */
+  --color-eab-ground: #11131a;
+  --color-eab-type: #ffffff;
+  --color-eab-red: #cb2502;
+  --color-eab-orange: #e06a05;
+  --color-eab-yellow: #ffc809;
+  --color-eab-green: #43934a;
+  --color-eab-teal: #2d8070;
+  --color-eab-blue: #1a6b99;
+
   /* 2. Semantic roles, light first and dark second. */
   --color-fg: light-dark(var(--color-ink), #ecebe6);
   --color-fg-muted: light-dark(var(--color-ink-2), #c4c3bb);
@@ -2216,6 +2226,31 @@
   /* Cover-over (components/blocks/CoverStack.tsx). Without the motion the photographs are a grid. */
   .cover-head {
     margin-bottom: 1.5rem;
+  }
+
+  .eab-lockup {
+    max-width: 14rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-eab-ground);
+
+    svg { display: block; width: 100%; height: auto; }
+    text { fill: var(--color-eab-type); font-family: var(--font-display); font-size: 108px; font-weight: 400; }
+    text[data-strong] { font-weight: 800; }
+  }
+
+  .eab-red { fill: var(--color-eab-red); }
+  .eab-orange { fill: var(--color-eab-orange); }
+  .eab-yellow { fill: var(--color-eab-yellow); }
+  .eab-green { fill: var(--color-eab-green); }
+  .eab-teal { fill: var(--color-eab-teal); }
+  .eab-blue { fill: var(--color-eab-blue); }
+
+  @media (min-width: 64rem) {
+    .eab-lockup {
+      max-width: none;
+      padding: 1.5rem;
+    }
   }
 
   .cover-frame {
