@@ -78,6 +78,18 @@ If the panel accepts only one A record, use `216.198.79.1`. Older values that Ve
 
 No Vercel verification TXT record is needed. Both domains are already on the Vercel project and show as verified. `www` redirects to `medtech.co.ke` with a 308.
 
+### Contact form email records
+
+The website's contact form sends through Resend as `forms@medtech.co.ke`. Three more records are needed. They only add to the zone; they do not touch the mail records above, and they can go in at any time.
+
+| Name | Type | Set to |
+|---|---|---|
+| `resend._domainkey` | TXT | The DKIM key Resend shows for this domain |
+| `send` | MX, priority 10 | `feedback-smtp.<region>.amazonses.com` |
+| `send` | TXT | `v=spf1 include:amazonses.com ~all` |
+
+Copy the exact values from the Resend Domains page after `medtech.co.ke` is added there. The key and the region are particular to that account, so they are not written here. Press Verify in Resend once they are in. The existing DMARC record passes through the DKIM signature.
+
 ## 6. Steps for the person with the login
 
 The menu names below are the usual cPanel names. They were not seen in this account.
@@ -121,7 +133,7 @@ Before the move:
 
 1. Merge the pull request that holds this file, then confirm that production was deployed from main. Until then the live site names the `.vercel.app` address as its canonical address.
 2. Decide the Vercel plan (section 10).
-3. Set a contact form delivery key in Vercel. The project has no environment variables today, so the form cannot send. See `docs/SECRETS_CHECKLIST.md`.
+3. Add `medtech.co.ke` in Resend, then set `RESEND_API_KEY` in Vercel. The project has no environment variables today, so the form cannot send. See `docs/SECRETS_CHECKLIST.md`.
 4. Set `NEXT_PUBLIC_SITE_URL` to `https://medtech.co.ke` in Vercel (Production). The code already defaults to this value.
 5. If the admin dashboard is deployed by then, set `ADMIN_AUTH=on`, `ADMIN_PASSWORD` and `ADMIN_SECRET` first. `/admin` answered 404 on 2026-12-14.
 

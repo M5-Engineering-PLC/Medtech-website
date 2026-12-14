@@ -1,23 +1,24 @@
 // The test button behind each integration. Answers in plain words and never echoes a key.
 
-import { sendWeb3Forms } from "../enquiry/deliver.ts";
+import { sendResend } from "../enquiry/deliver.ts";
 import { valuesFor, type Integration } from "./integrations.ts";
 import { queryAnalytics } from "./visitors.ts";
 
 export type Check = { ok: boolean; message: string };
 
-async function web3forms(): Promise<Check> {
-  const { accessKey } = await valuesFor("web3forms");
-  if (!accessKey) return { ok: false, message: "Save an access key first." };
-  const status = await sendWeb3Forms(accessKey, {
+async function resend(): Promise<Check> {
+  const config = await valuesFor("resend");
+  if (!config.apiKey) return { ok: false, message: "Save a Resend API key first." };
+  const status = await sendResend(config, {
     name: "MedTech dashboard",
     email: "no-reply@medtech.co.ke",
-    reason: "test",
-    message: "Test from the website dashboard. The contact form can deliver with this key.",
+    reason: "general",
+    message: "Test from the website dashboard.\nThe contact form can deliver with these settings.",
   });
-  if (status === 200) return { ok: true, message: "Web3Forms accepted the test. Check the inbox the key was made for." };
-  if (status === 403) return { ok: false, message: "Web3Forms refused a send from the server (403). Its free plan accepts sends from a visitor's browser only." };
-  return { ok: false, message: `Web3Forms did not accept the key (answer ${status}).` };
+  if (status === 200) return { ok: true, message: "Resend accepted the test. Check the inbox it is addressed to." };
+  if (status === 401) return { ok: false, message: "Resend refused the API key (401)." };
+  if (status === 403) return { ok: false, message: "Resend refused the send (403). Until the sending domain is verified, it only delivers from onboarding@resend.dev to the account's own address." };
+  return { ok: false, message: `Resend did not accept the email (answer ${status}). Check the two addresses.` };
 }
 
 async function analytics(): Promise<Check> {
@@ -27,7 +28,7 @@ async function analytics(): Promise<Check> {
   return { ok: true, message: `Connected. Vercel reports ${total.pageviews} page views.` };
 }
 
-const checks: Record<Integration["id"], () => Promise<Check>> = { web3forms, analytics };
+const checks: Record<Integration["id"], () => Promise<Check>> = { resend, analytics };
 
 export async function runCheck(id: Integration["id"]): Promise<Check> {
   try {

@@ -1,39 +1,31 @@
 /*
   Where an enquiry goes once the route has validated it.
 
-  Daily note 2026-09-25, "email api": the ask is a quick, free way to send the
-  filled contact form to the team inbox without an email service provider and a
-  verified domain. Three providers, tried in this order, first configured wins:
+  2026-12-14 (M5): Resend replaces Web3Forms. Two providers, first configured wins:
 
-  1. Resend, when RESEND_API_KEY and ENQUIRY_FROM are set. Needs a domain
-     verified with Resend. Kept for when the team has one.
-  2. Web3Forms, when a key is saved in the admin or WEB3FORMS_ACCESS_KEY is set. Free tier, no domain, no
-     account beyond the access key, which is issued to the inbox it delivers
-     to. Make the key with the team inbox address and every form lands there.
-  3. A Google Apps Script web app, when ENQUIRY_WEBHOOK_URL is set. Free and
-     entirely inside the team's own Google account: the script receives the form
-     and sends it to the same account with MailApp. The script is in
+  1. Resend, when an API key is saved in the admin or RESEND_API_KEY is set. The
+     site builds the email (template.ts). The sender's domain must be verified in
+     Resend before it delivers to anyone but the account's own address.
+  2. A Google Apps Script web app, when ENQUIRY_WEBHOOK_URL is set. The script
+     receives the form and sends it with MailApp. The script is in
      docs/SECRETS_CHECKLIST.md. Only a script.google.com address is accepted,
      so a mistyped variable cannot turn the route into a general poster.
 
   With none configured the route answers 503 and the form shows the team's
-  address, as it always has: a form that silently drops an enquiry is worse
-  than one that says it cannot send.
+  address: a form that silently drops an enquiry is worse than one that says it
+  cannot send.
 */
 
 import { valuesFor } from "../admin/integrations.ts";
+import { htmlFor, subjectFor, textFor } from "./template.ts";
 
 export type Enquiry = { name: string; email: string; reason: string; message: string };
 
 export type Delivery = { ok: true; provider: string } | { ok: false; reason: "not_configured" | "send_failed" };
 
 const DEFAULT_TO = "stanfordbiodesignproject@ku.ac.ke";
+const DEFAULT_FROM = "forms@medtech.co.ke";
 const validReplyAddress = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-
-const subjectFor = (enquiry: Enquiry) => `Website enquiry: ${enquiry.reason || "general"}; ${enquiry.name}`;
-
-const textFor = (enquiry: Enquiry) =>
-  [`Name: ${enquiry.name}`, `Email: ${enquiry.email}`, `Reason: ${enquiry.reason || "not given"}`, "", enquiry.message].join("\n");
 
 async function post(url: string, body: unknown, headers: Record<string, string> = {}): Promise<boolean> {
   const response = await fetch(url, {
@@ -45,43 +37,33 @@ async function post(url: string, body: unknown, headers: Record<string, string> 
   return response.ok;
 }
 
-async function viaResend(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boolean | null> {
-  const key = env.RESEND_API_KEY;
-  const from = env.ENQUIRY_FROM;
-  if (!key || !from) return null;
-  return post(
-    "https://api.resend.com/emails",
-    { from, to: [env.ENQUIRY_TO || DEFAULT_TO], ...(validReplyAddress(enquiry.email) ? { reply_to: enquiry.email } : {}), subject: subjectFor(enquiry), text: textFor(enquiry) },
-    { authorization: `Bearer ${key}` },
-  );
-}
+/* ENQUIRY_FROM may already carry a display name; only a bare address gets one. */
+const senderFor = (from: string) => (from.includes("<") ? from : `MedTech website <${from}>`);
 
-/** One Web3Forms submission; the status code, so the admin's test can say why it failed. */
-export async function sendWeb3Forms(key: string, enquiry: Enquiry): Promise<number> {
-  const response = await fetch("https://api.web3forms.com/submit", {
+/** One Resend send; the status code, so the admin's test can say why it failed. */
+export async function sendResend(config: Record<string, string>, enquiry: Enquiry): Promise<number> {
+  const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json" },
+    headers: { "content-type": "application/json", authorization: `Bearer ${config.apiKey}` },
     body: JSON.stringify({
-      access_key: key,
+      from: senderFor(config.from || DEFAULT_FROM),
+      to: [config.to || DEFAULT_TO],
+      ...(validReplyAddress(enquiry.email) ? { reply_to: enquiry.email } : {}),
       subject: subjectFor(enquiry),
-      from_name: "MedTech website",
-      name: enquiry.name,
-      email: enquiry.email,
-      ...(validReplyAddress(enquiry.email) ? { replyto: enquiry.email } : {}),
-      reason: enquiry.reason,
-      message: enquiry.message,
+      html: htmlFor(enquiry),
+      text: textFor(enquiry),
     }),
   });
   /* The answer can repeat what was sent, so only the status is logged. */
-  if (!response.ok) console.error("[enquiry] web3forms refused", response.status);
+  if (!response.ok) console.error("[enquiry] resend refused", response.status);
   return response.status;
 }
 
-async function viaWeb3Forms(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boolean | null> {
-  /* The key saved in the admin comes first, then WEB3FORMS_ACCESS_KEY. */
-  const { accessKey } = await valuesFor("web3forms", env);
-  if (!accessKey) return null;
-  return (await sendWeb3Forms(accessKey, enquiry)) === 200;
+async function viaResend(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boolean | null> {
+  /* Values saved in the admin come first, then the environment. */
+  const config = await valuesFor("resend", env);
+  if (!config.apiKey) return null;
+  return (await sendResend(config, enquiry)) === 200;
 }
 
 export function isAppsScriptUrl(value: string): boolean {
@@ -105,7 +87,6 @@ async function viaWebhook(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boo
 
 const providers = [
   ["resend", viaResend],
-  ["web3forms", viaWeb3Forms],
   ["webhook", viaWebhook],
 ] as const;
 

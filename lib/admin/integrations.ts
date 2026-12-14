@@ -9,15 +9,19 @@ import { readDocument, updateDocument, type Stored } from "./store.ts";
 type Env = Record<string, string | undefined>;
 
 export type Field = { id: string; label: string; env: string[]; secret: boolean; optional?: boolean };
-export type Integration = { id: "web3forms" | "analytics"; name: string; summary: string; testLabel: string; fields: Field[] };
+export type Integration = { id: "resend" | "analytics"; name: string; summary: string; testLabel: string; fields: Field[] };
 
 export const integrations: Integration[] = [
   {
-    id: "web3forms",
-    name: "Contact form (Web3Forms)",
-    summary: "Delivers the website's contact form to the team inbox. The key is issued to one inbox at web3forms.com.",
+    id: "resend",
+    name: "Contact form (Resend)",
+    summary: "Sends the website's contact form as a branded email. The sending domain must be verified in Resend before it reaches anyone but the account's own address.",
     testLabel: "Send a test email",
-    fields: [{ id: "accessKey", label: "Access key", env: ["WEB3FORMS_ACCESS_KEY"], secret: true }],
+    fields: [
+      { id: "apiKey", label: "Resend API key", env: ["RESEND_API_KEY"], secret: true },
+      { id: "to", label: "Send enquiries to (blank: stanfordbiodesignproject@ku.ac.ke)", env: ["ENQUIRY_TO"], secret: false, optional: true },
+      { id: "from", label: "Send from (blank: forms@medtech.co.ke)", env: ["ENQUIRY_FROM"], secret: false, optional: true },
+    ],
   },
   {
     id: "analytics",

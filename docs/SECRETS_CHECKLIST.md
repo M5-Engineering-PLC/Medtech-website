@@ -8,7 +8,7 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 | Place | Holds | Who sets it |
 |---|---|---|
 | Vercel project, Environment Variables | The two admin sign-in values, and anything not set in the dashboard | The deployer, with the owner of each account |
-| The dashboard, `/admin/integrations` | The Web3Forms key and the analytics token, encrypted in the project's private Blob store | The central admin |
+| The dashboard, `/admin/integrations` | The Resend key, the two contact-form addresses and the analytics token, encrypted in the project's private Blob store | The central admin |
 | GitHub repository, Settings, Secrets and variables, Actions | The Google values and `CMS_PUSH_TOKEN` for the sync workflow | A repository admin |
 | `.env.local` on a developer machine | Any of the above, for a dev server. Git-ignored. | Each developer |
 
@@ -46,9 +46,15 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 
 Blob is free on the Hobby plan within 1 GB of storage, 10,000 reads and 2,000 writes a month. Past that, Vercel stops Blob access for up to 30 days instead of charging. The contact form then falls back to the environment variables, and nobody can save in the dashboard until access returns.
 
-## Web3Forms sends from the server
+## Contact form email (Resend)
 
-The contact form posts to `/api/enquiry`, which calls Web3Forms from the server. Web3Forms documents that its free plan accepts sends from a visitor's browser only, and answers a server send with 403 (https://docs.web3forms.com/getting-started/troubleshooting). A free key is therefore expected to fail the dashboard's test. A server send needs a paid Web3Forms plan with the server's address safelisted, and Vercel's addresses change. Until the team decides, use Resend or the Apps Script webhook, or have the form submit to Web3Forms from the browser.
+The contact form posts to `/api/enquiry`, which sends through Resend from the server. The site builds the email; replying to it answers the visitor. Setup:
+
+1. In Resend, add the domain `medtech.co.ke` and copy its DNS records into Truehost (see `docs/DOMAIN_TRANSFER.md`, section 5).
+2. In Resend, create an API key with sending access for that domain only.
+3. Save it in `/admin/integrations`, or set `RESEND_API_KEY` in Vercel. Press the test button.
+
+Before the domain is verified, Resend delivers only from `onboarding@resend.dev` to the account's own address. Ask KU IT to allow mail from `medtech.co.ke`.
 
 ## Limits of the sign-in
 

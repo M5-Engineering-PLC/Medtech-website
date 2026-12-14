@@ -19,7 +19,7 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 
 /* Made up for this run; nothing here is a real credential. */
 const secret = "test-secret-".repeat(4);
-const env = { ADMIN_SECRET: secret, ADMIN_DATA_DIR: dir, WEB3FORMS_ACCESS_KEY: "from-environment-0000" };
+const env = { ADMIN_SECRET: secret, ADMIN_DATA_DIR: dir, RESEND_API_KEY: "from-environment-0000" };
 const config = { password: "test-password-123", secret };
 
 test("encryption round trip, and nothing readable in the sealed text", () => {
@@ -69,32 +69,32 @@ test("on Vercel without a Blob store nothing is saved", () => {
 });
 
 test("a saved key wins over the environment, is stored encrypted and is only described by its end", async () => {
-  const web3forms = findIntegration("web3forms");
-  assert.equal((await valuesFor("web3forms", env)).accessKey, "from-environment-0000");
+  const resend = findIntegration("resend");
+  assert.equal((await valuesFor("resend", env)).apiKey, "from-environment-0000");
 
-  await saveValues(web3forms, { accessKey: "saved-in-admin-WXYZ" }, env);
-  assert.equal((await valuesFor("web3forms", env)).accessKey, "saved-in-admin-WXYZ");
+  await saveValues(resend, { apiKey: "saved-in-admin-WXYZ" }, env);
+  assert.equal((await valuesFor("resend", env)).apiKey, "saved-in-admin-WXYZ");
   assert.doesNotMatch(readFileSync(path.join(dir, "admin/local/integrations.enc.json"), "utf8"), /saved-in-admin/);
 
-  const view = describe(web3forms, (await readSettings(env)).settings, env);
+  const view = describe(resend, (await readSettings(env)).settings, env);
   assert.doesNotMatch(JSON.stringify(view), /saved-in-admin/);
   assert.equal(view.fields[0].shown, "ends in WXYZ");
   assert.equal(hint("short"), "hidden");
 
-  await assert.rejects(saveValues(web3forms, { accessKey: "has a space" }, env), RangeError);
-  await clearValues(web3forms, env);
-  assert.equal((await valuesFor("web3forms", env)).accessKey, "from-environment-0000");
+  await assert.rejects(saveValues(resend, { apiKey: "has a space" }, env), RangeError);
+  await clearValues(resend, env);
+  assert.equal((await valuesFor("resend", env)).apiKey, "from-environment-0000");
 });
 
 test("the contact form sends with the saved key before the environment key", async (t) => {
   const sent = [];
   t.mock.method(globalThis, "fetch", async (url, init) => {
-    sent.push(JSON.parse(init.body).access_key);
+    sent.push(init.headers.authorization.replace("Bearer ", ""));
     return new Response("{}", { status: 200 });
   });
   const enquiry = { name: "A", email: "a@example.com", reason: "", message: "hello" };
   await deliverEnquiry(enquiry, env);
-  await saveValues(findIntegration("web3forms"), { accessKey: "saved-in-admin-WXYZ" }, env);
+  await saveValues(findIntegration("resend"), { apiKey: "saved-in-admin-WXYZ" }, env);
   await deliverEnquiry(enquiry, env);
   assert.deepEqual(sent, ["from-environment-0000", "saved-in-admin-WXYZ"]);
 });
@@ -108,15 +108,15 @@ test("every protected admin page and action checks the session", () => {
 });
 
 test("saves that overlap keep every key", async () => {
-  const web3forms = findIntegration("web3forms");
+  const resend = findIntegration("resend");
   const analytics = findIntegration("analytics");
   await Promise.all([
-    saveValues(web3forms, { accessKey: "overlapping-web3forms-key" }, env),
+    saveValues(resend, { apiKey: "overlapping-resend-key" }, env),
     saveValues(analytics, { token: "overlapping-analytics-token" }, env),
     saveValues(analytics, { projectId: "prj_overlapping" }, env),
-    recordTest("web3forms", { ok: true, message: "ok", at: "2026-01-01T00:00:00.000Z" }, env),
+    recordTest("resend", { ok: true, message: "ok", at: "2026-01-01T00:00:00.000Z" }, env),
   ]);
-  assert.equal((await valuesFor("web3forms", env)).accessKey, "overlapping-web3forms-key");
+  assert.equal((await valuesFor("resend", env)).apiKey, "overlapping-resend-key");
   const stored = await valuesFor("analytics", env);
   assert.deepEqual([stored.token, stored.projectId], ["overlapping-analytics-token", "prj_overlapping"]);
 });
