@@ -29,4 +29,4 @@
 | T8 | LinkedIn posts, including reposts, pulled onto Media automatically | M5 | An admin of the MedTech LinkedIn page to connect it |
 | T9 | Larger originals of the event photographs in Inside the lab (now 470 to 836 px) | Client | Photos |
 | T10 | Domain: registrar login to point medtech.co.ke at Vercel | Client | Login |
-| T11 | Contact form delivery key (Web3Forms) | M5 | Key |
+| T11 | Contact form delivery key (Resend, replaces Web3Forms, M5 2026-12-14) | M5 | Key |
