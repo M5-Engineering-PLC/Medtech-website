@@ -12,6 +12,7 @@
   - "What we do" moves here from the navigation and the home page.
 */
 
+import { externshipColleagues, externshipLab } from "./photos";
 import type { Person, ServiceCard, Value } from "./types";
 
 export const aboutHero = {
@@ -65,7 +66,7 @@ export const services: ServiceCard[] = [
     id: "fellowship",
     title: "Fellowship",
     summary: "An intensive ten-month programme with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda that trains innovators to identify, invent and implement solutions to real clinical needs.",
-    image: { src: "/photos/fellowship.jpg", alt: "East Africa Biodesign fellows at work" },
+    image: externshipColleagues,
     href: "/about#fellowship",
     action: "About the fellowship",
   },
@@ -87,7 +88,7 @@ export const fellowshipDetail = {
     "Fellows work in two teams, at Kenyatta University in Nairobi and the University of Global Health Equity in Kigali, immersed in the East African healthcare system.",
     "Identify: fellows work inside clinical settings to find and validate unmet needs. Invent: needs become concepts, prototyped in the Accelerator's facilities. Implement: fellows plan the path to adoption, from regulation and business to reaching patients.",
   ],
-  image: { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them" },
+  image: externshipLab,
 };
 
 /*

@@ -1,5 +1,6 @@
 // Media page content, 2026-12-12 (drafted by Astra, after the CDIE media page). Alt text names no people.
 
+import { bootcampRoom, conferenceLawn, externshipColleagues, externshipCourtyard, externshipLab, fellowsPark, fellowsSet, gardenGroup, meetingDiscussion, stanfordBanner, worldMapGroup } from "./photos";
 import type { EventCard, Photo } from "./types";
 
 export const mediaCopy = {
@@ -29,7 +30,18 @@ export const mediaGroups = [
       ["meeting-room", "Black chairs around a long table"],
       ["workshop-benches", "Tools on a bench beneath a window"],
       ["workstations", "Desks with laptops and shelves"],
+      ["building-corner", "A stone building and a tree under a blue sky"],
+      ["electronics-bench", "A bench drill and instruments on a timber bench"],
+      ["coworking-lounge", "Sofas and round tables beside a sink"],
     ]),
+  },
+  {
+    title: "Fellowship",
+    photos: [fellowsPark, ...fellowsSet, externshipLab, externshipCourtyard, externshipColleagues],
+  },
+  {
+    title: "Events and visits",
+    photos: [conferenceLawn, stanfordBanner, worldMapGroup, gardenGroup, meetingDiscussion, bootcampRoom],
   },
 ];
 

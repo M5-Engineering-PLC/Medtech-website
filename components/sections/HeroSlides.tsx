@@ -70,14 +70,14 @@ export function HeroSlides({ first, rest, copy, interval = 6500 }: Props) {
 
   return (
     <>
-      <div className="hero-slides absolute inset-0 -z-10" aria-roledescription={total > 1 ? copy.role : undefined} aria-label={total > 1 ? copy.label : undefined}>
+      <div className="hero-slides" aria-roledescription={total > 1 ? copy.role : undefined} aria-label={total > 1 ? copy.label : undefined}>
         <div className="hero-slide" data-on={index === 0} aria-hidden={index !== 0}>
           {first}
         </div>
         {ready
           ? rest.map((photo, at) => (
               <div key={photo.src} className="hero-slide" data-on={index === at + 1} aria-hidden={index !== at + 1}>
-                <PhotoFrame photo={photo} sizes="100vw" className="absolute inset-0 h-full w-full" />
+                <PhotoFrame photo={photo} sizes="(min-width: 64rem) 75vw, (max-width: 40rem) 130vw, 100vw" className="absolute inset-0 h-full w-full" />
               </div>
             ))
           : null}
