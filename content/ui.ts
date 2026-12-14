@@ -24,10 +24,5 @@ export const heroSlidesCopy = {
   play: "Play the slider",
 };
 
-/** Footer. 2026-12-12 (client review): partner and affiliate logos on every page. */
-export const footerCopy = {
-  partners: "Partners and affiliates",
-};
-
 /* The moving card rows on the Media page. */
 export const railCopy = { pause: "Pause this row", play: "Play this row" };

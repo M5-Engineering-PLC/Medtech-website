@@ -98,8 +98,10 @@ test("Launchpad is the studio page's own description, not an item in its facilit
   assert.doesNotMatch(studio, /name: "Facility /);
 });
 
-test("the footer carries the five partner logos", () => {
-  assert.match(read("app/(site)/layout.tsx"), /partners=\{partners/);
+// M5, 2026-12-14: the logos leave the footer; the Home partner section keeps them.
+test("the partner logos are on Home, not in the footer", () => {
+  assert.doesNotMatch(read("components/chrome/SiteFooter.tsx"), /partners/i);
+  assert.match(read("app/(site)/page.tsx"), /<PartnerStrip /);
   const home = read("content/home.ts");
   for (const href of ["https://www.ku.ac.ke/", "https://eabiodesign.org/", "https://med.stanford.edu/biodesign.html", "https://ughe.org/", "https://ur.ac.rw/"]) {
     assert.ok(home.includes(`href: "${href}"`), href);

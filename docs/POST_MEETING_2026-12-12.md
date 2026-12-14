@@ -21,7 +21,7 @@
 |---|---|---|---|
 | T1 | Final name for the fellowship menu item | Client | Decision |
 | T2 | Fellowship photo on Home: all fellows, preferably in Kigali, no KU officials | Client | Photo |
-| T3 | Footer partner strip: keep or remove (left open in the meeting) | Client and M5 | Decision |
+| T3 | Footer partner strip: keep or remove (left open in the meeting) | Client and M5 | Decided 2026-12-14 (M5): removed |
 | T4 | LinkedIn links for every staff member and every fellow | Client | Profile URLs |
 | T5 | Confirm which Drive photographs may be used (consent) | Client | Confirmation |
 | T6 | Photograph 3D printing, electrical and electronics, metalworking, CNC and laser cutting, robotics (Monday 14 December) | M5 and client | Shoot |

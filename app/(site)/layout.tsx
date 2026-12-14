@@ -9,10 +9,9 @@ import { SiteNav } from "@/components/chrome/SiteNav";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { Splash } from "@/components/chrome/Splash";
 import { design, navDesign } from "@/content/design";
-import { partners } from "@/content/home";
 import { contact, dock, nav, site, socialAccounts } from "@/content/site";
 import { studioVisit } from "@/content/studio";
-import { footerCopy, navCopy, wordmarkCopy } from "@/content/ui";
+import { navCopy, wordmarkCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -42,8 +41,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         institution={site.institution}
         wordmark={wordmarkCopy}
         socialAccounts={socialAccounts}
-        partners={partners.map((partner) => ({ ...partner, logo: available(partner.logo) }))}
-        partnersLabel={footerCopy.partners}
       />
       <Analytics />
     </>
