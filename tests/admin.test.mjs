@@ -8,10 +8,10 @@ import test, { after } from "node:test";
 
 import { adminConfig } from "../lib/admin/config.ts";
 import { seal, unseal } from "../lib/admin/crypto.ts";
-import { clearValues, describe, findIntegration, hint, readSettings, saveValues, valuesFor } from "../lib/admin/integrations.ts";
+import { clearValues, describe, findIntegration, hint, readSettings, recordTest, saveValues, valuesFor } from "../lib/admin/integrations.ts";
 import { sameOrigin } from "../lib/admin/origin.ts";
 import { createSession, passwordMatches, SESSION_MS, sessionValid } from "../lib/admin/session.ts";
-import { storeAvailable } from "../lib/admin/store.ts";
+import { readDocument, storeAvailable, updateDocument, writeDocument } from "../lib/admin/store.ts";
 import { deliverEnquiry } from "../lib/enquiry/deliver.ts";
 
 const dir = mkdtempSync(path.join(tmpdir(), "mt-admin-"));
@@ -105,4 +105,31 @@ test("every protected admin page and action checks the session", () => {
     assert.match(read(file), /await requireAdmin\(\)/, file);
   }
   assert.match(read("app/admin/integration-actions.ts"), /await requireAdminAction\(\)/);
+});
+
+test("saves that overlap keep every key", async () => {
+  const web3forms = findIntegration("web3forms");
+  const analytics = findIntegration("analytics");
+  await Promise.all([
+    saveValues(web3forms, { accessKey: "overlapping-web3forms-key" }, env),
+    saveValues(analytics, { token: "overlapping-analytics-token" }, env),
+    saveValues(analytics, { projectId: "prj_overlapping" }, env),
+    recordTest("web3forms", { ok: true, message: "ok", at: "2026-01-01T00:00:00.000Z" }, env),
+  ]);
+  assert.equal((await valuesFor("web3forms", env)).accessKey, "overlapping-web3forms-key");
+  const stored = await valuesFor("analytics", env);
+  assert.deepEqual([stored.token, stored.projectId], ["overlapping-analytics-token", "prj_overlapping"]);
+});
+
+test("a save that lost the race reads again and retries", async () => {
+  await writeDocument("race", { items: ["start"] }, env);
+  let attempts = 0;
+  await updateDocument("race", async (stored) => {
+    attempts += 1;
+    /* Another server saves between this read and this write. */
+    if (attempts === 1) await writeDocument("race", { items: ["start", "theirs"] }, env);
+    return { items: [...stored.value.items, "mine"] };
+  }, env);
+  assert.equal(attempts, 2);
+  assert.deepEqual((await readDocument("race", env)).value.items, ["start", "theirs", "mine"]);
 });
