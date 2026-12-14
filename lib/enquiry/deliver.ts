@@ -7,7 +7,7 @@
 
   1. Resend, when RESEND_API_KEY and ENQUIRY_FROM are set. Needs a domain
      verified with Resend. Kept for when the team has one.
-  2. Web3Forms, when WEB3FORMS_ACCESS_KEY is set. Free tier, no domain, no
+  2. Web3Forms, when a key is saved in the admin or WEB3FORMS_ACCESS_KEY is set. Free tier, no domain, no
      account beyond the access key, which is issued to the inbox it delivers
      to. Make the key with the team inbox address and every form lands there.
   3. A Google Apps Script web app, when ENQUIRY_WEBHOOK_URL is set. Free and
@@ -20,6 +20,8 @@
   address, as it always has: a form that silently drops an enquiry is worse
   than one that says it cannot send.
 */
+
+import { valuesFor } from "../admin/integrations.ts";
 
 export type Enquiry = { name: string; email: string; reason: string; message: string };
 
@@ -54,19 +56,32 @@ async function viaResend(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<bool
   );
 }
 
-async function viaWeb3Forms(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boolean | null> {
-  const key = env.WEB3FORMS_ACCESS_KEY;
-  if (!key) return null;
-  return post("https://api.web3forms.com/submit", {
-    access_key: key,
-    subject: subjectFor(enquiry),
-    from_name: "MedTech website",
-    name: enquiry.name,
-    email: enquiry.email,
-    ...(validReplyAddress(enquiry.email) ? { replyto: enquiry.email } : {}),
-    reason: enquiry.reason,
-    message: enquiry.message,
+/** One Web3Forms submission; the status code, so the admin's test can say why it failed. */
+export async function sendWeb3Forms(key: string, enquiry: Enquiry): Promise<number> {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      access_key: key,
+      subject: subjectFor(enquiry),
+      from_name: "MedTech website",
+      name: enquiry.name,
+      email: enquiry.email,
+      ...(validReplyAddress(enquiry.email) ? { replyto: enquiry.email } : {}),
+      reason: enquiry.reason,
+      message: enquiry.message,
+    }),
   });
+  /* The answer can repeat what was sent, so only the status is logged. */
+  if (!response.ok) console.error("[enquiry] web3forms refused", response.status);
+  return response.status;
+}
+
+async function viaWeb3Forms(enquiry: Enquiry, env: NodeJS.ProcessEnv): Promise<boolean | null> {
+  /* The key saved in the admin comes first, then WEB3FORMS_ACCESS_KEY. */
+  const { accessKey } = await valuesFor("web3forms", env);
+  if (!accessKey) return null;
+  return (await sendWeb3Forms(accessKey, enquiry)) === 200;
 }
 
 export function isAppsScriptUrl(value: string): boolean {

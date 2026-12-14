@@ -7,7 +7,8 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 
 | Place | Holds | Who sets it |
 |---|---|---|
-| Vercel project, Environment Variables | Everything the running site reads | The deployer, with the owner of each account |
+| Vercel project, Environment Variables | The two admin sign-in values, and anything not set in the dashboard | The deployer, with the owner of each account |
+| The dashboard, `/admin/integrations` | The Web3Forms key and the analytics token, encrypted in the project's private Blob store | The central admin |
 | GitHub repository, Settings, Secrets and variables, Actions | The Google values and `CMS_PUSH_TOKEN` for the sync workflow | A repository admin |
 | `.env.local` on a developer machine | Any of the above, for a dev server. Git-ignored. | Each developer |
 
@@ -17,11 +18,13 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 |---|---|---|---|
 | Yes | `VERCEL_TOKEN` (GitHub Actions secret) | The Vercel deploy workflow: a preview per pull request, production on main. Make it at vercel.com/account/tokens, scoped to the nenemwaniki's projects team | nenemwaniki |
 | Yes | `NEXT_PUBLIC_SITE_URL` | Canonical links, share cards, robots, sitemap | Deployer |
-| Yes | `ADMIN_AUTH=on`, `ADMIN_PASSWORD` | Sign-in on `/admin` | MedTech programme lead |
+| Yes | `ADMIN_PASSWORD` (at least 12 characters) | Sign-in on `/admin`. Without it nobody gets in | MedTech programme lead |
+| Yes | `ADMIN_SECRET` (at least 32 random characters) | Signs sessions and encrypts the saved keys. Changing it means pasting the keys again | Deployer |
+| Yes | A private Vercel Blob store connected to the project | Where the dashboard saves. Adds `BLOB_STORE_ID` by itself | Deployer |
 | Yes | One contact-form provider | The contact form sends | Owner of the receiving inbox |
 | Yes | `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` | Dashboard figures and content come from the sheet | Owner of the MedTech Drive folder |
 | No | `GITHUB_TOKEN`, `CMS_PUSH_TOKEN` | Instant snapshot sync after a dashboard save | Repository admin |
-| No | `VERCEL_ANALYTICS_*` | Visitor counts inside the admin overview | Deployer |
+| No | A Vercel access token and the project ID, pasted in the dashboard (or `VERCEL_ANALYTICS_*`) | Visitor counts inside the admin overview | Deployer |
 
 ## Rules
 
@@ -32,3 +35,22 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
   database is treated as compromised. None is reused here.
 - The Google sheet and service account live in a MedTech-owned Drive, not a
   personal account, so they outlive any one person.
+
+## Switching the dashboard on
+
+1. Vercel, project `medtech-website`, Storage, create a Blob store with access Private, and connect it to the project.
+2. Settings, Environment Variables: add `ADMIN_PASSWORD` and `ADMIN_SECRET` for Production. A random secret: `openssl rand -base64 32`.
+3. Analytics tab: enable Web Analytics.
+4. Redeploy.
+5. Open `/admin`, sign in, open Integrations, paste each key, save, and press its test button.
+
+Blob is free on the Hobby plan within 1 GB of storage, 10,000 reads and 2,000 writes a month. Past that, Vercel stops Blob access for up to 30 days instead of charging. The contact form then falls back to the environment variables, and nobody can save in the dashboard until access returns.
+
+## Web3Forms sends from the server
+
+The contact form posts to `/api/enquiry`, which calls Web3Forms from the server. Web3Forms documents that its free plan accepts sends from a visitor's browser only, and answers a server send with 403 (https://docs.web3forms.com/getting-started/troubleshooting). A free key is therefore expected to fail the dashboard's test. A server send needs a paid Web3Forms plan with the server's address safelisted, and Vercel's addresses change. Until the team decides, use Resend or the Apps Script webhook, or have the form submit to Web3Forms from the browser.
+
+## Limits of the sign-in
+
+- One shared password. Change it when anyone who has it leaves; that signs everyone out.
+- Five wrong attempts from one address block it for 15 minutes. The count is kept per server instance, so add a Vercel Firewall rate limit on `/admin/login` if the address is attacked.
