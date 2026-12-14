@@ -9,6 +9,7 @@ import type { navCopy, wordmarkCopy } from "@/content/ui";
 
 import { MenuIcon } from "./MenuIcon";
 import { NavPanel } from "./NavPanel";
+import { ThemeToggle } from "./ThemeToggle";
 import { useNavScroll } from "./useNavScroll";
 import { Wordmark } from "./Wordmark";
 
@@ -116,6 +117,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
               <Link href={cta.href} className="button button-green hidden px-4! text-nav sm:inline-flex">
                 {cta.label}
               </Link>
+              <ThemeToggle label={copy.theme} />
               <button
                 ref={toggle}
                 type="button"
