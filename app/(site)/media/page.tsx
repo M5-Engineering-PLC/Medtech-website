@@ -9,7 +9,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
 import { events, mediaCopy, mediaGroups } from "@/content/media";
 import { posts } from "@/content/newsletter";
-import { galleryCopy } from "@/content/ui";
+import { galleryCopy, railCopy } from "@/content/ui";
 import { publicPosts } from "@/lib/admin/publicPosts";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
@@ -22,16 +22,16 @@ export default async function MediaPage() {
     <>
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
       <Section id="newsletters" title={mediaCopy.stories}>
-        <NewsletterGrid items={posts.map(withPhoto)} />
+        <NewsletterGrid items={posts.map(withPhoto)} labels={railCopy} />
       </Section>
       {/* 2026-12-12 (M5): events are cards with a short description, linking to the social post. */}
       <Section id="events" title={mediaCopy.events} standfirst={mediaCopy.eventsStandfirst} tone="surface">
-        <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} />
+        <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} labels={railCopy} />
       </Section>
-      <LinkedInPosts posts={linkedIn} />
+      <LinkedInPosts posts={linkedIn} labels={railCopy} />
       {mediaGroups.map(({ title, photos }, index) => (
         <Section key={title} title={title} tone={index % 2 === 0 ? undefined : "surface"}>
-          <MediaGallery photos={photos} copy={galleryCopy.lightbox} />
+          <MediaGallery photos={photos} copy={galleryCopy.lightbox} labels={railCopy} />
         </Section>
       ))}
     </>

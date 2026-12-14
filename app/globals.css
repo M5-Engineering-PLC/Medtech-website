@@ -2373,29 +2373,105 @@
   }
 }
 
-/* Media page gallery (components/sections/MediaGallery.tsx), 2026-12-12. */
+/* Media page gallery (components/sections/MediaGallery.tsx), 2026-12-12. A row of photographs since 2026-12-14. */
 @layer components {
   .media-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: var(--gallery-gap);
-  
     .media-photo {
-      display: grid;
-      align-content: start;
-      gap: 0.5rem;
+      display: block;
+      width: 100%;
       text-align: left;
       cursor: zoom-in;
     }
-  
+
     .media-frame {
+      display: block;
       position: relative;
       aspect-ratio: 4 / 3;
       overflow: hidden;
       border-radius: var(--radius-xl);
     }
-  
+
     .media-frame img { object-fit: cover; }
+
+    .rail-item { width: min(80%, 22rem); }
+  }
+}
+
+/*
+  Card rows (components/blocks/Rail.tsx), after the Hackcessible people section (M5, 2026-12-14).
+  Every row swipes sideways; on wide screens an overflowing row also glides. On a phone a `data-stack`
+  row is a sticky pile instead: each card pins under the bar and the next one rides up over it.
+*/
+@layer components {
+  .rail {
+    position: relative;
+  }
+
+  .rail-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-block: 0.5rem 1rem;
+    scroll-behavior: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-soft) transparent;
+  }
+
+  .rail[data-loop] .rail-track {
+    scroll-snap-type: none;
+    scrollbar-width: none;
+  }
+
+  .rail-item {
+    display: flex;
+    flex: none;
+    width: min(85%, 23rem);
+    scroll-snap-align: start;
+  }
+
+  .rail-toggle {
+    display: grid;
+    place-items: center;
+    width: var(--spacing-hit);
+    height: var(--spacing-hit);
+    margin-left: auto;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 50%;
+    color: var(--color-fg);
+    cursor: pointer;
+  }
+
+  @media (max-width: 47.99rem) {
+    .rail[data-stack] .rail-track {
+      display: block;
+      overflow: visible;
+    }
+
+    .rail[data-stack] .rail-item {
+      position: sticky;
+      top: calc(var(--nav-h) + 0.25rem);
+      width: 100%;
+      padding-bottom: 1rem;
+    }
+
+    /* The first few cards sit a little lower each, so the pile shows its edges. */
+    .rail[data-stack] .rail-item:nth-child(2) { top: calc(var(--nav-h) + 0.65rem); }
+    .rail[data-stack] .rail-item:nth-child(3) { top: calc(var(--nav-h) + 1.05rem); }
+    .rail[data-stack] .rail-item:nth-child(n + 4) { top: calc(var(--nav-h) + 1.45rem); }
+
+    .rail[data-stack] .card-hit {
+      box-shadow: var(--shadow-3);
+    }
+  }
+}
+
+/* A shorter photograph in the phone pile, so a whole card fits above the dock. Unlayered: it has to beat the aspect utility on the frame. */
+@media (max-width: 47.99rem) {
+  .rail[data-stack] .rail-photo {
+    aspect-ratio: auto;
+    height: min(24svh, 14rem);
   }
 }
 
