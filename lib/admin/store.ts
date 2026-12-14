@@ -4,15 +4,15 @@
   developer machine. Every document is encrypted before it leaves the process.
 */
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { get, put } from "@vercel/blob";
+import { del, get, put } from "@vercel/blob";
 
 import { seal, unseal } from "./crypto.ts";
 
 type Env = Record<string, string | undefined>;
-type Driver = { read(file: string): Promise<string | null>; write(file: string, text: string): Promise<void> };
+type Driver = { read(file: string): Promise<string | null>; write(file: string, text: string): Promise<void>; remove(file: string): Promise<void> };
 
 export type Stored<T> = { state: "ok"; value: T } | { state: "empty" | "unreadable" | "unavailable" };
 
@@ -23,6 +23,9 @@ const blob: Driver = {
   },
   async write(file, text) {
     await put(file, text, { access: "private", allowOverwrite: true, addRandomSuffix: false, contentType: "application/json" });
+  },
+  async remove(file) {
+    await del(file);
   },
 };
 
@@ -39,6 +42,9 @@ const local = (root: string): Driver => ({
     const full = path.join(/* turbopackIgnore: true */ root, file);
     await mkdir(path.dirname(full), { recursive: true });
     await writeFile(full, text, { mode: 0o600 });
+  },
+  async remove(file) {
+    await rm(path.join(/* turbopackIgnore: true */ root, file), { force: true });
   },
 });
 
@@ -71,4 +77,8 @@ export async function writeDocument(name: string, value: unknown, env: Env = pro
   const target = driver(env);
   if (!target || !env.ADMIN_SECRET) throw new Error("No store is connected");
   await target.write(fileFor(name, env), seal(env.ADMIN_SECRET, name, value));
+}
+
+export async function removeDocument(name: string, env: Env = process.env) {
+  await driver(env)?.remove(fileFor(name, env));
 }

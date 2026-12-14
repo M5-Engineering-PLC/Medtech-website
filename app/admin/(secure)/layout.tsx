@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 
 const links = [
   { href: "/admin", label: "Overview" },
+  { href: "/admin/linkedin", label: "LinkedIn posts" },
   { href: "/admin/integrations", label: "Integrations" },
 ];
 
