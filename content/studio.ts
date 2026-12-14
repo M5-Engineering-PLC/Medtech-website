@@ -56,8 +56,8 @@ const facilityPhotos: Record<string, Photo> = {
   "cnc-laser": { src: "/photos/studio/laser-cutter.webp", alt: "A laser cutter with its lid open over cut blue acrylic" },
   // The final document names _RSL5465 for the co-working space. _RSL5458 is the electronics bench (drill press, soldering station, oscilloscope).
   coworking: { src: "/photos/revamp/coworking-lounge.webp", alt: "Black sofas and low round tables beside a kitchenette" },
-  electronics: { src: "/photos/revamp/electronics-bench.webp", alt: "An electronics bench with a bench drill, soldering station and stools" },
-  woodworking: { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
+  electronics: { src: "/photos/studio/scope-multimeter.webp", alt: "An oscilloscope and a multimeter beside hand tools on a bench" },
+  woodworking: { src: "/photos/studio/cnc-router.webp", alt: "A CNC router with timber on its bed, in front of a window" },
 };
 
 export const facilityActionHref = "/contact?topic=facilities";
@@ -151,7 +151,7 @@ export const studioPhotos: Photo[] = [
   { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions" },
   { src: "/photos/studio/laser-front.webp", alt: "The laser cutting machine with its lid raised" },
   { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
-  { src: "/photos/studio/cnc-router.webp", alt: "A CNC router in front of a window" },
+  { src: "/photos/studio/cnc-spindle.webp", alt: "The spindle of a CNC router above timber pieces" },
   { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools" },
   { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables" },
   { src: "/photos/studio/laser-head.webp", alt: "A laser head above letters cut from blue acrylic" },

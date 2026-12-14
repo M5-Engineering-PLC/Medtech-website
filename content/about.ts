@@ -106,10 +106,10 @@ export const fellowsCopy = {
 };
 
 export const fellows: Person[] = [
-  { id: "susan-gitau", name: "Susan Gitau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("susan-gitau", "Susan Gitau") },
-  { id: "longinus-okumu", name: "Longinus Okumu", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("longinus-okumu", "Longinus Okumu") },
-  { id: "edwin-lubanga", name: "Edwin Lubanga", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("edwin-lubanga", "Edwin Lubanga") },
-  { id: "lisa-nzau", name: "Lisa Nzau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("lisa-nzau", "Lisa Nzau") },
+  { id: "susan-gitau", name: "Susan Gitau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("susan-gitau", "Susan Gitau"), linkedin: "https://www.linkedin.com/in/susan-gitau-212b0a133/" },
+  { id: "longinus-okumu", name: "Longinus Okumu", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("longinus-okumu", "Longinus Okumu"), linkedin: "https://www.linkedin.com/in/longinus-o-okumu-40b652130/" },
+  { id: "edwin-lubanga", name: "Edwin Lubanga", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("edwin-lubanga", "Edwin Lubanga"), linkedin: "https://www.linkedin.com/in/edwinlubanga/" },
+  { id: "lisa-nzau", name: "Lisa Nzau", role: "East Africa Biodesign Fellow, Class of 2025", portrait: fellowPortrait("lisa-nzau", "Lisa Nzau"), linkedin: "https://www.linkedin.com/in/lisa-nzau-profile/" },
 ];
 
 export const valuesCopy = {
@@ -141,9 +141,9 @@ const portrait = (id: string, name: string) => ({ src: `/team/${id}.jpg`, alt: `
 export const leadership: Person[] = [
   { id: "fidelis-kilonzo", name: "Dr. Eng. Fidelis Kilonzo", role: "Principal Investigator", linkedin: "https://www.linkedin.com/in/kilonzo-fidelis-a8522410/" },
   { id: "june-madete", name: "Dr. June Madete", role: "Principal Investigator", portrait: portrait("june-madete", "Dr. June Madete"), linkedin: "https://www.linkedin.com/in/junemadete/" },
-  { id: "anthony-wanyoro", name: "Prof. Anthony Wanyoro", role: "East Africa Biodesign Fellowship Faculty" },
+  { id: "anthony-wanyoro", name: "Prof. Anthony Wanyoro", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("anthony-wanyoro", "Prof. Anthony Wanyoro"), linkedin: "https://www.linkedin.com/in/anthony-wanyoro-37839512a/" },
   { id: "kenneth-iloka", name: "Dr. Kenneth Iloka", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("kenneth-iloka", "Dr. Kenneth Iloka") },
   { id: "george-otieno", name: "Prof. George Otieno", role: "East Africa Biodesign Fellowship Faculty" },
   { id: "jacqueline-muitungu", name: "Jacqueline Muitungu", role: "Project Administrator", portrait: portrait("jacqueline-muitungu", "Jacqueline Muitungu"), linkedin: "https://www.linkedin.com/in/wambuimuitungu/" },
-  { id: "noel-waithaka", name: "Noel Waithaka", role: "Design Studio Manager", linkedin: "https://www.linkedin.com/in/noel-waithaka/" },
+  { id: "noel-waithaka", name: "Noel Waithaka", role: "Design Studio Manager", portrait: portrait("noel-waithaka", "Noel Waithaka"), linkedin: "https://www.linkedin.com/in/noel-waithaka/" },
 ];
