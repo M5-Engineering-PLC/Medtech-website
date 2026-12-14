@@ -12,8 +12,8 @@ type Props = Pick<ComponentProps<typeof Lightbox>, "photos" | "copy"> & {
   /** `strip`: an edge-to-edge carousel. `cover`: photographs that cover one another as the page scrolls. */
   layout: "strip" | "cover";
   title: string;
-  /** Set the heading of a `cover` section as the East Africa Biodesign lockup, one entry a line. */
-  lockup?: string[];
+  /** Head a `cover` section with the East Africa Biodesign logo, this word under it. */
+  lockup?: string;
 };
 
 export function MediaGallery({ photos, copy, labels, layout, title, lockup }: Props) {

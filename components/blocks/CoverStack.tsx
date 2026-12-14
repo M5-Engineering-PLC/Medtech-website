@@ -14,18 +14,13 @@ import type { Photo } from "@/content/types";
 
 import { useCover } from "./useCover";
 
-export function CoverStack({ title, lockup, photos, onOpen }: { title: string; lockup?: string[]; photos: Photo[]; onOpen: (index: number) => void }) {
-  const { track, stage, on, current, reveal } = useCover(photos.length);
+export function CoverStack({ title, lockup, photos, onOpen }: { title: string; lockup?: string; photos: Photo[]; onOpen: (index: number) => void }) {
+  const { track, stage, on, reveal } = useCover(photos.length);
   return (
     <div ref={track} className="cover" data-on={on || undefined} style={{ "--n": photos.length } as React.CSSProperties}>
       <div ref={stage} className="cover-stage">
         <header className="sheet-head cover-head">
-          {lockup ? <EabLockup title={title} lines={lockup} /> : <h2 className="mt-4 text-head text-fg">{title}</h2>}
-          {on ? (
-            <p className="meta" aria-hidden="true">
-              {current + 1} / {photos.length}
-            </p>
-          ) : null}
+          {lockup ? <EabLockup title={title} word={lockup} /> : <h2 className="mt-4 text-head text-fg">{title}</h2>}
         </header>
         <div className="cover-frame">
           {photos.map((photo, position) => (
