@@ -29,11 +29,18 @@ export default async function MediaPage() {
         <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} labels={railCopy} />
       </Section>
       <LinkedInPosts posts={linkedIn} labels={railCopy} />
-      {mediaGroups.map(({ title, photos }, index) => (
-        <Section key={title} title={title} tone={index % 2 === 0 ? undefined : "surface"}>
-          <MediaGallery photos={photos} copy={galleryCopy.lightbox} labels={railCopy} />
-        </Section>
-      ))}
+      {mediaGroups.map(({ title, layout, photos }, index) => {
+        const gallery = <MediaGallery title={title} layout={layout} photos={photos} copy={galleryCopy.lightbox} labels={railCopy} />;
+        const tone = index % 2 === 0 ? undefined : "surface";
+        /* A strip runs to both edges of the page; a cover section holds its own heading beside the frame. */
+        return layout === "strip" ? (
+          <Section key={title} title={title} tone={tone} bleed={gallery} />
+        ) : (
+          <Section key={title} tone={tone}>
+            {gallery}
+          </Section>
+        );
+      })}
     </>
   );
 }

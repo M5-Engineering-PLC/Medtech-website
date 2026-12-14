@@ -2392,8 +2392,95 @@
     }
 
     .media-frame img { object-fit: cover; }
+  }
 
-    .rail-item { width: min(80%, 22rem); }
+  /* Edge to edge, after bluefrontshibaura.com (M5, 2026-12-14): large square-cornered photographs with a thin gap. */
+  .band-bleed {
+    padding-bottom: var(--band-y);
+  }
+
+  .rail[data-bleed] {
+    .rail-track {
+      gap: var(--gallery-gap);
+      padding-block: 0;
+      scrollbar-width: none;
+    }
+
+    .rail-item { width: clamp(18rem, 38vw, 44rem); }
+    .media-frame { aspect-ratio: 3 / 2; border-radius: 0; }
+    .rail-toggle { margin: 0.75rem var(--spacing-gutter) 0 auto; }
+  }
+
+  /* Cover-over (components/blocks/CoverStack.tsx). Without the motion the photographs are a grid. */
+  .cover-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-frame {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--gallery-gap);
+  }
+
+  .cover-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    cursor: zoom-in;
+  }
+
+  .cover[data-on] {
+    --step: 55svh;
+
+    .cover-stage {
+      position: sticky;
+      top: calc(var(--nav-h) + 1rem);
+    }
+
+    .cover-run { height: calc((var(--n) - 1) * var(--step)); }
+
+    /* One frame, the photographs' own 4:3 so no face is cut, never taller than the screen. */
+    .cover-frame {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      width: min(100%, calc((100svh - var(--nav-h) - 13rem) * 4 / 3));
+      margin-inline: auto;
+      overflow: clip;
+      border-radius: var(--radius-xl);
+    }
+
+    .cover-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      transform: translateY(100%);
+      transform-origin: 50% 0;
+      will-change: transform, filter;
+    }
+
+    .cover-card:first-child { transform: none; }
+  }
+
+  @media (min-width: 64rem) {
+    /* The heading holds still beside the frame. */
+    .cover[data-on] .cover-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .cover[data-on] .cover-head {
+      order: 2;
+      margin-bottom: 0;
+    }
+
+    .cover[data-on] .cover-frame {
+      width: min(100%, calc((100svh - var(--nav-h) - 3rem) * 4 / 3));
+      margin-inline: 0;
+    }
   }
 }
 

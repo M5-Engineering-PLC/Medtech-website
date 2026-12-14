@@ -11,10 +11,11 @@ import { useRail, type RailOptions } from "./useRail";
 export type RailItem = { key: string; node: React.ReactNode };
 export type RailLabels = { pause: string; play: string };
 
-export function Rail({ items, labels, stack = false, glide = true }: { items: RailItem[]; labels: RailLabels; stack?: boolean } & RailOptions) {
-  const { track, loop, paused, setPaused, hold } = useRail({ glide });
+export function Rail({ items, labels, stack = false, bleed = false, glide = true }: { items: RailItem[]; labels: RailLabels; stack?: boolean; bleed?: boolean } & RailOptions) {
+  /* An edge-to-edge row glides on phones too. */
+  const { track, loop, paused, setPaused, hold } = useRail({ glide, always: bleed });
   return (
-    <div className="rail" data-stack={stack || undefined} data-loop={loop || undefined}>
+    <div className="rail" data-stack={stack || undefined} data-bleed={bleed || undefined} data-loop={loop || undefined}>
       <ul ref={track} className="rail-track" {...hold}>
         {items.map((item) => (
           <li key={item.key} className="rail-item">

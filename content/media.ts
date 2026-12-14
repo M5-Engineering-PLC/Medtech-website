@@ -18,9 +18,11 @@ function photographs(folder: string, entries: [string, string][]): Photo[] {
   return entries.map(([file, alt]) => ({ src: `/photos/${folder}/${file}.webp`, alt }));
 }
 
+/* `layout` (M5, 2026-12-14): `strip` runs edge to edge; `cover` stacks each photograph over the last. */
 export const mediaGroups = [
   {
     title: "Studio",
+    layout: "strip" as const,
     photos: photographs("revamp", [
       ["building", "A stone building under a blue sky"],
       ["sign", "Blue MED TECH letters on a stone wall"],
@@ -37,10 +39,12 @@ export const mediaGroups = [
   },
   {
     title: "Fellowship",
+    layout: "cover" as const,
     photos: [fellowsPark, ...fellowsSet, externshipLab, externshipCourtyard, externshipColleagues],
   },
   {
     title: "Events and visits",
+    layout: "strip" as const,
     photos: [conferenceLawn, stanfordBanner, worldMapGroup, gardenGroup, meetingDiscussion, bootcampRoom],
   },
 ];

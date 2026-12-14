@@ -8,13 +8,15 @@ export type SectionProps = {
   title?: string;
   standfirst?: string;
   tone?: "paper" | "surface";
-  children: ReactNode;
+  children?: ReactNode;
+  /** Content that runs the full width of the page, under the heading. */
+  bleed?: ReactNode;
 };
 
-export function Section({ id, eyebrow, title, standfirst, tone = "paper", children }: SectionProps) {
+export function Section({ id, eyebrow, title, standfirst, tone = "paper", children, bleed }: SectionProps) {
   return (
     <section id={id} className={`scroll-mt-24 ${tone === "surface" ? "bg-bg-raised" : ""}`}>
-      <div className="shell band-y">
+      <div className={`shell band-y ${bleed ? "pb-0!" : ""}`}>
         {eyebrow || title || standfirst ? (
           <header className="sheet-head mb-10 grid gap-4 md:mb-14 md:grid-cols-[1fr_1.1fr] md:items-end md:gap-12">
             <div>
@@ -26,6 +28,7 @@ export function Section({ id, eyebrow, title, standfirst, tone = "paper", childr
         ) : null}
         {children}
       </div>
+      {bleed ? <div className="band-bleed">{bleed}</div> : null}
     </section>
   );
 }
