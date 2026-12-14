@@ -26,4 +26,6 @@ test("Resend gets the visitor as reply-to, the KU inbox and the medtech sender u
   await sendResend({ apiKey: "made-up", to: "team@example.com", from: "site@example.com" }, enquiry);
   assert.deepEqual([sent[0].to, sent[0].from, sent[0].reply_to], [["stanfordbiodesignproject@ku.ac.ke"], "MedTech website <forms@medtech.co.ke>", "amina@example.com"]);
   assert.deepEqual([sent[1].to, sent[1].from], [["team@example.com"], "MedTech website <site@example.com>"]);
+  await sendResend({ apiKey: "made-up", from: "MedTech <forms@medtech.co.ke>" }, enquiry);
+  assert.equal(sent[2].from, "MedTech <forms@medtech.co.ke>");
 });

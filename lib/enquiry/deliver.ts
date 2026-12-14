@@ -37,13 +37,16 @@ async function post(url: string, body: unknown, headers: Record<string, string> 
   return response.ok;
 }
 
+/* ENQUIRY_FROM may already carry a display name; only a bare address gets one. */
+const senderFor = (from: string) => (from.includes("<") ? from : `MedTech website <${from}>`);
+
 /** One Resend send; the status code, so the admin's test can say why it failed. */
 export async function sendResend(config: Record<string, string>, enquiry: Enquiry): Promise<number> {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${config.apiKey}` },
     body: JSON.stringify({
-      from: `MedTech website <${config.from || DEFAULT_FROM}>`,
+      from: senderFor(config.from || DEFAULT_FROM),
       to: [config.to || DEFAULT_TO],
       ...(validReplyAddress(enquiry.email) ? { reply_to: enquiry.email } : {}),
       subject: subjectFor(enquiry),
