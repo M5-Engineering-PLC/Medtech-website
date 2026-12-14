@@ -9,7 +9,6 @@ export function useCover(count: number) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
-  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     /* A short screen, such as a phone on its side, has no room for the frame: it gets the grid. */
@@ -40,7 +39,6 @@ export function useCover(count: number) {
         card.style.transform = `translateY(${(1 - ease(k[i])) * 100}%) scale(${1 - 0.05 * Math.min(covered, 3)})`;
         card.style.filter = covered ? `brightness(${1 - 0.12 * Math.min(covered, 2)})` : "";
       });
-      setCurrent(Math.min(count - 1, Math.max(0, Math.round(scrolled / step))));
     };
     const queue = () => void (frame ||= requestAnimationFrame(paint));
     window.addEventListener("scroll", queue, { passive: true });
@@ -61,5 +59,5 @@ export function useCover(count: number) {
     window.scrollBy({ top: index * step - scrolled, behavior: "instant" });
   };
 
-  return { track, stage, on, current, reveal };
+  return { track, stage, on, reveal };
 }

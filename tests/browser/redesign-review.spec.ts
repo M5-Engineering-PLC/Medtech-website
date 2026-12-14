@@ -77,8 +77,10 @@ test("redesign copy renders with the existing wording and comes from content", a
   await page.goto("/studio");
   await expect(page.getByRole("banner").getByRole("link", { name: "MedTech home" })).toHaveText("MedTech");
   await expect(page.getByRole("contentinfo").getByText(/Open now|Closed now/)).toHaveCount(0);
-  await expect(page.getByRole("group", { name: "Filter photos" }).getByRole("button", { name: /Rooms/ })).toBeVisible();
-  await page.getByRole("button", { name: "The brainstorming lounge, with sofas and low round tables" }).click();
+  // 2026-12-14 (M5): the studio gallery is one carousel, with no filters. Focusing a photograph stops the glide.
+  await expect(page.getByRole("group", { name: "Filter photos" })).toHaveCount(0);
+  await page.getByRole("button", { name: "The brainstorming lounge, with sofas and low round tables" }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Next photo" })).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   // 2026-12-12 (M5): the site search is gone.
@@ -88,7 +90,6 @@ test("redesign copy renders with the existing wording and comes from content", a
   const rules = [
     ["components/chrome/Wordmark.tsx", /Med<span|1\.0625rem/],
     ["components/chrome/SiteNav.tsx", /0\.9375rem/],
-    ["components/blocks/GalleryChips.tsx", /"All"|"Spaces"|"Making"|"People"|Filter photos/],
     ["components/blocks/Lightbox.tsx", /aria-label="(?:Close|Previous photo|Next photo)"/],
     ["components/sections/CallToAction.tsx", /52ch/],
   ] as const;

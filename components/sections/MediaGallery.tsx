@@ -12,14 +12,16 @@ type Props = Pick<ComponentProps<typeof Lightbox>, "photos" | "copy"> & {
   /** `strip`: an edge-to-edge carousel. `cover`: photographs that cover one another as the page scrolls. */
   layout: "strip" | "cover";
   title: string;
+  /** Head a `cover` section with the East Africa Biodesign logo, this word under it. */
+  lockup?: string;
 };
 
-export function MediaGallery({ photos, copy, labels, layout, title }: Props) {
+export function MediaGallery({ photos, copy, labels, layout, title, lockup }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   return (
     <div className="media-gallery" data-layout={layout}>
       {layout === "cover" ? (
-        <CoverStack title={title} photos={photos} onOpen={setIndex} />
+        <CoverStack title={title} lockup={lockup} photos={photos} onOpen={setIndex} />
       ) : (
         <Rail
           bleed

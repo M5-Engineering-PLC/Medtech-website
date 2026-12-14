@@ -5,7 +5,7 @@ import { test } from "node:test";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const at = (path) => new URL(`../${path}`, import.meta.url);
 const content = ["home", "studio", "media", "about", "photos"].map((name) => read(`content/${name}.ts`)).join("\n");
-const exported = ["revamp", "fellows", "events"].flatMap((dir) => readdirSync(at(`public/photos/${dir}`)).map((file) => `public/photos/${dir}/${file}`));
+const exported = ["revamp", "fellows", "events", "studio"].flatMap((dir) => readdirSync(at(`public/photos/${dir}`)).map((file) => `public/photos/${dir}/${file}`));
 
 test("every new client photo is used and stays web-sized", () => {
   for (const file of exported.filter((path) => !path.startsWith("public/photos/revamp/"))) {

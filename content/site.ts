@@ -32,7 +32,7 @@ export const nav: NavItem[] = [
   { label: "Launchpad Design Studio", href: "/studio", short: "Studio" },
   { label: "Media", href: "/media", short: "Media" },
   // Post-meeting 2026-12-12 (M5): the fellowship gets a menu item that leads straight to eabiodesign.org (via the /east-africa-biodesign redirect). Name not final; "EAB Fellowship" for now.
-  { label: "EAB Fellowship", href: "/east-africa-biodesign", short: "EAB" },
+  { label: "EAB Fellowship", href: "/east-africa-biodesign", short: "EAB", newTab: true },
   { label: "Contact", href: "/contact", short: "Contact" },
 ];
 

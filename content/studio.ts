@@ -43,16 +43,21 @@ export const studioIntro = {
   2026-12-12 (M5): each facility shows with its matching photograph, as the
   final document assigns them: the co-working room and
   the workshop benches (_RSL5462) as the document's interim Woodworking image.
-  The other five have no photograph yet (meeting list, I1 to I5). The
-  Launchpad workstations photograph now sits in the gallery below the list.
+  The Launchpad workstations photograph sits in the gallery below the list.
+  2026-12-14 (M5): 3D printing, metalworking, robotics, and CNC and laser
+  cutting take M5's photographs of that day (docs/PHOTO_MAP.md).
 */
 export type Facility = { id: string; name: string; paragraphs: string[]; tagline: string; action?: string; photo?: Photo };
 
 const facilityPhotos: Record<string, Photo> = {
+  "3d-printing": { src: "/photos/studio/3d-printer.webp", alt: "An enclosed 3D printer holding a red printed pelvis model" },
+  metalworking: { src: "/photos/studio/drill-press.webp", alt: "A bench drill press on a timber bench" },
+  robotics: { src: "/photos/studio/robot-kits.webp", alt: "Boxed robot car and robot arm kits on a table" },
+  "cnc-laser": { src: "/photos/studio/laser-cutter.webp", alt: "A laser cutter with its lid open over cut blue acrylic" },
   // The final document names _RSL5465 for the co-working space. _RSL5458 is the electronics bench (drill press, soldering station, oscilloscope).
   coworking: { src: "/photos/revamp/coworking-lounge.webp", alt: "Black sofas and low round tables beside a kitchenette" },
-  electronics: { src: "/photos/revamp/electronics-bench.webp", alt: "An electronics bench with a bench drill, soldering station and stools" },
-  woodworking: { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
+  electronics: { src: "/photos/studio/scope-multimeter.webp", alt: "An oscilloscope and a multimeter beside hand tools on a bench" },
+  woodworking: { src: "/photos/studio/cnc-router.webp", alt: "A CNC router with timber on its bed, in front of a window" },
 };
 
 export const facilityActionHref = "/contact?topic=facilities";
@@ -129,9 +134,6 @@ const facilityCopy: Facility[] = [
 
 export const facilities: Facility[] = facilityCopy.map((facility) => ({ ...facility, photo: facilityPhotos[facility.id] }));
 
-/** The studio photographs not already shown beside a facility. */
-export const facilityPhotoSources = Object.values(facilityPhotos).map((photo) => photo.src);
-
 export const studioVisit = {
   title: "See it for yourself",
   body: "Book a walk-through of the studio or ask to use a facility. Tell us which space you need and what you plan to make.",
@@ -144,25 +146,20 @@ export const studioVisit = {
   Frames whose desks carry another organisation's sign are left out.
 */
 export const studioPhotos: Photo[] = [
-  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", group: "spaces" },
-  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions", group: "spaces" },
-  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools", group: "making" },
-  { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools", group: "making" },
-  { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables", group: "spaces" },
-  { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs", group: "spaces" },
-  { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building", group: "spaces" },
-  { src: "/photos/revamp/building-corner.webp", alt: "The stone MedTech building seen from the corner, beside a tree", group: "spaces" },
-  { src: "/photos/revamp/meeting-table.webp", alt: "A long timber table on wheels ringed with black chairs", group: "spaces" },
-  { src: "/photos/revamp/electronics-stools.webp", alt: "Tall stools along the electronics bench under a window", group: "making" },
-  /*
-    Meeting review 2026-12-12: the studio frames show rooms and tool benches,
-    not work in progress, so "Making" read the same as "Spaces". The filters
-    are now Workshop (tool benches), Rooms and People (event photographs from
-    the Drive folder "More photos here"). Photos of making in progress are
-    requested from the client.
-  */
-  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", group: "people" },
-  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", group: "people" },
-  { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty and partners on stage with an East Africa Biodesign banner", group: "people" },
-  { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", group: "people" },
+  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
+  { src: "/photos/studio/3d-print-detail.webp", alt: "A freshly printed orange pelvis model on the bed of a 3D printer" },
+  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions" },
+  { src: "/photos/studio/laser-front.webp", alt: "The laser cutting machine with its lid raised" },
+  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
+  { src: "/photos/studio/cnc-spindle.webp", alt: "The spindle of a CNC router above timber pieces" },
+  { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools" },
+  { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables" },
+  { src: "/photos/studio/laser-head.webp", alt: "A laser head above letters cut from blue acrylic" },
+  { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs" },
+  { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building" },
+  { src: "/photos/studio/oscilloscope-bench.webp", alt: "An oscilloscope, multimeter and hand tools on a bench" },
+  { src: "/photos/revamp/building-corner.webp", alt: "The stone MedTech building seen from the corner, beside a tree" },
+  { src: "/photos/revamp/meeting-table.webp", alt: "A long timber table on wheels ringed with black chairs" },
+  { src: "/photos/revamp/electronics-stools.webp", alt: "Tall stools along the electronics bench under a window" },
+  { src: "/photos/studio/electronics-desk.webp", alt: "A desk with a digital microscope, a robot kit and an oscilloscope" },
 ];

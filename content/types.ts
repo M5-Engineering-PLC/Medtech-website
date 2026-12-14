@@ -1,14 +1,11 @@
 // Shared shapes for the content records. Routes read content and pass it down.
 
 /** A page link. `short` is the label in the phone dock, where space is tight. */
-export type NavItem = { label: string; href: string; short?: string };
-
-/** What a gallery photograph shows, for the filter chips. */
-export type PhotoGroup = "spaces" | "making" | "people";
+export type NavItem = { label: string; href: string; short?: string; newTab?: boolean };
 
 /** A photograph. `src` is a path under public/. It renders only if the file exists. */
 /** `focus` is the CSS object-position that keeps faces in frame; `focusNarrow` replaces it below 64rem (phones, upright tablets). `whole` shows the full frame, for group photographs that no crop can hold. */
-export type Photo = { src: string; alt: string; group?: PhotoGroup; focus?: string; focusNarrow?: string; whole?: boolean };
+export type Photo = { src: string; alt: string; focus?: string; focusNarrow?: string; whole?: boolean };
 
 /** An event card on Media: links to its social post once the address is supplied. */
 export type EventCard = { id: string; title: string; date?: string; summary: string; image: Photo; href?: string; source?: string };

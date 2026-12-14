@@ -53,11 +53,11 @@ Every file in the client Drive folders "Client photos (Jacqueline, Dec 2026)" an
 | _RSL5455.JPG | `1BH9ieVpAQp-kraX43XcTYRRhBgD9R-_I` | Desk room with long table and whiteboard | Not placed: Handwritten planning notes are readable on the whiteboard |  |
 | _RSL5456.JPG | `1Uz9dmhjm9HtNO3xJqfFBOWmnx-5-rN7H` | Desk room with long table and whiteboard | Not placed: Handwritten planning notes are readable on the whiteboard |  |
 | _RSL5457.JPG | `1fMkmIGLaAp41eNN-2oOxFJf2NbRgvkVe` | Timber table on wheels with chairs | Studio gallery |  |
-| _RSL5458.JPG | `13Y0-sByAgueg9Dfe_pzUyUwcDXvrKMHG` | Electronics bench: drill press, soldering station, microscope, oscilloscope | Studio, Electrical and Electronics Lab, Media, Studio |  |
+| _RSL5458.JPG | `13Y0-sByAgueg9Dfe_pzUyUwcDXvrKMHG` | Electronics bench: drill press, soldering station, microscope, oscilloscope | Studio, Media, Studio |  |
 | _RSL5459.JPG | `1iQIwpBTlTIVVXBsm0spf4R_8zpWea7hf` | The electronics bench, lower angle | Not placed: Near-duplicate of 5458 |  |
 | _RSL5460.JPG | `1GEEtCnXjtZTbmVJ0paDnelYp42a0BAnv` | High bench with drill and tools | Studio gallery, Media, Studio |  |
 | _RSL5461.JPG | `1hdS4S9uL9-Hqqh9wndtcLgygjLmbuzEc` | Stools along the electronics bench | Studio gallery |  |
-| _RSL5462.JPG | `1csN_FBEcJri1R-YK_WHEXyF5TC8ywM6J` | Workshop benches with mounted tools | Studio, Woodworking Workshop, Home lab mosaic, Media, Studio |  |
+| _RSL5462.JPG | `1csN_FBEcJri1R-YK_WHEXyF5TC8ywM6J` | Workshop benches with mounted tools | Studio gallery, Home lab mosaic, Media, Studio |  |
 | _RSL5463.JPG | `1wEXRwygRf95NUA_Rrb16Hap72f1RLW9l` | Lounge from above with kitchenette | Not placed: Near-duplicate of 5465 |  |
 | _RSL5464.JPG | `1Jv90CpsE4REqsIIgrD7D-b1x0bQWv4ER` | Lounge from above with kitchenette | Not placed: Near-duplicate of 5465 |  |
 | _RSL5465.JPG | `1U6g8URjokPuHc_N47gO7Rql4IpnjhUaQ` | Lounge with sofas and round tables, named co-working in the final document | Studio, Co-Working space, Media, Studio |  |
@@ -170,3 +170,22 @@ Every file in the client Drive folders "Client photos (Jacqueline, Dec 2026)" an
 | Medetch 2.jpeg | `1hbNvhpVZyjsPV__tx1Q_v2waWtnc-mFQ` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
 | Medtech 1.jpeg | `1utTelkT8ueYaANAmCcvfn48-LvZev0LH` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
 | Stanford Logo.png | `1gfN6zCC2Q-0cM8QCH1wIsm1i6YWPyH-q` | Logo file | Not placed: Not a photograph; partner strip unchanged |  |
+
+## Lab photographs added 2026-12-14 (top level of the shared Drive folder)
+
+63 files, `20261214_*.jpg`. Twelve are placed on the Studio page. Eight are over 10 MB and were not opened: 141324, 141328, 141335, 141339, 141345, 141353, 141405, 141414. The rest are repeats or weaker views.
+
+| Drive file | Site file (public/photos/studio/) | Where |
+|---|---|---|
+| 20261214_140646 | 3d-printer.webp | 3D Printing |
+| 20261214_142513 (cropped) | drill-press.webp | Metalworking |
+| 20261214_141644 | robot-kits.webp | Robotics |
+| 20261214_141105 | laser-cutter.webp | CNC and laser cutting |
+| 20261214_140657 (cropped) | 3d-print-detail.webp | Gallery |
+| 20261214_140908 (cropped) | laser-front.webp | Gallery |
+| 20261214_141016 | laser-head.webp | Gallery |
+| 20261214_141219 (brightened) | cnc-router.webp | Woodworking Workshop |
+| 20261214_141300 (cropped) | cnc-spindle.webp | Gallery |
+| 20261214_142525 | scope-multimeter.webp | Electrical and electronics |
+| 20261214_142159 | oscilloscope-bench.webp | Gallery |
+| 20261214_142521 | electronics-desk.webp | Gallery |

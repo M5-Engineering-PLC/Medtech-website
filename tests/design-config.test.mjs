@@ -40,14 +40,13 @@ test("mode and motion are set on the root element, and Plus Jakarta Sans is the 
   assert.doesNotMatch(layout, /Nunito/);
 });
 
-test("parallax, tilt and the logo spin respect reduced motion", () => {
+test("parallax and the logo spin respect reduced motion", () => {
   for (const name of ["hero-drift", "logo-turn"]) {
     const at = css.indexOf(`animation: ${name}`);
     assert.ok(at > 0, name);
     const guard = css.lastIndexOf("@media (prefers-reduced-motion: no-preference)", at);
     assert.ok(guard > 0 && !css.slice(guard, at).includes("@keyframes"), `${name} runs only where motion is welcome`);
   }
-  assert.match(css, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{\n    \.gallery\[data-hover="tilt"\]/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\n  \.logo-spin \{\n    animation: none !important;/);
 });
 
