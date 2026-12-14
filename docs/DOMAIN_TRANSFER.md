@@ -119,13 +119,13 @@ The menu names below are the usual cPanel names. They were not seen in this acco
 
 Before the move:
 
-1. Merge the pull request that holds this file, then deploy production from main. Until then the live site names the `.vercel.app` address as its canonical address.
+1. Merge the pull request that holds this file, then confirm that production was deployed from main. Until then the live site names the `.vercel.app` address as its canonical address.
 2. Decide the Vercel plan (section 10).
 3. Set a contact form delivery key in Vercel. The project has no environment variables today, so the form cannot send. See `docs/SECRETS_CHECKLIST.md`.
 4. Set `NEXT_PUBLIC_SITE_URL` to `https://medtech.co.ke` in Vercel (Production). The code already defaults to this value.
 5. If the admin dashboard is deployed by then, set `ADMIN_AUTH=on`, `ADMIN_PASSWORD` and `ADMIN_SECRET` first. `/admin` answered 404 on 2026-12-14.
 
-The VERCEL_TOKEN step (restores automatic deploys from GitHub):
+The VERCEL_TOKEN step. Check first whether it is still needed. On 2026-12-14 the repository was public and Vercel built the pull request for this file by itself, so the Vercel and GitHub connection appears to be on. If it is, do not add the token: every change would deploy twice, and `.github/workflows/vercel-deploy.yml` should be removed instead. Add the token only if the repository is made private again or the connection is removed:
 
 1. Sign in to Vercel and open `vercel.com/account/tokens`.
 2. Create a token. Scope it to the team "nenemwaniki's projects" and give it an expiry date. Copy it once. Do not paste it into chat or email.
@@ -197,7 +197,7 @@ Waiting on M5:
 - [ ] Merge and deploy
 - [ ] Vercel plan decision
 - [ ] Contact form key
-- [ ] `VERCEL_TOKEN`
+- [ ] `VERCEL_TOKEN`, or remove the workflow
 
 Waiting on the login holder:
 
