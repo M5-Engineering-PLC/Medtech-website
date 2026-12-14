@@ -49,7 +49,9 @@ export const studioIntro = {
 export type Facility = { id: string; name: string; paragraphs: string[]; tagline: string; action?: string; photo?: Photo };
 
 const facilityPhotos: Record<string, Photo> = {
-  coworking: { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
+  // The final document names _RSL5465 for the co-working space. _RSL5458 is the electronics bench (drill press, soldering station, oscilloscope).
+  coworking: { src: "/photos/revamp/coworking-lounge.webp", alt: "Black sofas and low round tables beside a kitchenette" },
+  electronics: { src: "/photos/revamp/electronics-bench.webp", alt: "An electronics bench with a bench drill, soldering station and stools" },
   woodworking: { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with mounted tools and bar stools" },
 };
 
@@ -149,6 +151,9 @@ export const studioPhotos: Photo[] = [
   { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables", group: "spaces" },
   { src: "/photos/revamp/meeting-room.webp", alt: "A meeting room with a long timber table and chairs", group: "spaces" },
   { src: "/photos/revamp/sign.webp", alt: "The MED TECH sign on the front wall of the building", group: "spaces" },
+  { src: "/photos/revamp/building-corner.webp", alt: "The stone MedTech building seen from the corner, beside a tree", group: "spaces" },
+  { src: "/photos/revamp/meeting-table.webp", alt: "A long timber table on wheels ringed with black chairs", group: "spaces" },
+  { src: "/photos/revamp/electronics-stools.webp", alt: "Tall stools along the electronics bench under a window", group: "making" },
   /*
     Meeting review 2026-12-12: the studio frames show rooms and tool benches,
     not work in progress, so "Making" read the same as "Spaces". The filters

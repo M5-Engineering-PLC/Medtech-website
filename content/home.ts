@@ -12,6 +12,7 @@
     eabiodesign.org to check the 2026 application status.
 */
 
+import { bootcampRoom, externshipColleagues, externshipCourtyard, externshipLab, fellowsPark, stanfordBanner, worldMapGroup } from "./photos";
 import type { LabTile, Partner, Photo } from "./types";
 
 export const homeHero = {
@@ -29,10 +30,10 @@ export const homeHero = {
   */
   slides: [
     // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg), FRA_4851, 7I4A0365 and Medtech Article 3.
-    { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
-    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop" },
+    { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus", focus: "50% 40%" },
+    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop", whole: true },
     { src: "/photos/revamp/hero-7i4a0365.webp", alt: "A speaker at a lectern beside an East Africa Biodesign banner" },
-    { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests" },
+    { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", whole: true },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
   secondary: { label: "Visit the studio", href: "/studio" },
@@ -45,7 +46,8 @@ export const fellowship = {
   body: [
     "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign, the University of Global Health Equity and the University of Rwanda.",
   ],
-  image: { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty, partners and a fellow on stage in front of an East Africa Biodesign banner" } satisfies Photo,
+  // Client, 2026-12-12: all fellows and no university officials. No Kigali photograph has been supplied.
+  image: fellowsPark satisfies Photo,
   /*
     Decision 2026-12-04 (M5): eabiodesign.org carries the application status
     and details. This site does not repeat them; its main action sends the
@@ -69,20 +71,20 @@ export const labCopy = {
 
 /*
   Post-meeting 2026-12-12 (M5): the mosaic shows different events, not only
-  the graduation and the studio, and carries no captions. The newsletter
-  photographs are the old site's small copies (470 to 836 px); they sit in
-  single tiles until the originals arrive (meeting list I14 to I21).
+  the graduation and the studio, and carries no captions. 2026-12-14: the small
+  old-site copies gave way to the client's photographs where one is larger, and
+  the fellows set left the mosaic (it is shown together on About).
 */
 export const labTiles: LabTile[] = [
   { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", span: "big" },
-  { src: "/newsletter/fellowship-launch.webp", alt: "Three fellows in black T-shirts at the launch of the 2025 fellowship", span: "tall" },
-  { src: "/newsletter/clinical-immersions.webp", alt: "Fellows in white coats outside Moi-Voi County Referral Hospital during clinical immersions" },
-  { src: "/newsletter/invention-bootcamp.webp", alt: "Fellows working at laptops during the invention bootcamp" },
+  { ...externshipCourtyard, span: "tall" },
+  externshipLab,
+  bootcampRoom,
   { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", span: "wide" },
-  { src: "/newsletter/otieno-starts.webp", alt: "A group holding mugs at the start of the Stanford GFIT programme", span: "wide" },
+  { ...worldMapGroup, span: "wide" },
   { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", span: "tall" },
-  { src: "/newsletter/stanford-meeting.webp", alt: "Visitors on a tour of the Stanford Mussallem Center for Biodesign" },
-  { src: "/newsletter/externship.webp", alt: "Fellows and hosts sharing a meal during the externship" },
+  stanfordBanner,
+  externshipColleagues,
   { src: "/newsletter/otieno-graduates.webp", alt: "Faculty and colleagues on a campus lawn after the Stanford GFIT programme" },
   { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio" },
   { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", span: "wide" },

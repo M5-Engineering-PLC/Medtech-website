@@ -17,6 +17,7 @@ import { flushSync } from "react-dom";
 
 import { GalleryChips, type GalleryFilter } from "@/components/blocks/GalleryChips";
 import { Lightbox } from "@/components/blocks/Lightbox";
+import { focalStyle } from "@/components/blocks/focal";
 import { tileShape, tileSizes } from "@/components/blocks/galleryLayout";
 import type { Photo } from "@/content/types";
 import type { galleryCopy } from "@/content/ui";
@@ -77,7 +78,7 @@ export function PhotoGrid({ photos, copy, design }: { photos: Photo[]; copy: typ
                   setOpen(index);
                 }}
               >
-                <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />
+                <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="focal object-cover" style={focalStyle(photo)} />
                 <span className="fig-label" aria-hidden="true">
                   {copy.figure} {String(photos.indexOf(photo) + 1).padStart(2, "0")}
                 </span>

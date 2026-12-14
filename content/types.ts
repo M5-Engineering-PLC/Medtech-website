@@ -7,7 +7,8 @@ export type NavItem = { label: string; href: string; short?: string };
 export type PhotoGroup = "spaces" | "making" | "people";
 
 /** A photograph. `src` is a path under public/. It renders only if the file exists. */
-export type Photo = { src: string; alt: string; group?: PhotoGroup };
+/** `focus` is the CSS object-position that keeps faces in frame; `focusNarrow` replaces it below 64rem (phones, upright tablets). `whole` shows the full frame, for group photographs that no crop can hold. */
+export type Photo = { src: string; alt: string; group?: PhotoGroup; focus?: string; focusNarrow?: string; whole?: boolean };
 
 /** An event card on Media: links to its social post once the address is supplied. */
 export type EventCard = { id: string; title: string; date?: string; summary: string; image: Photo; href?: string; source?: string };
