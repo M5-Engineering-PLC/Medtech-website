@@ -19,10 +19,10 @@
 import type { NewsletterPost } from "./types";
 
 /*
-  2026-12-12 (M5: clearer card images). The old site only ever had these at 158 to 819 px.
-  Each is rebuilt from the old site's lossless PNG (not the JPEG thumbnail), doubled with
-  Lanczos and lightly sharpened. The graduation post uses the full-size photograph of the
-  same moment from the shoot. Originals are on the meeting list (docs/MEETING_2026-12-12.md).
+  Photographs, 2026-12-14 (M5: sharper card images). Where the client's Drive holds the same
+  picture as the old site, the Drive copy is used. Clinical immersions has no Drive copy and is
+  still the old site's 819 px picture. The graduation post uses the full-size photograph of the
+  same moment from the shoot.
 */
 const image = (file: string, alt: string) => ({ src: `/newsletter/${file}`, alt });
 
