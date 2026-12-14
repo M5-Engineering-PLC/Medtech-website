@@ -28,8 +28,8 @@ export function EventCards({ items, labels }: { items: EventCard[]; labels: Rail
                 <div className="mt-auto border-t border-border-soft pt-4">
                   {external ? (
                     <a href={event.href} target="_blank" rel="noreferrer" className="stretch link-arrow">
-                      View the post on {event.source}
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      Read more
+                      <span className="sr-only"> about {event.title} on {event.source} (opens in a new tab)</span>
                     </a>
                   ) : (
                     <Link href={event.href} className="stretch link-arrow">
