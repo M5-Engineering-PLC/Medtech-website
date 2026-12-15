@@ -34,7 +34,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
   const [lens, setLens] = useState<Lens>({ left: 0, width: 0, shown: false });
   const bar = useRef<HTMLElement>(null);
   const links = useRef(new Map<string, HTMLAnchorElement>());
-  const { condensed, hidden } = useNavScroll(bar);
+  const condensed = useNavScroll(bar);
 
   const currentFor = (href: string) => {
     if (pathname === href) return "page";
@@ -49,22 +49,24 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
       setLens((previous) => (target ? { left: target.offsetLeft, width: target.offsetWidth, shown: true } : { ...previous, shown: false }));
     };
     place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    const observer = new ResizeObserver(place);
+    if (bar.current) observer.observe(bar.current);
+    for (const link of links.current.values()) observer.observe(link);
+    return () => observer.disconnect();
   }, [hovered, currentHref]);
 
   return (
-    <header ref={bar} data-condensed={condensed} data-hidden={hidden} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
+    <header ref={bar} data-condensed={condensed} data-tone={tone} className="site-nav sticky top-0 z-40 h-(--nav-h) pt-3">
       <div className="shell">
         <div className="nav-island mx-auto">
-          <div className="nav-island-inner flex items-center justify-between gap-3 py-1.5 pl-2 pr-1.5 transition-[padding] duration-(--motion-glide)">
+          <div className="nav-island-inner flex items-center justify-between">
             <Link href="/" aria-label={copy.home} className="shrink-0 rounded-full px-1.5">
               <Wordmark name={name} institution={institution} logo={logo} mark={mark} copy={wordmark} />
             </Link>
 
-            <nav aria-label={copy.label} className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
-              <ul className="relative flex items-center">
-                <span aria-hidden="true" className="nav-lens" style={{ left: lens.left, width: lens.width, opacity: lens.shown ? 1 : 0 }} />
+            <nav aria-label={copy.label} className="relative hidden lg:block" onMouseLeave={() => setHovered(null)}>
+              <span aria-hidden="true" className="nav-lens" style={{ left: lens.left, width: lens.width, opacity: lens.shown ? 1 : 0 }} />
+              <ul className="flex items-center">
                 {items.map((item) => (
                   <li key={item.href}>
                     <NavAnchor

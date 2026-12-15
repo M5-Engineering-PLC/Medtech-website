@@ -24,7 +24,6 @@ export const topics = [
 
 export const formCopy = {
   labels: { name: "Your name", email: "Your email", reason: "What is your enquiry about?", message: "Message" },
-  messagePrompt: "Tell us what you need, and anything that helps us answer: your organisation, your project, dates.",
   submit: "Send enquiry",
   sending: "Sending…",
   honeypot: "Leave this field empty",

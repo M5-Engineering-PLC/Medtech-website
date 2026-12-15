@@ -8,9 +8,10 @@
 
 import { ReviewPalette } from "./ReviewPalette";
 import { NavAnchor } from "@/components/chrome/NavAnchor";
+import Image from "next/image";
 
 import type { SocialId } from "@/content/site";
-import type { NavItem } from "@/content/types";
+import type { NavItem, Photo } from "@/content/types";
 import type { wordmarkCopy } from "@/content/ui";
 
 import { SocialIcon } from "./SocialIcon";
@@ -27,16 +28,18 @@ export type SiteFooterProps = {
   longName: string;
   institution: string;
   wordmark: typeof wordmarkCopy;
+  mark?: Photo;
   socialAccounts: { id: SocialId; label: string; href: string }[];
 };
 
-export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, mark, socialAccounts }: SiteFooterProps) {
   return (
     <footer className="site-footer relative overflow-hidden">
       <div className="shell relative">
         <div className="footer-top">
-          <p className="font-display text-sub font-bold tracking-tight">
-            {wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span>
+          <p className="footer-brand font-display text-sub font-bold tracking-tight">
+            {mark && <Image className="footer-mark" src={mark.src} alt="" width={320} height={320} sizes="36px" />}
+            <span>{wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span></span>
             <span className="footer-brand-detail">
               {longName}, {institution}
             </span>

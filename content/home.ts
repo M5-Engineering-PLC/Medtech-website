@@ -18,9 +18,9 @@ export const homeHero = {
   slides: [
     // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg), FRA_4851, 7I4A0365 and Medtech Article 3.
     { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus", focus: "50% 40%" },
-    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop", whole: true },
+    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop", focus: "50% 38%", focusNarrow: "55% 42%" },
     { src: "/photos/revamp/hero-7i4a0365.webp", alt: "A speaker at a lectern beside an East Africa Biodesign banner" },
-    { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", whole: true },
+    { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", focus: "50% 38%", focusNarrow: "55% 42%" },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
   secondary: { label: "Visit the studio", href: "/studio" },

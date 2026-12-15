@@ -9,6 +9,7 @@ import Link from "next/link";
 
 import type { Photo } from "@/content/types";
 import { PhotoFrame } from "@/components/blocks/PhotoFrame";
+import { FellowshipLink } from "@/components/chrome/FellowshipLink";
 
 export type FellowshipPanelProps = {
   eyebrow: string;
@@ -35,10 +36,9 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
         ))}
         {/* 2026-12-12 (M5): the enquiry is a bordered button, stacked under the main one at the same width. */}
         <div className="liquid-actions">
-          <a href={apply.href} target="_blank" rel="noreferrer" className="liquid-pill">
+          <FellowshipLink href={apply.href} className="liquid-pill">
             {apply.label}
-            <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
-          </a>
+          </FellowshipLink>
           <Link href={site.href} className="story-link">
             {site.label}
           </Link>

@@ -140,7 +140,7 @@ test("only the hero image gets priority", () => {
 test("the home hero requests one responsive photograph and never advances on a timer", () => {
   const hero = read("components/sections/HomeHero.tsx");
   assert.match(hero, /<source media=\{portraitQuery\}/);
-  assert.match(hero, /fetchPriority=\{active === 0 \? "high" : "auto"\}/);
+  assert.match(hero, /fetchPriority=\{index === 0 \? "high" : "auto"\}/);
   assert.doesNotMatch(hero, /setInterval|setTimeout/);
-  assert.match(hero, /prefers-reduced-motion: reduce/);
+  assert.match(read("app/globals.css"), /@media \(prefers-reduced-motion: no-preference\) \{\s*\.hero-photo\[data-fading\]/);
 });

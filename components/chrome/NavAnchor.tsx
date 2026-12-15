@@ -1,9 +1,13 @@
-// A menu link. One that leaves the site opens in a new tab, and says so to a screen reader.
+// The fellowship keeps the current tab. Other links may explicitly open a new tab.
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { FellowshipLink } from "./FellowshipLink";
 
 export function NavAnchor({ href, newTab, children, ...rest }: Omit<ComponentProps<"a">, "href"> & { href: string; newTab?: boolean }) {
+  if (href === "/east-africa-biodesign") {
+    return <FellowshipLink href={href} {...rest}>{children}</FellowshipLink>;
+  }
   if (!newTab) {
     return (
       <Link href={href} {...rest}>

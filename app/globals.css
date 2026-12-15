@@ -85,8 +85,6 @@
 
   /* Drawing marks: hairlines and registration marks on paper and on dark grounds. */
   --color-draft: light-dark(rgb(11 107 71 / 0.32), rgb(136 209 173 / 0.34));
-  --color-draft-dark: light-dark(rgb(255 255 255 / 0.16), rgb(136 209 173 / 0.12));
-  --color-draft-dark-faint: light-dark(rgb(255 255 255 / 0.05), rgb(136 209 173 / 0.045));
   --color-registration: light-dark(currentColor, #88d1ad);
   --color-mark-on-photo: light-dark(rgb(255 255 255 / 0.78), rgb(213 236 224 / 0.92));
 
@@ -251,8 +249,6 @@
       by a CSS counter, followed by a dimension line with end ticks.
     - Registration frame (.registration): four corner marks inside a
       photograph, like crop marks on a print.
-    - Blueprint grid (.blueprint-grid): a minor and a major grid on dark brand
-      grounds only, faded by a mask. It never sits behind body text on paper.
     - Small radii, one shadow level, hairline rules.
     - Motion explains an action (a menu opening, a palette, a lightbox, an
       arrow on a link). Nothing lifts, zooms or pulses for decoration.
@@ -516,18 +512,6 @@
 
   .brand-panel {
     background: linear-gradient(140deg, var(--color-brand-bg), var(--color-brand-bg-mid) 55%, var(--color-brand-bg-end) 120%);
-  }
-
-  /* Blueprint grid: 1 rem minor cells, 5 rem major cells, dark grounds only. */
-  .blueprint-grid {
-    background-image:
-      linear-gradient(var(--color-draft-dark) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-draft-dark) 1px, transparent 1px),
-      linear-gradient(var(--color-draft-dark-faint) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-draft-dark-faint) 1px, transparent 1px);
-    background-size: 5rem 5rem, 5rem 5rem, 1rem 1rem, 1rem 1rem;
-    background-position: -1px -1px;
-    mask-image: linear-gradient(115deg, transparent 10%, black 55%, transparent 95%);
   }
 
   .page-hero-content {
@@ -1290,15 +1274,6 @@
     color: var(--color-footer-fg);
   }
 
-  /* Under body text the grid keeps only its major lines, at the faint weight. */
-  .grid-under-text {
-    background-image:
-      linear-gradient(var(--color-draft-dark-faint) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-draft-dark-faint) 1px, transparent 1px);
-    background-size: 5rem 5rem;
-    mask-image: none;
-  }
-
   .footer-link {
     display: inline-flex;
     align-items: center;
@@ -1584,38 +1559,12 @@
     .fellowship-card:focus-within img { transform: scale(1.04); }
   }
 
-  /*
-    Meeting review 2026-12-12 (Munene).
-    Dynamic bar: once condensed, the island narrows, the name folds into
-       the turning badge, and the bar steps aside while scrolling down.
-  */
-  .site-nav {
-    transition: translate var(--motion-glide) var(--ease-out-expo);
-  }
-  .site-nav[data-hidden="true"] {
-    translate: 0 -120%;
-  }
-  .site-nav[data-condensed="true"] .nav-island {
-    max-width: 62rem;
-  }
   .wordmark-text {
     display: inline-block;
     max-width: 7rem;
     overflow: hidden;
     white-space: nowrap;
     transition: max-width var(--motion-glide) var(--ease-out-expo), opacity var(--motion-glide);
-  }
-  @media (width < 64rem) {
-    .site-nav[data-condensed="true"] .wordmark-text {
-      max-width: 0;
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .site-nav,
-    .wordmark-text {
-      transition: none;
-    }
   }
 
 }
@@ -1781,14 +1730,13 @@
   --liquid-pad: clamp(1rem, 6vw, 8rem);
   --liquid-press: 180ms;
   --liquid-ui: 320ms;
-  --liquid-arrive: 550ms;
-  --liquid-page: 180ms;
-  --liquid-photo: 240ms;
+  --liquid-photo: 160ms;
   --liquid-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
-body:has(.site-nav), .liquid-home { background: var(--liquid-ground); color: var(--liquid-ink); }
-.site-nav { view-transition-name: island; }
-.site-nav:focus-within, .site-nav:has(dialog[open]) { translate: none; }
+body:has(.site-nav) {
+  background: linear-gradient(165deg, light-dark(#fff, #101815), var(--liquid-ground) 42rem);
+  color: var(--liquid-ink);
+}
 .site-nav[data-tone] .nav-island {
   width: fit-content;
   max-width: 100%;
@@ -1799,7 +1747,12 @@ body:has(.site-nav), .liquid-home { background: var(--liquid-ground); color: var
   box-shadow: 0 .5rem 2rem #0729181a;
   color-scheme: light;
 }
-.nav-island-inner { gap: clamp(1rem, 2vw, 2rem); padding: .45rem .5rem .45rem .7rem; }
+.nav-island-inner {
+  gap: clamp(.45rem, 1vw, 1rem);
+  padding: .35rem .7rem;
+  transition: gap var(--liquid-ui) var(--ease-glide), padding var(--liquid-ui) var(--ease-glide);
+}
+.site-nav[data-condensed="true"] .nav-island-inner { gap: .4rem; padding: .16rem .5rem; }
 .nav-island .logo-spin { background: white; width: 2.5rem; height: 2.5rem; }
 .logo-spin img { width: 84%; height: auto; filter: none; }
 .nav-island .wordmark-text { color: var(--color-ink); font-size: 1.2rem; font-weight: 800; }
@@ -1863,10 +1816,13 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .sheet-body input { background: var(--color-bg-raised); padding: .8rem; width: 100%; border: 1px solid; border-radius: .8rem; margin-bottom: 1rem; }
 .liquid-hero { position: relative; isolation: isolate; color: white; background: #09261c; }
 .hero-photo, .hero-foreground::before { position: absolute; inset: 0; }
+.hero-photo { opacity: 0; pointer-events: none; }
+.hero-photo[data-layer="previous"] { opacity: 1; }
+.hero-photo[data-layer="active"] { z-index: 1; opacity: 1; }
 .hero-photo img { object-fit: cover; object-position: var(--focus, center); filter: var(--photo-filter, none); }
-.hero-photo[data-whole] img { object-fit: contain; object-position: center 30%; }
 .hero-foreground {
   position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -1882,8 +1838,6 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .home-hero-content .liquid-actions { margin-top: clamp(1.5rem, 9svh, 6rem); }
 .story-heading { text-wrap: balance; font-weight: 800; letter-spacing: -.048em; line-height: 1.065; }
 .liquid-hero h1 { max-width: 12em; font-size: clamp(2.5rem, min(4.55vw, 7svh), 5.3rem); }
-.story-heading > span { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: .13em; margin-block: -.13em; white-space: pre; }
-.story-heading > span > span { display: inline-block; }
 .liquid-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
 .liquid-pill {
   position: relative;
@@ -1910,7 +1864,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .liquid-pill span { font-size: 1.32em; transition: transform var(--liquid-ui) var(--ease-glide); }
 .liquid-pill:active, .photo-hub button:active { transform: scale(.97); }
 .liquid-pill:focus-visible, .photo-hub button:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 7px #063e29; }
-/* Keep each target fixed while the glass and dots expand inside it. */
+/* Keep the controls compact and leave their hit areas intact. */
 .photo-hub {
   position: relative;
   display: flex;
@@ -1927,7 +1881,6 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   background: #102b2259;
   border: 1px solid #ffffff40;
   backdrop-filter: blur(14px);
-  transition: inset var(--liquid-ui) var(--ease-glide);
 }
 .photo-hub button { position: relative; width: var(--spacing-hit); height: var(--spacing-hit); display: grid; place-items: center; border-radius: 50%; }
 .photo-hub button::before {
@@ -1936,16 +1889,12 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   aspect-ratio: 1;
   border-radius: 50%;
   background: #ffffff99;
-  transition: width var(--liquid-ui) var(--ease-glide);
 }
 .photo-hub [aria-current]::before { background: white; outline: 1px solid white; outline-offset: .15rem; }
 @media (hover: hover) and (pointer: fine) and (width > 50rem) and (orientation: landscape) {
   .photo-hub button { width: 1.55rem; }
   .photo-hub::before { inset-inline: 0; }
-  .photo-hub:hover, .photo-hub:has(:focus-visible) { --dot: .55rem; --inset: .3rem; }
 }
-.photo-preview { display: none; }
-.photo-preview:not([data-ready]) { visibility: hidden; }
 .liquid-band { max-width: 100rem; margin: auto; padding: clamp(4.5rem, 8vw, 9rem) var(--liquid-pad) 0; }
 .liquid-band h2 { font-size: clamp(2.1rem, 4vw, 4.6rem); }
 .story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
@@ -2009,8 +1958,9 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 @media (width < 64rem) {
   .nav-visit, .nav-island-inner > .theme-toggle { display: none; }
   .phone-tools { display: flex; align-items: center; gap: .9rem; }
-  .site-nav[data-tone] .nav-island { width: 100%; max-width: 38rem; }
-  .site-nav .nav-island-inner { gap: .3rem; padding: .38rem; }
+  .site-nav[data-tone] .nav-island { max-width: 100%; }
+  .site-nav .nav-island-inner { gap: clamp(.6rem, 4vw, 1.5rem); padding: .24rem .45rem; }
+  .site-nav[data-condensed="true"] .nav-island-inner { gap: .45rem; padding: .12rem .35rem; }
 }
 @media (width <= 56.25rem) {
   .story-cards, .fellowship-story { grid-template-columns: 1fr; }
@@ -2022,7 +1972,6 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   .hero-foreground { flex-direction: column; align-items: start; justify-content: end; padding-bottom: max(1.5rem, 4svh, env(safe-area-inset-bottom)); }
   .hero-foreground::before { background: linear-gradient(transparent 22%, #00160e44 39%, #011810bf 62%, #011810ed); }
   .hero-photo img { object-position: var(--focus-narrow, 49% center); }
-  .hero-photo[data-whole] img { object-position: center 25%; }
   .liquid-hero h1 { font-size: clamp(1.8rem, 9vw, 3.9rem); line-height: 1.09; }
   .photo-hub { align-self: center; }
 }
@@ -2049,39 +1998,6 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   .liquid-pill:hover::after { transform: scale(1); }
   .liquid-pill:hover span { transform: translateX(4px); }
   .story-link:hover, .footer-link:hover { background-size: 100% 1px; }
-  .photo-preview { display: block; position: absolute; bottom: calc(100% + 1rem); width: 12.5rem; max-width: none; object-fit: cover; aspect-ratio: 1.6; border-radius: 1.15rem; padding: .3rem; background: #ffffff80; box-shadow: var(--shadow-2); pointer-events: none; }
-  .photo-hub button .photo-preview { right: -.5rem; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .liquid-hero[data-arrived] .story-heading > span > span {
-    animation: liquid-line 320ms var(--ease-glide) calc(var(--step) * 55ms) backwards;
-  }
-  .liquid-hero[data-arrived] [data-enter] { animation: liquid-rise var(--liquid-ui) var(--ease-glide) calc(var(--step) * 55ms) backwards; }
-  .liquid-pill:focus-visible { animation: liquid-ring var(--liquid-ui) var(--ease-glide); }
-  #mobile-nav[open], .photo-preview[data-ready] { animation: liquid-rise var(--liquid-ui) var(--ease-glide); }
-  [data-switching] .hero-photo { view-transition-name: photograph; }
-  [data-switching] .hero-foreground { view-transition-name: foreground; }
-  ::view-transition-group(photograph) { animation-duration: var(--liquid-photo); }
-  ::view-transition-new(photograph) { animation: liquid-photo var(--liquid-photo) var(--ease-glide); mix-blend-mode: normal; }
-  ::view-transition-old(photograph) { animation: none; }
-  ::view-transition-group(foreground) { z-index: 2; }
-  ::view-transition-group(island) { z-index: 3; }
-  ::view-transition-old(foreground), ::view-transition-old(island) { display: none; }
-  ::view-transition-new(foreground), ::view-transition-new(island) { animation: none; mix-blend-mode: normal; }
-  html:not([data-switching])::view-transition { background: var(--liquid-ground); }
-  html:not([data-switching])::view-transition-group(page) { animation: none; }
-  html:not([data-switching])::view-transition-old(page) { animation: liquid-out var(--liquid-page) var(--ease-glide) both; }
-  html:not([data-switching])::view-transition-new(page) { animation: liquid-photo var(--liquid-page) var(--ease-glide) both; }
-}
-@keyframes liquid-line { from { transform: translateY(120%); } }
-@keyframes liquid-rise { from { opacity: 0; transform: translateY(.75rem); } }
-@keyframes liquid-ring { from { outline-offset: -.25rem; outline-color: transparent; box-shadow: none; } }
-@keyframes liquid-photo { from { opacity: 0; } }
-@keyframes liquid-out { to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .liquid-home *, .liquid-home *::before, .liquid-home *::after, .site-nav *, .site-nav *::before, .site-nav *::after { transition: none; }
 }
 
 /* Review only. Remove the Liquid sample palettes and footer switch before launch. */
@@ -2174,6 +2090,8 @@ body:has(.liquid-home) .review-palette {
 .rail-toggle { margin-top: .3rem; }
 .photo-row-head .eab-lockup { max-width: 16rem; }
 .contact-panel { border-radius: var(--radius-xl); }
+.contact-entry { padding-block: clamp(.85rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem); }
+.contact-entry h1 { margin-bottom: clamp(.85rem, 2vw, 1.5rem); }
 .facility-lead { margin-bottom: 1.25rem; }
 .facility-catalogue {
   display: grid;
@@ -2220,6 +2138,8 @@ body:has(.liquid-home) .review-palette {
   padding-block: .8rem;
 }
 .footer-top { border-bottom: 1px solid var(--color-footer-rule); }
+.footer-brand { display: flex; align-items: center; gap: .55rem; }
+.footer-mark { width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-surface); padding: .2rem; }
 .footer-brand-detail { margin-left: .6rem; font-size: var(--text-fine); font-weight: 500; color: var(--color-footer-fg-muted); }
 .footer-pages, .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: var(--text-fine); }
 .footer-hours, .footer-fineprint { font-size: var(--text-fine); color: var(--color-footer-fg-muted); }
@@ -2244,7 +2164,6 @@ body:has(.liquid-home) .review-palette {
   .footer-brand-detail, .footer-optional, body:has(.liquid-home) .review-palette { display: none; }
   .footer-details { flex-wrap: wrap; gap: .3rem; padding-block: .25rem; }
   .footer-fineprint { padding-block: .5rem; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 .inner-fellowship {
@@ -2276,3 +2195,25 @@ body:has(.liquid-home) .review-palette {
   }
   .fellows-set-item { scroll-snap-align: start; }
 }
+
+html[data-fellowship-pending]::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: .2rem;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-green), var(--liquid-leaf));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo[data-fading] { animation: hero-crossfade var(--liquid-photo) var(--ease-glide) both; }
+  #mobile-nav[open] { animation: liquid-rise var(--liquid-ui) var(--ease-glide); }
+  html[data-fellowship-pending]::after { animation: fellowship-progress 450ms var(--ease-glide) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-home *, .liquid-home *::before, .liquid-home *::after,
+  .site-nav *, .site-nav *::before, .site-nav *::after { transition: none; }
+}
+@keyframes hero-crossfade { from { opacity: 0; } }
+@keyframes liquid-rise { from { opacity: 0; transform: translateY(.75rem); } }
+@keyframes fellowship-progress { from { clip-path: inset(0 90% 0 0); } }

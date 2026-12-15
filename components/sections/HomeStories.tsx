@@ -1,5 +1,4 @@
 import { PartnerStrip } from "./PartnerStrip";
-import { StoryHeading } from "@/components/sections/StoryHeading";
 import Link from "next/link";
 import { Rail, type RailLabels } from "@/components/blocks/Rail";
 import type { Partner, LabTile, ServiceCard } from "@/content/types";
@@ -14,11 +13,11 @@ export function HomeStories({ heading, services, lab, tiles, railLabels }: {
 }) {
   return (
     <>
-      <section className="liquid-band" id="what-we-do" data-story>
-        <StoryHeading title={heading} />
+      <section className="liquid-band" id="what-we-do">
+        <h2 className="story-heading">{heading}</h2>
         <ul className="story-cards">
           {services.map((item) => (
-            <li key={item.id} data-enter>
+            <li key={item.id}>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
               <Link href={item.href} className="story-link">{item.action}<span aria-hidden="true"> &rarr;</span></Link>
@@ -26,9 +25,9 @@ export function HomeStories({ heading, services, lab, tiles, railLabels }: {
           ))}
         </ul>
       </section>
-      <section className="liquid-band" id="lab" data-story>
+      <section className="liquid-band" id="lab">
         <div className="lab-heading">
-          <StoryHeading title={lab.title} />
+          <h2 className="story-heading">{lab.title}</h2>
         </div>
         <Rail mosaic label={lab.title} labels={railLabels} items={tiles.map((tile) => ({
           key: tile.src,
@@ -47,9 +46,9 @@ export function HomeFlow({ children }: { children: React.ReactNode }) {
 
 export function HomePartners({ title, partners }: { title: string; partners: Partner[] }) {
   return (
-    <section className="liquid-band home-partners" data-story>
-      <StoryHeading title={title} />
-      <div data-enter><PartnerStrip partners={partners} /></div>
+    <section className="liquid-band home-partners">
+      <h2 className="story-heading">{title}</h2>
+      <PartnerStrip partners={partners} />
     </section>
   );
 }

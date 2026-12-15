@@ -1,4 +1,3 @@
-import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter } from "@/components/chrome/SiteFooter";
@@ -40,15 +39,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         wordmark={wordmarkCopy}
         tone={navDesign.tone}
       />
-      <ViewTransition name="page">
-        <main id="main">{children}</main>
-      </ViewTransition>
+      <main id="main">{children}</main>
       <SiteFooter
         items={nav}
         contact={contact}
         longName={site.longName}
         institution={site.institution}
         wordmark={wordmarkCopy}
+        mark={available(site.mark)}
         socialAccounts={socialAccounts}
       />
       <Analytics />

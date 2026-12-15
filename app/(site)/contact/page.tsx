@@ -4,8 +4,6 @@ import type { Metadata } from "next";
 
 import { ContactDetails } from "@/components/sections/ContactDetails";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { PageHero } from "@/components/sections/PageHero";
-import { Section } from "@/components/sections/Section";
 import { TwoColumn } from "@/components/sections/TwoColumn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contactHero, formCopy, topics } from "@/content/contact";
@@ -24,13 +22,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
-      <PageHero {...contactHero} />
-      <Section>
-        <TwoColumn
-          main={<EnquiryForm topics={[...topics]} routeTopic={{ query: asked, value: defaultTopic }} email={contact.email} {...formCopy} />}
-          aside={<ContactDetails details={contact} />}
-        />
-      </Section>
+      <TwoColumn
+        title={contactHero.title}
+        main={<EnquiryForm topics={[...topics]} routeTopic={{ query: asked, value: defaultTopic }} email={contact.email} {...formCopy} />}
+        aside={<ContactDetails details={contact} />}
+      />
     </>
   );
 }

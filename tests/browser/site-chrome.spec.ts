@@ -97,12 +97,47 @@ test("portrait hero opens with the building and gives all four live-site photogr
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
   await expect(dots).toHaveCount(4);
-  await expect.poll(() => page.locator(".hero-photo img").evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
+  const active = page.locator('.hero-photo[data-layer="active"] img');
+  await expect.poll(() => active.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
   for (const dot of await dots.all()) {
     const box = await dot.boundingBox();
     expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
     await dot.click();
     await expect(dot).toHaveAttribute("aria-current", "true");
-    await expect(page.locator(".photo-preview")).toHaveCount(0);
+    await expect(active).toHaveCSS("object-fit", "cover");
+    await expect(active.locator("..")).toHaveCSS("animation-name", "none");
   }
+});
+
+test("a slow hero image cannot interrupt a newer selection", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let release = () => {};
+  const delayed = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/_next\/image\?.*hero-fra4851/, async (route) => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto("/");
+  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
+  const active = page.locator('.hero-photo[data-layer="active"] img');
+  try {
+    await dots.nth(1).click();
+    await expect(dots.first()).toHaveAttribute("aria-current", "true");
+    await dots.last().click();
+    await expect(dots.last()).toHaveAttribute("aria-current", "true");
+    await expect(active).toHaveCSS("object-fit", "cover");
+  } finally {
+    release();
+  }
+  await expect.poll(() => page.locator(".hero-photo img").nth(1).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(dots.last()).toHaveAttribute("aria-current", "true");
+});
+
+test("the fellowship opens in the same tab after the MedTech handoff", async ({ page, context }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await context.route("https://eabiodesign.org/", (route) => route.fulfill({ contentType: "text/html", body: "<title>Fellowship</title>" }));
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: "EAB Fellowship" }).click();
+  await expect(page).toHaveURL("https://eabiodesign.org/");
+  expect(context.pages()).toHaveLength(1);
 });

@@ -10,7 +10,6 @@ export type EnquiryFormProps = {
   topics: Topic[];
   routeTopic: RouteTopic;
   labels: { name: string; email: string; reason: string; message: string };
-  messagePrompt: string;
   submit: string;
   sending: string;
   honeypot: string;
@@ -24,7 +23,6 @@ export function EnquiryForm({
   topics,
   routeTopic,
   labels,
-  messagePrompt,
   submit,
   sending,
   honeypot,
@@ -101,7 +99,7 @@ export function EnquiryForm({
 
         <label className="flex flex-col gap-2">
           <span className="field-label">{labels.message}</span>
-          <textarea name="message" rows={7} required maxLength={5000} placeholder={messagePrompt} className="field" />
+          <textarea name="message" rows={5} required maxLength={5000} className="field" />
         </label>
       </fieldset>
 
