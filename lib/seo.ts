@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 
 function resolveSiteUrl() {
   const fallback = "https://medtech.co.ke";
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "").trim();
+  // No Vercel fallback: it once put the .vercel.app address into the canonical link, robots and sitemap.
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim();
   try {
     return new URL(raw ? (/^https?:\/\//i.test(raw) ? raw : `https://${raw}`) : fallback);
   } catch {

@@ -1,7 +1,6 @@
 "use client";
 
-import { ThemeToggle } from "./ThemeToggle";
-
+import { NavAnchor } from "./NavAnchor";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -10,6 +9,7 @@ import type { NavItem, Photo } from "@/content/types";
 import type { navCopy, wordmarkCopy } from "@/content/ui";
 
 import { NavPanel } from "./NavPanel";
+import { ThemeToggle } from "./ThemeToggle";
 import { useNavScroll } from "./useNavScroll";
 import { Wordmark } from "./Wordmark";
 
@@ -67,8 +67,9 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
                 <span aria-hidden="true" className="nav-lens" style={{ left: lens.left, width: lens.width, opacity: lens.shown ? 1 : 0 }} />
                 {items.map((item) => (
                   <li key={item.href}>
-                    <Link
+                    <NavAnchor
                       href={item.href}
+                      newTab={item.newTab}
                       ref={(node) => void (node ? links.current.set(item.href, node) : links.current.delete(item.href))}
                       aria-current={currentFor(item.href)}
                       onMouseEnter={() => matchMedia("(hover: hover)").matches && setHovered(item.href)}
@@ -77,7 +78,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
                       className="nav-link"
                     >
                       {item.label}
-                    </Link>
+                    </NavAnchor>
                   </li>
                 ))}
               </ul>

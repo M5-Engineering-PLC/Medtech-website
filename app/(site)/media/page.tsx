@@ -3,33 +3,45 @@
 
 import { EventCards } from "@/components/blocks/EventCards";
 import { NewsletterGrid } from "@/components/blocks/NewsletterGrid";
+import { LinkedInPosts } from "@/components/sections/LinkedInPosts";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
 import { events, mediaCopy, mediaGroups } from "@/content/media";
 import { posts } from "@/content/newsletter";
-import { galleryCopy } from "@/content/ui";
+import { galleryCopy, railCopy } from "@/content/ui";
+import { publicPosts } from "@/lib/admin/publicPosts";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: mediaCopy.title, description: mediaCopy.description, path: "/media" });
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const linkedIn = await publicPosts();
   return (
     <>
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
       <Section id="newsletters" title={mediaCopy.stories}>
-        <NewsletterGrid items={posts.map(withPhoto)} />
+        <NewsletterGrid items={posts.map(withPhoto)} labels={railCopy} />
       </Section>
       {/* 2026-12-12 (M5): events are cards with a short description, linking to the social post. */}
       <Section id="events" title={mediaCopy.events} standfirst={mediaCopy.eventsStandfirst} tone="surface">
-        <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} />
+        <EventCards items={events.map((event) => ({ ...event, image: available(event.image) ?? event.image }))} labels={railCopy} />
       </Section>
-      {mediaGroups.map(({ title, photos }, index) => (
-        <Section key={title} title={title} tone={index % 2 === 0 ? undefined : "surface"}>
-          <MediaGallery photos={photos} copy={galleryCopy.lightbox} />
-        </Section>
-      ))}
+      <LinkedInPosts posts={linkedIn} labels={railCopy} />
+      {mediaGroups.map((group, index) => {
+        const { title, layout, photos } = group;
+        const gallery = <MediaGallery title={title} lockup={"lockup" in group ? group.lockup : undefined} layout={layout} photos={photos} copy={galleryCopy.lightbox} labels={railCopy} />;
+        const tone = index % 2 === 0 ? undefined : "surface";
+        /* A strip runs to both edges of the page; a cover section holds its own heading beside the frame. */
+        return layout === "strip" ? (
+          <Section key={title} title={title} tone={tone} bleed={gallery} />
+        ) : (
+          <Section key={title} tone={tone}>
+            {gallery}
+          </Section>
+        );
+      })}
     </>
   );
 }

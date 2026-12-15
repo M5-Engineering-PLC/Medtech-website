@@ -1,5 +1,6 @@
 "use client";
 
+import { focalStyle } from "@/components/blocks/focal";
 import { StoryHeading } from "@/components/sections/StoryHeading";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
@@ -28,30 +29,37 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
   const [selected, select] = useState(0);
   const [peek, preview] = useState<number | null>(null);
   const image = useRef<HTMLImageElement>(null);
-  const photos = narrow ? [portrait, ...slides.slice(2)] : slides;
-  const active = selected < photos.length ? selected : 0;
-  const photo = photos[active];
-  const mobile = getImageProps({ ...portrait, fill: true, sizes: "min(150svh, 1920px)" }).props;
+  const transition = useRef<ViewTransition | null>(null);
+  const active = selected;
+  const photo = slides[active];
+  const mobile = getImageProps({ ...portrait, fill: true, sizes: "min(150svh, 1600px)" }).props;
 
   function choose(index: number) {
     if (index === active) return;
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (narrow || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       select(index);
       return;
     }
     document.documentElement.setAttribute("data-switching", "");
-    const transition = document.startViewTransition(async () => {
+    transition.current?.skipTransition();
+    const next = document.startViewTransition(async () => {
       flushSync(() => select(index));
       await image.current?.decode().catch(() => undefined);
     });
-    void transition.finished.finally(() => document.documentElement.removeAttribute("data-switching"));
+    transition.current = next;
+    const clear = () => {
+      if (transition.current !== next) return;
+      transition.current = null;
+      document.documentElement.removeAttribute("data-switching");
+    };
+    void next.finished.then(clear, clear);
   }
 
   return (
     <section className="liquid-hero pull-under-nav" data-story>
-      <picture className="hero-photo">
+      <picture className="hero-photo" data-whole={photo.whole || undefined} style={focalStyle(photo)}>
         {active === 0 && <source media={portraitQuery} srcSet={mobile.srcSet} sizes={mobile.sizes} />}
-        <Image ref={image} src={photo.src} alt={photo.alt} fill sizes="100vw" loading="eager" fetchPriority="high" />
+        <Image ref={image} src={photo.src} alt={photo.alt} fill sizes="100vw" loading="eager" fetchPriority={active === 0 ? "high" : "auto"} />
       </picture>
       <div className="hero-foreground">
         <div className="home-hero-content">
@@ -65,9 +73,9 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
           </div>
         </div>
         <div role="group" aria-label={slideCopy.controls} className="photo-hub">
-          {photos.map((option, index) => (
+          {slides.map((option, index) => (
             <button key={option.src} type="button" aria-current={index === active || undefined}
-              aria-label={`${slideCopy.dot}${index + 1}${slideCopy.countSeparator}${photos.length}`}
+              aria-label={`${slideCopy.dot}${index + 1}${slideCopy.countSeparator}${slides.length}`}
               onClick={() => choose(index)}
               onPointerEnter={() => !narrow && matchMedia("(hover: hover)").matches && preview(index)}
               onPointerLeave={() => preview(null)}

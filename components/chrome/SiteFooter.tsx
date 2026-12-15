@@ -7,13 +7,12 @@
 */
 
 import { ReviewPalette } from "./ReviewPalette";
-import Link from "next/link";
+import { NavAnchor } from "@/components/chrome/NavAnchor";
 
 import type { SocialId } from "@/content/site";
-import type { NavItem, Partner } from "@/content/types";
+import type { NavItem } from "@/content/types";
 import type { wordmarkCopy } from "@/content/ui";
 
-import { FooterPartners } from "./FooterPartners";
 import { SocialIcon } from "./SocialIcon";
 
 export type SiteFooterProps = {
@@ -29,55 +28,51 @@ export type SiteFooterProps = {
   institution: string;
   wordmark: typeof wordmarkCopy;
   socialAccounts: { id: SocialId; label: string; href: string }[];
-  partners: Partner[];
-  partnersLabel: string;
 };
 
-export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts, partners, partnersLabel }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts }: SiteFooterProps) {
   return (
-    <footer className="site-footer relative mt-(--band-y) overflow-hidden">
+    <footer className="site-footer relative overflow-hidden">
       <div className="shell relative">
-        <div className="flex flex-col gap-4 border-b border-footer-rule py-7 md:flex-row md:items-center md:justify-between">
+        <div className="footer-top">
           <p className="font-display text-sub font-bold tracking-tight">
             {wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span>
-            <span className="ml-3 text-fine font-medium text-footer-fg-muted">
+            <span className="footer-brand-detail">
               {longName}, {institution}
             </span>
           </p>
           <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 text-fine font-semibold">
+            <ul className="footer-pages">
               {items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="footer-link">
+                  <NavAnchor href={item.href} newTab={item.newTab} className="footer-link">
                     {item.label}
-                  </Link>
+                  </NavAnchor>
                 </li>
               ))}
             </ul>
           </nav>
         </div>
 
-        <FooterPartners label={partnersLabel} partners={partners} />
-
-        <div className="flex flex-col gap-4 py-4 text-fine md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap items-center gap-x-5">
+        <div className="footer-details">
+          <ul className="footer-contacts">
             <li>
               <a href={`mailto:${contact.email}`} className="footer-link break-all font-semibold">
                 {contact.email}
               </a>
             </li>
             {contact.phones.map((phone) => (
-              <li key={phone.href}>
+              <li className="footer-optional" key={phone.href}>
                 <a href={phone.href} className="footer-link tabular-nums">
                   {phone.label}
                 </a>
               </li>
             ))}
-            <li className="flex min-h-hit items-center text-footer-fg-muted">
+            <li className="footer-hours footer-optional">
               {/* 2026-12-12 (M5): plain hours, no open or closed state. */}
               {contact.hours}
             </li>
-            <li>
+            <li className="footer-optional">
               <a href={contact.mapHref} target="_blank" rel="noreferrer" className="footer-link">
                 {contact.location}
                 <span className="sr-only"> (opens in Google Maps in a new tab)</span>
@@ -95,7 +90,7 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
           </ul>
         </div>
 
-        <p className="flex items-center gap-2.5 border-t border-footer-rule py-5 text-fine text-footer-fg-muted">
+        <p className="footer-fineprint">
           © {new Date().getFullYear()} {longName}, {institution}.
         </p>
         <ReviewPalette />

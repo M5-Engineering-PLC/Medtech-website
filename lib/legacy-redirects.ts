@@ -20,6 +20,18 @@ export const legacyRedirects: Redirect[] = [
   { source: "/medtech-accelerator-programs", destination: "/about#what-we-do", permanent: true },
   { source: "/medtech-accelerator-programs/:path*", destination: "/about#what-we-do", permanent: true },
   { source: "/eabapplications", destination: "/#fellowship", permanent: true },
+  // Old facility, team and theme pages found in the legacy audit (docs/legacy-audit).
+  { source: "/3d-printing", destination: "/studio#3d-printing", permanent: true },
+  { source: "/cnc-machining", destination: "/studio#cnc-laser", permanent: true },
+  { source: "/co-working-space", destination: "/studio#coworking", permanent: true },
+  { source: "/electrical-electronics", destination: "/studio#electronics", permanent: true },
+  { source: "/metalworking", destination: "/studio#metalworking", permanent: true },
+  { source: "/design", destination: "/studio", permanent: true },
+  { source: "/our-team", destination: "/about", permanent: true },
+  { source: "/faqs", destination: "/contact", permanent: true },
+  { source: "/blog", destination: "/media", permanent: true },
+  { source: "/feed", destination: "/media", permanent: true },
+  { source: "/east-africa-biodesignq", destination: "https://eabiodesign.org/", permanent: false },
   // 2026-12-12 (client review): the old East Africa Biodesign page goes to the programme's own site.
   { source: "/east-africa-biodesign", destination: "https://eabiodesign.org/", permanent: false },
   { source: "/east-africa-biodesign/:path*", destination: "https://eabiodesign.org/", permanent: false },

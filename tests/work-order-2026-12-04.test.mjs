@@ -16,10 +16,11 @@ const site = read("content/site.ts");
 const home = read("content/home.ts");
 const about = read("content/about.ts");
 
-test("the bar has no What we do and no East Africa Biodesign link, and keeps the studio", () => {
+// Post-meeting 2026-12-12 (M5): the bar gains "EAB Fellowship", which leads straight to eabiodesign.org through the redirect.
+test("the bar has no What we do, an EAB Fellowship item through the redirect, and keeps the studio", () => {
   const nav = site.slice(site.indexOf("export const nav"), site.indexOf("];", site.indexOf("export const nav")));
   assert.doesNotMatch(nav, /What we do/);
-  assert.doesNotMatch(nav, /eabiodesign/);
+  assert.match(nav, /label: "EAB Fellowship", href: "\/east-africa-biodesign"/);
   assert.match(nav, /\/studio/);
 });
 
@@ -97,8 +98,11 @@ test("Launchpad is the studio page's own description, not an item in its facilit
   assert.doesNotMatch(studio, /name: "Facility /);
 });
 
-test("the footer carries the five partner logos", () => {
-  assert.match(read("app/(site)/layout.tsx"), /partners=\{partners/);
+// M5, 2026-12-14: the logos leave the footer; the Home partner section keeps them.
+test("the partner logos are on Home, not in the footer", () => {
+  assert.doesNotMatch(read("components/chrome/SiteFooter.tsx"), /partners/i);
+  assert.match(read("app/(site)/page.tsx"), /<HomePartners /);
+  assert.match(read("components/sections/HomeStories.tsx"), /<PartnerStrip /);
   const home = read("content/home.ts");
   for (const href of ["https://www.ku.ac.ke/", "https://eabiodesign.org/", "https://med.stanford.edu/biodesign.html", "https://ughe.org/", "https://ur.ac.rw/"]) {
     assert.ok(home.includes(`href: "${href}"`), href);
@@ -128,7 +132,7 @@ test("app/ declares no styles of its own", () => {
 });
 
 test("only the hero image gets priority", () => {
-  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
+  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PageHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
     assert.doesNotMatch(read(file), /\bpriority\b(?!\?)(?=[\s=}])/, file);
   }
 });
@@ -136,7 +140,7 @@ test("only the hero image gets priority", () => {
 test("the home hero requests one responsive photograph and never advances on a timer", () => {
   const hero = read("components/sections/HomeHero.tsx");
   assert.match(hero, /<source media=\{portraitQuery\}/);
-  assert.match(hero, /fetchPriority="high"/);
+  assert.match(hero, /fetchPriority=\{active === 0 \? "high" : "auto"\}/);
   assert.doesNotMatch(hero, /setInterval|setTimeout/);
   assert.match(hero, /prefers-reduced-motion: reduce/);
 });

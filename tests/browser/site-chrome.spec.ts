@@ -91,12 +91,12 @@ test("the hero moves between photographs with dots, not a counter or arrows", as
   await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
 });
 
-test("portrait hero omits the group and offers tap-sized manual controls", async ({ page }) => {
+test("portrait hero opens with the building and gives all four live-site photographs tap-sized controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
-  await expect(dots).toHaveCount(3);
+  await expect(dots).toHaveCount(4);
   await expect.poll(() => page.locator(".hero-photo img").evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
   for (const dot of await dots.all()) {
     const box = await dot.boundingBox();

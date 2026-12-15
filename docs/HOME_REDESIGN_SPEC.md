@@ -187,3 +187,24 @@ Open questions
 - The owner requested a comparison. The local comparison page pairs live
   main and Home v2 at 1440 and 390 px in both themes. The live captures
   use reduced motion to show the complete grid.
+
+### Whole-site review
+
+- Base the local alternative on live main at 32f82b1. Use its four hero
+  photographs, with the existing sign photograph as the phone crop for
+  the first slide. Use all twelve live lab photographs.
+- Use a short opacity blend for desktop hero selections and route changes.
+  Remove below-the-fold entrance effects and the phone route curtain.
+  Emil Kowalski's emil-design-eng skill joins Taste and Brief to Design
+  for motion decisions. Use motion for feedback and orientation.
+- Keep the desktop lab mosaic. On phones, use a horizontal strip with a
+  visible next photo and a pause control. Glide while the row is in view,
+  pause on interaction, and keep reduced-motion browsing manual.
+- Ahead of East Africa Biodesign, show what MedTech does and where ideas
+  get built. The lab heading stands on its own without duplicate nav.
+- Keep the live public routes, redirects, content, forms and photos.
+  Use one liquid page rhythm. Open Studio descriptions on demand and use
+  photo rails for Media. The fellowship destination remains the live link.
+- Keep all five partner links in a still Home grid. On phones the footer
+  keeps the page links, email and social links. Contact provides the
+  location, numbers and opening hours.

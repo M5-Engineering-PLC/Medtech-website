@@ -22,7 +22,7 @@ export function StoryMotion() {
         observer.unobserve(section);
       }
     });
-    document.querySelectorAll("[data-story]").forEach((section) => observer.observe(section));
+    document.querySelectorAll(".liquid-hero[data-story]").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
   return null;

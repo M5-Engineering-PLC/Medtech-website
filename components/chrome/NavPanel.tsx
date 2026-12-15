@@ -2,7 +2,7 @@
 
 import { ThemeToggle } from "./ThemeToggle";
 
-import Link from "next/link";
+import { NavAnchor } from "./NavAnchor";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/types";
 import { MenuIcon } from "./MenuIcon";
@@ -57,10 +57,10 @@ export function NavPanel({ items, cta, copy, currentFor }: Props) {
           {searching && <input ref={search} type="search" aria-label={copy.search} value={query}
             onChange={(event) => setQuery(event.target.value)} />}
           <nav aria-label={copy.label}>
-            {matches.map(({ label, href }) => (
-              <Link key={href} href={href} aria-current={currentFor(href)} onClick={() => sheet.current?.close()}>
+            {matches.map(({ label, href, newTab }) => (
+              <NavAnchor key={href} href={href} newTab={newTab} aria-current={currentFor(href)} onClick={() => sheet.current?.close()}>
                 {label}<span aria-hidden="true">&rarr;</span>
-              </Link>
+              </NavAnchor>
             ))}
             {!matches.length && <p role="status">{copy.empty}</p>}
           </nav>

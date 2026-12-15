@@ -13,7 +13,7 @@ export type PostBodyProps = { back: { label: string; href: string }; title: stri
 
 export function PostBody({ back, title, date, image, paragraphs }: PostBodyProps) {
   return (
-    <div className="shell band-y">
+    <div className="shell inner-band post-shell">
       <article className="post-body mx-auto">
         <Link href={back.href} className="link-arrow text-fine">
           {back.label}

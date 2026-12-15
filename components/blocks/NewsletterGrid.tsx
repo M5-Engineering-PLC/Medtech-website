@@ -1,17 +1,20 @@
-// Newsletters as a grid of rows and columns, after CDIE: photo, date, title, summary, read-more link.
+// Newsletters as one row of cards (M5, 2026-12-14): photo, date, title, summary, read-more link.
 
 import Image from "next/image";
 import Link from "next/link";
 
+import { Rail, type RailLabels } from "@/components/blocks/Rail";
+
 import type { NewsletterPost } from "@/content/types";
 
-export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
+export function NewsletterGrid({ items, labels }: { items: NewsletterPost[]; labels: RailLabels }) {
   if (items.length === 0) return null;
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-      {items.map((post) => (
-        <li key={post.id} className="card-hit group flex flex-col overflow-hidden rounded-lg border border-border-soft bg-bg-raised shadow-1">
-          <div className="relative aspect-[16/10] overflow-hidden bg-accent-quiet">
+    <Rail
+      labels={labels}
+      items={items.map((post) => ({ key: post.id, node: (
+        <article className="card-hit group flex flex-col overflow-hidden rounded-lg border border-border-soft bg-bg-raised shadow-1 h-full w-full">
+          <div className="rail-photo relative aspect-[16/10] overflow-hidden bg-accent-quiet">
             {post.image ? (
               <>
                 {/* 2026-12-12: most newsletter photographs are small. The whole photograph shows, never stretched to fill; a soft copy of it fills the frame behind. */}
@@ -34,8 +37,8 @@ export function NewsletterGrid({ items }: { items: NewsletterPost[] }) {
               </div>
             ) : null}
           </div>
-        </li>
-      ))}
-    </ul>
+        </article>
+      ) }))}
+    />
   );
 }

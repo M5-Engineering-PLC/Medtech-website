@@ -6,8 +6,7 @@ import type { Metadata } from "next";
 import { HomeFellowshipPanel } from "@/components/sections/HomeFellowshipPanel";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { fellowship, homeHero, labCopy, labTiles, partners, partnersCopy } from "@/content/home";
-import { nav } from "@/content/site";
-import { heroSlidesCopy } from "@/content/ui";
+import { heroSlidesCopy, railCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,7 +19,7 @@ export default function HomePage() {
       <StoryMotion />
       <HomeHero {...homeHero} slideCopy={heroSlidesCopy} />
       <HomeStories heading={whatWeDo.eyebrow} services={services} lab={labCopy}
-        tiles={labTiles.filter((tile) => available(tile))} links={nav.filter(({ href }) => href === "/studio" || href === "/media")} />
+        tiles={labTiles.filter((tile) => available(tile))} railLabels={railCopy} />
       <HomeFellowshipPanel {...fellowship} image={available(fellowship.image)} />
       <HomePartners title={partnersCopy.eyebrow} partners={partnerList} />
     </HomeFlow>

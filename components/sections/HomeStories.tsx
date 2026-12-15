@@ -1,15 +1,16 @@
 import { PartnerStrip } from "./PartnerStrip";
 import { StoryHeading } from "@/components/sections/StoryHeading";
 import Link from "next/link";
-import type { NavItem, Partner, LabTile, ServiceCard } from "@/content/types";
+import { Rail, type RailLabels } from "@/components/blocks/Rail";
+import type { Partner, LabTile, ServiceCard } from "@/content/types";
 import { PhotoFrame } from "@/components/blocks/PhotoFrame";
 
-export function HomeStories({ heading, services, lab, tiles, links }: {
+export function HomeStories({ heading, services, lab, tiles, railLabels }: {
   heading: string;
   services: ServiceCard[];
-  lab: { title: string; eyebrow: string };
+  lab: { title: string };
   tiles: LabTile[];
-  links: NavItem[];
+  railLabels: RailLabels;
 }) {
   return (
     <>
@@ -27,24 +28,14 @@ export function HomeStories({ heading, services, lab, tiles, links }: {
       </section>
       <section className="liquid-band" id="lab" data-story>
         <div className="lab-heading">
-          <div>
-            <p data-enter>{lab.eyebrow}</p>
-            <StoryHeading title={lab.title} />
-          </div>
-          <div className="liquid-actions" data-enter>
-            {links.map((link) => <Link key={link.href} href={link.href} className="story-link">{link.label} &rarr;</Link>)}
-          </div>
+          <StoryHeading title={lab.title} />
         </div>
-        {/* SHOWCASE SLOT: lab */}
-        <ul className="lab-grid">
-          {tiles.map((tile, index) => (
-            <li key={tile.src} data-span={tile.span}>
-              <PhotoFrame photo={tile} sizes={tile.span === "big" || tile.span === "wide"
-                ? "(max-width: 40rem) 90vw, 45vw"
-                : index === 8 ? "(max-width: 40rem) 90vw, 23vw" : "(max-width: 40rem) 45vw, 23vw"} />
-            </li>
-          ))}
-        </ul>
+        <Rail mosaic label={lab.title} labels={railLabels} items={tiles.map((tile) => ({
+          key: tile.src,
+          span: tile.span,
+          node: <PhotoFrame photo={tile} sizes={tile.span === "big" || tile.span === "wide"
+            ? "(max-width: 47.99rem) 84vw, 45vw" : "(max-width: 47.99rem) 84vw, 23vw"} />,
+        }))} />
       </section>
     </>
   );

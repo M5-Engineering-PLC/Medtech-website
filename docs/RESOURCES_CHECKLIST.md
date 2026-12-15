@@ -21,7 +21,7 @@ and photographs.
 | [ ] | Google Search Console ownership of medtech.co.ke | Remove the spam URLs, ask for a security review, submit the new sitemap | MedTech programme lead | Free |
 | [ ] | A MedTech-owned Google Drive folder | Holds the content sheet, copy document, photo originals and consent forms | MedTech programme lead | Existing |
 | [ ] | Google Cloud service account with the Sheets API on | The site and the admin dashboard read and write the content sheet | Repository admin | Free |
-| [ ] | Contact-form route: Web3Forms key or Google Apps Script web app | The enquiry form sends to the team inbox | Owner of the receiving inbox | Free |
+| [ ] | Contact-form route: Resend API key and verified medtech.co.ke domain | The enquiry form sends to the team inbox | Owner of the Resend account | Free |
 | [ ] | LinkedIn page admin (optional) | News and events band, as on CDIE | Communications lead | Free |
 
 ## 2. Content the team must supply

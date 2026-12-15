@@ -147,6 +147,10 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-12 | Open or closed state | The revamp config `navOpen: true` put an open-now pill in the bar and footer | M5 removed it everywhere (2026-12-12). `navOpen` is now false, the component is gone, and the footer shows the plain hours |
 | 2026-12-12 | Newsletters and Media | Two pages: Newsletters and Media (which showed the latest three stories) | M5 merged them into Media (2026-12-12). Every newsletter shows first on /media, then the galleries; posts live at /media/<id>. /newsletter and each /newsletter/<id> redirect, listed one by one because /newsletter/ also serves the post images |
 | 2026-12-12 | Hero slider controls | Arrows, a "1 of 4" counter and pause | M5 asked for dots only (2026-12-12). One dot per photograph; pause stays because the slides move on their own (WCAG 2.2.2). Which photographs to use is on the client list, `docs/MEETING_2026-12-12.md` 3.1 |
+| 2026-12-12 | Hero photographs | The hero mixed one Drive "Hero page" photo with older ones | M5: use the Hero page folder only. Slides are `_RSL5446` (building) and `Medtech Article 3.jpg` (2048 px, under the 2400 px floor, accepted by M5). `FRA_4851` and `7I4A0365` added the same day (M5 shared the copies by link); the group photo and Stanford collage are too small |
+| 2026-12-12 | Fellowship in the menu | The 4 December work order kept eabiodesign.org out of the bar | Client meeting (M5): add "EAB Fellowship" (name not final), leading straight to eabiodesign.org through `/east-africa-biodesign` |
+| 2026-12-12 | Inside the lab captions | Each tile had a short generated caption | Client meeting (M5): no captions; photographs from different events, not only the graduation and the studio |
+| 2026-12-12 | Instagram and TikTok | The footer linked accounts from the old site | Client meeting (M5): MedTech has neither; links removed |
 | 2026-12-12 | Arrows on buttons | Buttons and read-more links ended in an arrow | M5 removed them (2026-12-12). Lightbox previous and next keep theirs, as they are the control itself |
 | 2026-12-12 | LinkedIn and contact email | The footer's LinkedIn link was the old site's personal profile; the old site's mail link sent to sales@medtech.co.ke | M5: LinkedIn links to linkedin.com/in/medtech-kenyattauniversity. Every mail link and the contact form go to stanfordbiodesignproject@ku.ac.ke, the final document's single working address. The form sends only once a delivery key is set in Vercel (docs/SECRETS_CHECKLIST.md) |
 | 2026-12-12 | Site search | The revamp config `navSearch: true` put a search button and a Ctrl+K command palette in the bar | M5 removed it (2026-12-12): unnecessary on a site of four pages. `navSearch` is now false and the palette component is gone |
@@ -206,3 +210,10 @@ or `dark` on the root forces that scheme.
 - Mint and pale blue carry links and controls. Filled green and blue controls use `on-accent` for their labels. White `on-dark` text sits on photo scrims and brand panels. Mission and vision keep gold grounds with `on-gold` text.
 - Photographs dim slightly. The blueprint grid and crop marks take on a green tint. Field and control outlines use `border`, while `border-soft` is reserved for decorative rules and dividers.
 - Check text at 4.5:1, or 3:1 for large text. Check control boundaries and focus indicators at 3:1. Composite scrims and grid crossings with their background before measuring.
+
+### Local Liquid Glass alternative, 2026-12-15
+
+| Source | Conflict | Decision |
+|---|---|---|
+| Live main and Home v2 | The older draft uses a different hero set and eleven lab photographs | Use the live set of four hero and twelve lab photographs. Keep the approved phone opening crop of the same building |
+| Drawing-sheet plan and owner review | The earlier plan prescribes section marks and full-height motion | Use the reviewed Liquid Glass layout and short feedback motion across the public pages. The phone showcase glides in view with pause and reduced-motion support |

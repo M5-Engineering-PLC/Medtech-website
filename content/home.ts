@@ -7,18 +7,20 @@
     eabiodesign.org to check the 2026 application status.
 */
 
+import { bootcampRoom, externshipColleagues, externshipCourtyard, externshipLab, fellowsPark, stanfordBanner, worldMapGroup } from "./photos";
 import type { LabTile, Partner, Photo } from "./types";
 
 export const homeHero = {
   title: "We don't just imagine the future of African healthcare. We build it.",
   // Meeting 2026-12-12: the landing page carries less text. The full sentence moves to About.
   standfirst: "Training, mentorship and a hands-on studio for East Africa's medtech innovators.",
-  portrait: { src: "/photos/hero-building-front.jpg", alt: "The MED TECH sign at the entrance to the MedTech Accelerator building" },
+  portrait: { src: "/photos/hero-building-front.jpg", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
   slides: [
-    { src: "/photos/lab/conference-crossed-arms.webp", alt: "MedTech innovators in conference lanyards in front of a Transforming African MedTech backdrop" },
-    { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
-    { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio" },
-    { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen" },
+    // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg), FRA_4851, 7I4A0365 and Medtech Article 3.
+    { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus", focus: "50% 40%" },
+    { src: "/photos/revamp/hero-fra4851.webp", alt: "Innovators celebrating in front of a Transforming African MedTech backdrop", whole: true },
+    { src: "/photos/revamp/hero-7i4a0365.webp", alt: "A speaker at a lectern beside an East Africa Biodesign banner" },
+    { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", whole: true },
   ] satisfies Photo[],
   primary: { label: "What we do", href: "/about#what-we-do" },
   secondary: { label: "Visit the studio", href: "/studio" },
@@ -31,7 +33,8 @@ export const fellowship = {
   body: [
     "Ten months of need-driven innovation with the Stanford Mussallem Center for Biodesign, the University of Global Health Equity and the University of Rwanda.",
   ],
-  image: { src: "/photos/lab/ceremony-stage.webp", alt: "Faculty, partners and a fellow on stage in front of an East Africa Biodesign banner" } satisfies Photo,
+  // Client, 2026-12-12: all fellows and no university officials. No Kigali photograph has been supplied.
+  image: fellowsPark satisfies Photo,
   /*
     Decision 2026-12-04 (M5): eabiodesign.org carries the application status
     and details. This site does not repeat them; its main action sends the
@@ -46,27 +49,32 @@ export const fellowship = {
 /*
   Home "inside the lab" mosaic, meeting 2026-12-12. Camera originals from the
   Drive folder "Images to use / More photos here" (7I4A*, FRA_*), exported to
-  WebP at 2400 px (landscape) or 1600 px (portrait). Captions name no people:
-  names wait for the client's approval (docs/VISUAL_REVAMP_PLAN.md, section 7).
+  WebP at 2400 px (landscape) or 1600 px (portrait).
 */
 export const labCopy = {
   eyebrow: "Inside the lab",
   title: "Where ideas get built",
 };
 
+/*
+  Post-meeting 2026-12-12 (M5): the mosaic shows different events, not only
+  the graduation and the studio, and carries no captions. 2026-12-14: the small
+  old-site copies gave way to the client's photographs where one is larger, and
+  the fellows set left the mosaic (it is shown together on About).
+*/
 export const labTiles: LabTile[] = [
-  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", caption: "A cohort completes the fellowship", span: "big" },
-  { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", caption: "Closing ceremony", span: "tall" },
-  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio", caption: "Workshop benches" },
-  { src: "/photos/revamp/high-bench.webp", alt: "A high prototyping bench in the studio", caption: "Prototyping bench" },
-  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", caption: "Transforming African MedTech", span: "wide" },
-  { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", caption: "Faculty and partners", span: "wide" },
-  { src: "/photos/lab/ceremony-guest-print.webp", alt: "A fellow in a yellow print outfit at the ceremony", caption: "Fellows", span: "tall" },
-  { src: "/photos/revamp/coworking.webp", alt: "The co-working room with long timber tables and a screen", caption: "Co-working room" },
-  { src: "/photos/lab/ceremony-front-row.webp", alt: "Guests seated in the front row at the ceremony", caption: "The front row" },
-  { src: "/photos/revamp/workstations.webp", alt: "Design workstations in the studio", caption: "Design workstations", span: "wide" },
-  // 2026-12-12 (M5): one more photograph fills the gap at the right of the last rows.
-  { src: "/photos/lab/ceremony-guest-pinstripe.webp", alt: "A guest in a dark blue suit seated at the ceremony", caption: "Guests", span: "tall" },
+  { src: "/photos/lab/cohort-certificates.webp", alt: "Fellows holding their certificates with faculty behind them", span: "big" },
+  { ...externshipCourtyard, span: "tall" },
+  externshipLab,
+  bootcampRoom,
+  { src: "/photos/lab/conference-team.webp", alt: "A group in conference lanyards in front of a Transforming African MedTech backdrop", span: "wide" },
+  { ...worldMapGroup, span: "wide" },
+  { src: "/photos/lab/ceremony-guest-smile.webp", alt: "A fellow in a red dress smiles from the front row, holding an East Africa Biodesign folder", span: "tall" },
+  stanfordBanner,
+  externshipColleagues,
+  { src: "/newsletter/otieno-graduates.webp", alt: "Faculty and colleagues on a campus lawn after the Stanford GFIT programme" },
+  { src: "/photos/revamp/workshop-benches.webp", alt: "Workshop benches with tools in the studio" },
+  { src: "/photos/lab/ceremony-podium.webp", alt: "Faculty and partners on stage beside a podium", span: "wide" },
 ];
 
 export const partnersCopy = {

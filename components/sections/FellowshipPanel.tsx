@@ -21,12 +21,12 @@ export type FellowshipPanelProps = {
 
 export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: FellowshipPanelProps) {
   return (
-    <div className="fellowship-card container-card grid overflow-hidden md:grid-cols-[1.05fr_1fr]">
-      <div className="registration relative min-h-72 overflow-hidden md:min-h-full">
+    <div className="fellowship-card inner-fellowship">
+      <div className="inner-fellowship-photo">
         <PhotoFrame photo={image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 h-full w-full" label="EAB" />
       </div>
-      <div className="flex flex-col justify-center gap-5 p-7 md:p-12 lg:p-14">
-        <p className="kicker">{eyebrow}</p>
+      <div className="inner-fellowship-copy">
+        <p className="inner-kicker">{eyebrow}</p>
         <h2 className="text-head text-fg">{title}</h2>
         {body.map((paragraph) => (
           <p key={paragraph} className="leading-relaxed text-fg-muted">
@@ -34,12 +34,12 @@ export function FellowshipPanel({ eyebrow, title, body, image, apply, site }: Fe
           </p>
         ))}
         {/* 2026-12-12 (M5): the enquiry is a bordered button, stacked under the main one at the same width. */}
-        <div className="mt-3 grid w-full gap-3 sm:w-fit">
-          <a href={apply.href} target="_blank" rel="noreferrer" className="button button-green justify-center text-center">
+        <div className="liquid-actions">
+          <a href={apply.href} target="_blank" rel="noreferrer" className="liquid-pill">
             {apply.label}
             <span className="sr-only"> (opens eabiodesign.org in a new tab)</span>
           </a>
-          <Link href={site.href} className="button button-outline justify-center text-center">
+          <Link href={site.href} className="story-link">
             {site.label}
           </Link>
         </div>

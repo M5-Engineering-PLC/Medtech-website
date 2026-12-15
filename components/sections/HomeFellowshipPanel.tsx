@@ -24,7 +24,6 @@ export function HomeFellowshipPanel({ title, body, image, applyHref, applyLabel,
           <Link className="story-link" href={siteHref}>{siteLabel}</Link>
         </div>
       </div>
-      {/* SHOWCASE SLOT: fellowship */}
       <div className="story-photo" data-enter>
         <PhotoFrame photo={image} sizes="(max-width: 900px) 100vw, 50vw" />
       </div>
