@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeToggle } from "./ThemeToggle";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -81,6 +83,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
               </ul>
             </nav>
 
+            <ThemeToggle label={copy.theme} />
             <Link href={cta.href} className="liquid-pill nav-visit">{cta.label}</Link>
             <NavPanel items={items} cta={cta} copy={copy} currentFor={currentFor} />
           </div>

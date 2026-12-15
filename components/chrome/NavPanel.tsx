@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeToggle } from "./ThemeToggle";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/types";
@@ -8,12 +10,13 @@ import { MenuIcon } from "./MenuIcon";
 type Props = {
   items: NavItem[];
   cta: NavItem;
-  copy: Record<"label" | "openMenu" | "closeMenu" | "menu" | "search" | "empty", string>;
+  copy: Record<"theme" | "label" | "openMenu" | "closeMenu" | "menu" | "search" | "empty", string>;
   currentFor: (href: string) => "page" | "true" | undefined;
 };
 
 export function NavPanel({ items, cta, copy, currentFor }: Props) {
   const sheet = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
@@ -30,6 +33,7 @@ export function NavPanel({ items, cta, copy, currentFor }: Props) {
     setQuery("");
     sheet.current?.showModal();
     if (withSearch) requestAnimationFrame(() => search.current?.focus());
+    else closeButton.current?.focus();
   }
 
   return (
@@ -47,7 +51,8 @@ export function NavPanel({ items, cta, copy, currentFor }: Props) {
         <div className="sheet-body">
           <div className="menu-heading">
             <strong>{searching ? copy.search : copy.menu}</strong>
-            <button type="button" aria-label={copy.closeMenu} onClick={() => sheet.current?.close()}><MenuIcon open /></button>
+            <ThemeToggle label={copy.theme} />
+            <button ref={closeButton} type="button" aria-label={copy.closeMenu} onClick={() => sheet.current?.close()}><MenuIcon open /></button>
           </div>
           {searching && <input ref={search} type="search" aria-label={copy.search} value={query}
             onChange={(event) => setQuery(event.target.value)} />}

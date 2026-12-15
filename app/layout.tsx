@@ -24,6 +24,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-KE" className={display.variable} data-theme={design.mode} data-motion={design.motion} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const theme = localStorage.getItem("medtech-theme");
+            if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+          } catch {}
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

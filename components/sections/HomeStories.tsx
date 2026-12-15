@@ -1,14 +1,14 @@
 import { PartnerStrip } from "./PartnerStrip";
 import { StoryHeading } from "@/components/sections/StoryHeading";
 import Link from "next/link";
-import type { NavItem, Partner, Photo, ServiceCard } from "@/content/types";
+import type { NavItem, Partner, LabTile, ServiceCard } from "@/content/types";
 import { PhotoFrame } from "@/components/blocks/PhotoFrame";
 
-export function HomeStories({ heading, services, lab, photo, links }: {
+export function HomeStories({ heading, services, lab, tiles, links }: {
   heading: string;
   services: ServiceCard[];
   lab: { title: string; eyebrow: string };
-  photo?: Photo;
+  tiles: LabTile[];
   links: NavItem[];
 }) {
   return (
@@ -36,9 +36,15 @@ export function HomeStories({ heading, services, lab, photo, links }: {
           </div>
         </div>
         {/* SHOWCASE SLOT: lab */}
-        <div className="story-photo" data-enter>
-          <PhotoFrame photo={photo} sizes="90vw" />
-        </div>
+        <ul className="lab-grid">
+          {tiles.map((tile, index) => (
+            <li key={tile.src} data-span={tile.span}>
+              <PhotoFrame photo={tile} sizes={tile.span === "big" || tile.span === "wide"
+                ? "(max-width: 40rem) 90vw, 45vw"
+                : index === 8 ? "(max-width: 40rem) 90vw, 23vw" : "(max-width: 40rem) 45vw, 23vw"} />
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

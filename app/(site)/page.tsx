@@ -20,7 +20,7 @@ export default function HomePage() {
       <StoryMotion />
       <HomeHero {...homeHero} slideCopy={heroSlidesCopy} />
       <HomeStories heading={whatWeDo.eyebrow} services={services} lab={labCopy}
-        photo={available(labTiles[3])} links={nav.filter(({ href }) => href === "/studio" || href === "/media")} />
+        tiles={labTiles.filter((tile) => available(tile))} links={nav.filter(({ href }) => href === "/studio" || href === "/media")} />
       <HomeFellowshipPanel {...fellowship} image={available(fellowship.image)} />
       <HomePartners title={partnersCopy.eyebrow} partners={partnerList} />
     </HomeFlow>

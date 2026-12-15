@@ -153,6 +153,7 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-12 | Studio layout | Photographs in a gallery above a text-only facility index | M5: each facility sits beside its matching photograph, as the final document assigns them (Launchpad, co-working, and the workshop benches as interim Woodworking); the five without one show a styled brand panel. The remaining photographs follow the list |
 | 2026-12-12 | Media events | Events were a photo gallery | M5: events are cards with a short description, linking to the social post. LinkedIn refuses automated reading, so post addresses are entered by hand (meeting item 23) |
 | 2026-12-12 | Fellows and How to Apply | The final document asks for a Meet the Fellows strip and an always-present How to Apply block with window dates on an East Africa Biodesign page (C3, open) | M5 decided: the four Class of 2025 Kenya-based fellows show on About with the portraits the old EAB page showed; M5 ruled that the consent given for the old site carries over. How to Apply stays off. Both are on the client review list, `docs/MEETING_2026-12-12.md` |
+| 2026-12-15 | Home lab photos | The live comparison shows 12 images. The owner requested the 11 tiles in this branch | Home v2 uses all 11 records in `content/home.ts`. No additional live images were imported |
 
 ## 10. Design system v2
 

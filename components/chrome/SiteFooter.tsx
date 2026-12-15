@@ -6,6 +6,7 @@
   its own footer colour roles so every line clears 4.5:1 on its ground.
 */
 
+import { ReviewPalette } from "./ReviewPalette";
 import Link from "next/link";
 
 import type { SocialId } from "@/content/site";
@@ -97,6 +98,7 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
         <p className="flex items-center gap-2.5 border-t border-footer-rule py-5 text-fine text-footer-fg-muted">
           © {new Date().getFullYear()} {longName}, {institution}.
         </p>
+        <ReviewPalette />
       </div>
     </footer>
   );

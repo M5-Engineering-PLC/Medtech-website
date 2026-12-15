@@ -1,6 +1,7 @@
 export const navCopy = {
   label: "Main",
   home: "MedTech home",
+  theme: "Switch between light and dark mode",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   menu: "Menu",

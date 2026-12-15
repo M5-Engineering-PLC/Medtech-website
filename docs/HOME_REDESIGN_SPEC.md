@@ -163,3 +163,27 @@ Open questions
   new section on this page?
 - Before publication, confirm photo consent and partner permissions,
   including the replacement artwork noted in the content record.
+
+### Home v2
+
+2026-12-15, local review
+
+- The owner found the hero controls too large. The dots rest in a slim
+  capsule. Desktop hover and keyboard focus enlarge them and preview the
+  photo. Each phone target still measures 44 by 44 px.
+- The owner wanted the headline higher, as in Check 1. Extra space above
+  the actions lifts it on phones, tablets and desktops. The standfirst
+  stays out.
+- The owner rejected the single lab photo and the four strips. All 11
+  photos in the branch now fill a four-column grid with portrait and wide
+  frames. Phones pair portraits with smaller scenes between full-width
+  photos. The grid is visible immediately. Hover zooms a photo to 1.03
+  inside its frame unless the visitor prefers reduced motion.
+- The owner requested light and dark controls. The desktop island and phone
+  menu now offer the same sun and moon button. The system sets the default.
+  A head script restores the saved choice before paint.
+- The second control previews the Liquid sample palettes in the footer.
+  Remove Lab green, Clinic teal and Ink and green controls before launch.
+- The owner requested a comparison. The local comparison page pairs live
+  main and Home v2 at 1440 and 390 px in both themes. The live captures
+  use reduced motion to show the complete grid.
