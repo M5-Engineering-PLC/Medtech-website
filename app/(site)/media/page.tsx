@@ -7,19 +7,23 @@ import { LinkedInPosts } from "@/components/sections/LinkedInPosts";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { events, mediaCopy, mediaGroups } from "@/content/media";
 import { posts } from "@/content/newsletter";
+import { searchDescriptions, sharePhotos } from "@/content/seo";
 import { galleryCopy, railCopy } from "@/content/ui";
 import { publicPosts } from "@/lib/admin/publicPosts";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs } from "@/lib/structured-data";
 
-export const metadata = pageMetadata({ title: mediaCopy.title, description: mediaCopy.description, path: "/media" });
+export const metadata = pageMetadata({ title: mediaCopy.title, description: searchDescriptions.media, path: "/media", image: sharePhotos.media });
 
 export default async function MediaPage() {
   const linkedIn = await publicPosts();
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: mediaCopy.title, path: "/media" }])} />
       <PageHero eyebrow={mediaCopy.eyebrow} title={mediaCopy.title} standfirst={mediaCopy.description} />
       <Section id="newsletters" title={mediaCopy.stories}>
         <NewsletterGrid items={posts.map(withPhoto)} labels={railCopy} />

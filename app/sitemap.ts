@@ -1,10 +1,28 @@
 import type { MetadataRoute } from "next";
 
 import { posts } from "@/content/newsletter";
-import { siteUrl } from "@/lib/seo";
+import { sharePhotos } from "@/content/seo";
+import type { Photo } from "@/content/types";
+import { absolute, shareImage, siteUrl } from "@/lib/seo";
 
-const routes = ["/", "/about", "/studio", "/media", "/contact", ...posts.map((post) => `/media/${post.id}`)];
+// No last-modified date: the site keeps no edit dates, and a made-up one would mislead crawlers.
+const pages: { route: string; image?: Photo }[] = [
+  { route: "/", image: sharePhotos.home },
+  { route: "/about", image: sharePhotos.about },
+  { route: "/studio", image: sharePhotos.studio },
+  { route: "/media", image: sharePhotos.media },
+  { route: "/contact", image: sharePhotos.contact },
+  ...posts.map((post) => ({ route: `/media/${post.id}`, image: post.image })),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({ url: new URL(route, siteUrl).toString(), changeFrequency: "monthly", priority: route === "/" ? 1 : 0.7 }));
+  return pages.map(({ route, image }) => {
+    const card = shareImage(image);
+    return {
+      url: new URL(route, siteUrl).toString(),
+      changeFrequency: "monthly",
+      priority: route === "/" ? 1 : 0.7,
+      ...(card ? { images: [absolute(card.url)] } : {}),
+    };
+  });
 }

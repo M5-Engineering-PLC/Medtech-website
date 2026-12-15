@@ -10,18 +10,22 @@ import { Section } from "@/components/sections/Section";
 import { ServiceCards } from "@/components/sections/ServiceCards";
 import { TeamGrid } from "@/components/sections/TeamGrid";
 import { ValuesWheel } from "@/components/sections/ValuesWheel";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { aboutHero, fellows, fellowsCopy, fellowshipDetail, leadership, leadershipCopy, mission, services, values, valuesCopy, vision, whatWeDo } from "@/content/about";
 import { fellowship } from "@/content/home";
 import { fellowsSet } from "@/content/photos";
+import { sharePhotos } from "@/content/seo";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs } from "@/lib/structured-data";
 
-export const metadata: Metadata = pageMetadata({ title: "About Us", description: aboutHero.standfirst, path: "/about" });
+export const metadata: Metadata = pageMetadata({ title: "About Us", description: aboutHero.standfirst, path: "/about", image: sharePhotos.about });
 
 export default function AboutPage() {
   const people = leadership.map((person) => ({ ...person, portrait: available(person.portrait) }));
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "About Us", path: "/about" }])} />
       <PageHero {...aboutHero} image={available(aboutHero.image)} />
 
       <Section>

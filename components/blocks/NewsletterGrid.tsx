@@ -27,12 +27,12 @@ export function NewsletterGrid({ items, labels }: { items: NewsletterPost[]; lab
           </div>
           <div className="flex flex-1 flex-col gap-2 p-5 md:p-6">
             {post.date ? <p className="meta">{post.date}</p> : null}
-            <h2 className="text-lead font-bold leading-snug text-fg">{post.title}</h2>
+            <h3 className="text-lead font-bold leading-snug text-fg">{post.title}</h3>
             <p className="text-fg-muted">{post.summary}</p>
             {post.href ? (
               <div className="mt-auto border-t border-border-soft pt-4">
                 <Link href={post.href} className="stretch link-arrow">
-                  Read more
+                  Read more<span className="sr-only">: {post.title}</span>
                 </Link>
               </div>
             ) : null}

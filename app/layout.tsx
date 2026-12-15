@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { design } from "@/content/design";
+import { sharePhotos } from "@/content/seo";
 import { defaultDescription, pageMetadata, siteName, siteTitle, siteUrl } from "@/lib/seo";
 
 import "./globals.css";
@@ -9,7 +10,10 @@ import "./globals.css";
 // Revamp config `font: "jakarta"`: Plus Jakarta Sans, variable, for display and reading alike.
 const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 
-const homeShare = pageMetadata({ description: defaultDescription, path: "/" });
+const homeShare = pageMetadata({ description: defaultDescription, path: "/", image: sharePhotos.home });
+
+/* Search Console ownership check, set in Vercel once the domain moves. Not a secret. */
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -17,6 +21,7 @@ export const metadata: Metadata = {
   description: defaultDescription,
   applicationName: siteName,
   formatDetection: { telephone: false },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   openGraph: homeShare.openGraph,
   twitter: homeShare.twitter,
 };
