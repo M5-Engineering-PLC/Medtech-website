@@ -13,7 +13,7 @@ test("the canonical address is the real domain, never the .vercel.app one", () =
 });
 
 test("the sitemap lists every newsletter post and robots points at it", () => {
-  assert.match(read("app/sitemap.ts"), /posts\.map\(\(post\) => `\/media\/\$\{post\.id\}`\)/);
+  assert.match(read("app/sitemap.ts"), /posts\.map\(\(post\) => \(\{ route: `\/media\/\$\{post\.id\}`/);
   assert.match(read("app/robots.ts"), /new URL\("\/sitemap\.xml", siteUrl\)/);
 });
 

@@ -18,6 +18,7 @@ Vercel or in GitHub, never committed. Adapted from the CDIE checklist.
 |---|---|---|---|
 | Yes | `VERCEL_TOKEN` (GitHub Actions secret) | The Vercel deploy workflow: a preview per pull request, production on main. Make it at vercel.com/account/tokens, scoped to the nenemwaniki's projects team | nenemwaniki |
 | Yes | `NEXT_PUBLIC_SITE_URL` | Canonical links, share cards, robots, sitemap | Deployer |
+| No | `GOOGLE_SITE_VERIFICATION` | Google Search Console ownership check. Not a secret; paste the content of the HTML tag Search Console gives | Owner of the Search Console property |
 | Yes | `ADMIN_PASSWORD` (at least 12 characters) | Sign-in on `/admin`. Without it nobody gets in | MedTech programme lead |
 | Yes | `ADMIN_SECRET` (at least 32 random characters) | Signs sessions and encrypts the saved keys. Changing it means pasting the keys again | Deployer |
 | Yes | A private Vercel Blob store connected to the project | Where the dashboard saves. Adds `BLOB_STORE_ID` by itself | Deployer |
