@@ -7,16 +7,20 @@ import { FacilityList } from "@/components/sections/FacilityList";
 import { PageHero } from "@/components/sections/PageHero";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { Section } from "@/components/sections/Section";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { sharePhotos } from "@/content/seo";
 import { facilities, facilityActionHref, studioHero, studioIntro, studioMeta, studioPhotos, studioVisit } from "@/content/studio";
 import { galleryCopy, railCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs } from "@/lib/structured-data";
 
-export const metadata: Metadata = pageMetadata({ title: "Launchpad Design Studio", description: studioMeta.description, path: "/studio" });
+export const metadata: Metadata = pageMetadata({ title: "Launchpad Design Studio", description: studioMeta.description, path: "/studio", image: sharePhotos.studio });
 
 export default function StudioPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Launchpad Design Studio", path: "/studio" }])} />
       <PageHero {...studioHero} />
       {/* 2026-12-12 (M5): facilities first, each with its photograph; the other photographs after. */}
       {/* 2026-12-12 (client review): the Launchpad description introduces the list; Launchpad is not an item in it. */}

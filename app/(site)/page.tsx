@@ -9,12 +9,13 @@ import { PartnerStrip } from "@/components/sections/PartnerStrip";
 import { Section } from "@/components/sections/Section";
 import { heroDesign } from "@/content/design";
 import { fellowship, homeHero, labCopy, labTiles, partners, partnersCopy } from "@/content/home";
+import { sharePhotos } from "@/content/seo";
 import { site } from "@/content/site";
 import { heroSlidesCopy } from "@/content/ui";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ description: homeHero.standfirst, path: "/" });
+export const metadata: Metadata = pageMetadata({ description: homeHero.standfirst, path: "/", image: sharePhotos.home });
 
 export default function HomePage() {
   const partnerList = partners.map((partner) => ({ ...partner, logo: available(partner.logo) }));
