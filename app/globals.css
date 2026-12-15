@@ -1040,24 +1040,24 @@
 
   /* Contact details panel. */
   .contact-panel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: var(--radius-xl);
-    color: var(--color-on-dark);
-    box-shadow: var(--shadow-3);
+    display: grid;
+    align-content: start;
+    gap: .75rem;
+    border-block: 1px solid var(--color-border-soft);
+    padding-block: 1rem;
+    color: var(--color-fg);
   }
 
-  .contact-panel .kicker {
-    color: var(--color-on-dark-muted);
+  .contact-panel .inner-kicker {
+    margin-bottom: 0;
   }
 
   .contact-row {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--color-border-soft);
   }
 
   .contact-row:last-child {
@@ -1069,7 +1069,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: var(--color-on-dark);
+    color: var(--color-fg);
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 0.3em;
@@ -1079,13 +1079,17 @@
   }
 
   .contact-link:hover {
-    color: var(--color-on-dark-muted);
+    color: var(--color-accent-strong);
     text-decoration-color: currentColor;
   }
 
-  .contact-panel :focus-visible {
-    outline-color: var(--color-on-dark);
-    box-shadow: none;
+  .contact-email {
+    display: block;
+    min-height: var(--spacing-hit);
+    align-content: center;
+    overflow-wrap: anywhere;
+    font-size: var(--text-fine);
+    font-weight: 700;
   }
 
   /* Wide column and narrow column; the narrow one stays in view on wide screens. */
@@ -2090,7 +2094,6 @@ body:has(.liquid-home) .review-palette {
 .rail[data-bleed] .rail-track { padding-inline: var(--spacing-gutter); }
 .rail-toggle { margin-top: .3rem; }
 .photo-row-head .eab-lockup { max-width: 16rem; }
-.contact-panel { border-radius: var(--radius-xl); }
 .contact-entry { padding-block: clamp(.85rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem); }
 .contact-entry h1 { margin-bottom: clamp(.85rem, 2vw, 1.5rem); }
 .facility-lead { margin-bottom: 1.25rem; }

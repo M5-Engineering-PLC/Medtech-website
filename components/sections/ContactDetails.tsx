@@ -10,7 +10,7 @@ type Details = {
 
 export function ContactDetails({ details }: { details: Details }) {
   return (
-    <aside className="contact-panel brand-panel flex flex-col gap-5 p-7 md:p-9">
+    <aside className="contact-panel">
       <div className="contact-row">
         <p className="inner-kicker">Visit</p>
         <a href={details.mapHref} target="_blank" rel="noreferrer" className="contact-link">
@@ -20,7 +20,7 @@ export function ContactDetails({ details }: { details: Details }) {
       </div>
       <div className="contact-row">
         <p className="inner-kicker">Email</p>
-        <a href={`mailto:${details.email}`} className="contact-link break-all text-lead font-semibold">
+        <a href={`mailto:${details.email}`} className="contact-link contact-email">
           {details.email}
         </a>
       </div>
@@ -34,7 +34,7 @@ export function ContactDetails({ details }: { details: Details }) {
       </div>
       <div className="contact-row">
         <p className="inner-kicker">Hours</p>
-        <p className="text-surface/85">{details.hours}</p>
+        <p>{details.hours}</p>
       </div>
     </aside>
   );

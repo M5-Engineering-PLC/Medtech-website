@@ -2,7 +2,7 @@ import type { Photo } from "./types";
 
 export const studioHero = {
   title: "Launchpad Design Studio",
-  standfirst: "Launchpad, our design studio at Kenyatta University, has sketching tools and workstations with computer-aided design software.",
+  standfirst: "Sketching tools and CAD workstations at Kenyatta University.",
 };
 
 export const studioMeta = {
