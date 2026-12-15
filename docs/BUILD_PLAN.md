@@ -226,9 +226,10 @@ choices apply to the refinement branch for team review.
 | Source | Conflict | Decision |
 |---|---|---|
 | Hero review | The previous treatment uses whole-frame fits and a page-wide transition | Fill the hero with the four approved photos. Keep the portrait building opening. Leave the heading and controls fixed while the loaded photo fades in |
+| Gallery motion | Home and Studio both had moving rows | Keep Home's desktop mosaic and phone swipe row. Studio has the single continuous photo loop |
 | Earlier navigation design | The bar narrows, drops the wordmark, then hides on scroll | Keep the header and mark visible. Let the shell contract through its spacing with a small scroll threshold |
 | Drawing-sheet design | The earlier plan allows blueprint grid backgrounds | Remove the grids from the refinement. Use a light white-to-grey-green gradient and existing dark-mode colours |
-| Approved Studio document and latest owner review | The document called for verbatim facility paragraphs and taglines | Use a short catalogue of the existing facility names, photos and actions. Keep the full source copy in the content record |
+| Approved Studio document and latest owner review | The document called for verbatim facility paragraphs and taglines | Use existing facility names and photos, with one line per facility and a shared booking action. The approved document retains the full source copy |
 | Previous Media layout | Newsletters, events, the social feed and galleries share moving rails | Use separate editorial layouts for newsletters and events. Let visitors advance the flagship photographs without starting a feed |
 | EAB handoff | Some EAB links open a new tab | Open the fellowship in the current tab. Show progress while MedTech is still visible and hand off to the external site immediately |
 | Contact and footer review | Contact leads with a separate introduction and the footer shows a text wordmark | Put the name and email fields directly under the heading. Show the existing MedTech mark in the footer |

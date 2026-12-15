@@ -29,7 +29,7 @@ export function HomeStories({ heading, services, lab, tiles, railLabels }: {
         <div className="lab-heading">
           <h2 className="story-heading">{lab.title}</h2>
         </div>
-        <Rail mosaic label={lab.title} labels={railLabels} items={tiles.map((tile) => ({
+        <Rail mosaic glide={false} label={lab.title} labels={railLabels} items={tiles.map((tile) => ({
           key: tile.src,
           span: tile.span,
           node: <PhotoFrame photo={tile} sizes={tile.span === "big" || tile.span === "wide"

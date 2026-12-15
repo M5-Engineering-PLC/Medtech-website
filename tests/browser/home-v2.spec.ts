@@ -23,18 +23,16 @@ test("the lab shows all twelve live-site photographs without a scroll reveal", a
   for (const photo of await photos.all()) await expect(photo).toBeVisible();
 });
 
-test("the mobile photo rail glides, can pause, and can still be swiped", async ({ page }) => {
+test("the mobile lab photographs keep a manual swipe row", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const track = page.locator("#lab .rail-track");
   await track.scrollIntoViewIfNeeded();
   const offset = () => track.evaluate((element) => element.scrollLeft);
-  await expect.poll(offset).toBeGreaterThan(8);
-  await page.getByRole("button", { name: "Pause this row" }).click();
-  await expect(page.getByRole("button", { name: "Play this row" })).toBeVisible();
-  const pausedAt = await offset();
+  await expect(page.getByRole("button", { name: "Pause this row" })).toHaveCount(0);
+  expect(await offset()).toBe(0);
   await track.evaluate((element) => element.scrollBy({ left: element.clientWidth }));
-  await expect.poll(offset).toBeGreaterThan(pausedAt + 6);
+  await expect.poll(offset).toBeGreaterThan(8);
   const partners = page.locator(".home-partners .partner-grid");
   await expect(partners.getByRole("listitem")).toHaveCount(5);
   expect(await partners.evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(390);

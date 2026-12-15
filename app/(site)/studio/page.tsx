@@ -19,12 +19,12 @@ export default function StudioPage() {
     <>
       <JsonLd data={breadcrumbs([{ name: studioHero.title, path: "/studio" }])} />
       <StudioHeading {...studioHero} />
+      <FacilityList items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
       <StudioPhotos
         photos={studioPhotos.flatMap((photo) => available(photo) ?? [])}
         details={studioDetails.flatMap((photo) => available(photo) ?? [])}
         copy={galleryCopy.lightbox}
       />
-      <FacilityList items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
     </>
   );
 }
