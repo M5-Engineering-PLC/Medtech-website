@@ -19,7 +19,7 @@ test("the sitemap lists every newsletter post and robots points at it", () => {
 
 test("old facility and team pages redirect", () => {
   const redirects = read("lib/legacy-redirects.ts");
-  for (const old of ["/3d-printing", "/cnc-machining", "/co-working-space", "/electrical-electronics", "/metalworking", "/design", "/our-team", "/faqs", "/blog"]) {
+  for (const old of ["/3d-printing", "/cnc-machining", "/co-working-space", "/electrical-electronics", "/metalworking", "/design", "/our-team", "/faqs", "/blog", "/home-2"]) {
     assert.ok(redirects.includes(`source: "${old}"`), old);
   }
   // Every facility anchor used by a redirect exists on the studio page.

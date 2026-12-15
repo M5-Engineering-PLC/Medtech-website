@@ -29,6 +29,7 @@ export const legacyRedirects: Redirect[] = [
   { source: "/design", destination: "/studio", permanent: true },
   { source: "/our-team", destination: "/about", permanent: true },
   { source: "/faqs", destination: "/contact", permanent: true },
+  { source: "/home-2", destination: "/", permanent: true },
   { source: "/blog", destination: "/media", permanent: true },
   { source: "/feed", destination: "/media", permanent: true },
   { source: "/east-africa-biodesignq", destination: "https://eabiodesign.org/", permanent: false },
