@@ -1,46 +1,43 @@
-// Events as cards: photograph, date and source, title, a short description and a link to the post where there is one.
-
 import Image from "next/image";
 import Link from "next/link";
 
-import { Rail, type RailLabels } from "@/components/blocks/Rail";
+import type { EventCard, Photo } from "@/content/types";
 
-import type { EventCard } from "@/content/types";
+type MediaEvent = Omit<EventCard, "image"> & { image?: Photo };
 
-export function EventCards({ items, labels }: { items: EventCard[]; labels: RailLabels }) {
-  if (items.length === 0) return null;
+export function EventCards({ items }: { items: MediaEvent[] }) {
   return (
-    <Rail
-      labels={labels}
-      items={items.map((event) => {
+    <ul className="media-event-list">
+      {items.map((event) => {
         const external = event.href?.startsWith("http");
-        return { key: event.id, node: (
-          <article className="card-hit group flex flex-col overflow-hidden rounded-lg border border-border-soft bg-bg-raised shadow-1 h-full w-full">
-            <div className="rail-photo relative aspect-[4/3] overflow-hidden bg-accent-quiet">
-              <Image src={event.image.src} alt={event.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
-            </div>
-            <div className="flex flex-1 flex-col gap-2 p-5 md:p-6">
-              {event.date || event.source ? <p className="meta">{[event.date, event.source].filter(Boolean).join(" · ")}</p> : null}
-              <h3 className="text-lead font-bold leading-snug text-fg">{event.title}</h3>
-              <p className="text-fg-muted">{event.summary}</p>
-              {event.href ? (
-                <div className="mt-auto border-t border-border-soft pt-4">
-                  {external ? (
-                    <a href={event.href} target="_blank" rel="noreferrer" className="stretch link-arrow">
-                      Read more
-                      <span className="sr-only"> about {event.title} on {event.source} (opens in a new tab)</span>
+        return (
+          <li key={event.id}>
+            <article className="media-event">
+              {event.image && (
+                <div className="media-event-photo">
+                  <Image src={event.image.src} alt={event.image.alt} fill sizes="(min-width: 80rem) 20rem, (min-width: 40rem) 32vw, 100vw" />
+                </div>
+              )}
+              <div className="media-event-copy">
+                {event.date && <p className="media-story-date">{event.date}</p>}
+                <h3>{event.title}</h3>
+                <p>{event.summary}</p>
+                {event.href && (
+                  external ? (
+                    <a href={event.href} target="_blank" rel="noreferrer" className="media-event-link">
+                      Read more<span className="sr-only"> about {event.title}{event.source && ` on ${event.source}`} (opens in a new tab)</span>
                     </a>
                   ) : (
-                    <Link href={event.href} className="stretch link-arrow">
-                      Read the story
+                    <Link href={event.href} className="media-event-link">
+                      Read the story<span className="sr-only"> about {event.title}</span>
                     </Link>
-                  )}
-                </div>
-              ) : null}
-            </div>
-          </article>
-        ) };
+                  )
+                )}
+              </div>
+            </article>
+          </li>
+        );
       })}
-    />
+    </ul>
   );
 }

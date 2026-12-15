@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 
-import { Rail, type RailLabels } from "@/components/blocks/Rail";
 import type { PublicPost } from "@/lib/admin/posts";
 
 import { Section } from "./Section";
@@ -38,11 +37,13 @@ export function PostView({ post }: { post: PublicPost }) {
   );
 }
 
-export function LinkedInPosts({ posts, labels }: { posts: PublicPost[]; labels: RailLabels }) {
+export function LinkedInPosts({ posts }: { posts: PublicPost[] }) {
   if (posts.length === 0) return null;
   return (
     <Section id="linkedin" title="From LinkedIn">
-      <Rail glide={false} labels={labels} items={posts.map((post) => ({ key: post.id, node: <div className="w-full min-w-0"><PostView post={post} /></div> }))} />
+      <ul className="media-social-list">
+        {posts.map((post) => <li key={post.id}><PostView post={post} /></li>)}
+      </ul>
     </Section>
   );
 }

@@ -10,7 +10,6 @@ export const mediaCopy = {
   /* 2026-12-12 (M5): the Newsletters page merged into Media. */
   stories: "Newsletters",
   events: "Events",
-  eventsStandfirst: "The latest from the MedTech LinkedIn page.",
   back: "All newsletters",
 };
 
@@ -18,11 +17,9 @@ function photographs(folder: string, entries: [string, string][]): Photo[] {
   return entries.map(([file, alt]) => ({ src: `/photos/${folder}/${file}.webp`, alt }));
 }
 
-/* `layout` (M5, 2026-12-14): `strip` runs edge to edge; `cover` stacks each photograph over the last. */
-export const mediaGroups = [
-  {
+export const mediaGroups = {
+  studio: {
     title: "Studio",
-    layout: "strip" as const,
     photos: photographs("revamp", [
       ["building", "A stone building under a blue sky"],
       ["sign", "Blue MED TECH letters on a stone wall"],
@@ -37,18 +34,16 @@ export const mediaGroups = [
       ["coworking-lounge", "Sofas and round tables beside a sink"],
     ]),
   },
-  {
+  fellowship: {
     title: "East Africa Biodesign Fellowship",
     lockup: "FELLOWSHIP",
-    layout: "cover" as const,
     photos: [fellowsPark, ...fellowsSet, externshipLab, externshipCourtyard, externshipColleagues],
   },
-  {
+  visits: {
     title: "Events and visits",
-    layout: "strip" as const,
     photos: [conferenceLawn, stanfordBanner, worldMapGroup, gardenGroup, meetingDiscussion, bootcampRoom],
   },
-];
+};
 
 /*
   Events as cards. M5, 2026-12-14: the last ten posts and reposts on the MedTech LinkedIn page, collected by hand that day
