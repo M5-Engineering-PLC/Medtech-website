@@ -1,60 +1,89 @@
-// Home hero. Photograph and copy never overlap, so no face is covered. The first photograph is rendered on the server with priority; the others join a slow slider once the page is idle.
-/*
-  Work order 2026-12-04: "We require this hero section to load much faster."
-  Design pass 2026-12-08: the photograph runs under the floating island nav,
-  framed by registration marks with a blueprint grid in the shaded band. The
-  second action is a hairline outline so the first one leads. On narrow
-  phones both actions share one row inside the first screen.
-  Visual revamp 2026-12-10: bleed photograph with slow parallax, copy on a
-  dark glass panel (content/design.ts).
-  Drive resources 2026-12-10: the hero becomes a slider. HeroSlides keeps the
-  first paint to one photograph (see the note there).
-*/
+"use client";
 
+import { focalStyle } from "@/components/blocks/focal";
+import { StoryHeading } from "@/components/sections/StoryHeading";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
+import type { NavItem, Photo } from "@/content/types";
 
-import type { Photo } from "@/content/types";
-import { PhotoFrame } from "@/components/blocks/PhotoFrame";
-import type { heroSlidesCopy } from "@/content/ui";
+const portraitQuery = "(max-width: 50rem), (orientation: portrait)";
+function subscribe(update: () => void) {
+  const query = matchMedia(portraitQuery);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
 
-import { HeroSlides } from "./HeroSlides";
-
-export type HomeHeroProps = {
+type Props = {
   title: string;
-  standfirst: string;
-  /** The first photograph paints first; the rest join the slider. */
   slides: Photo[];
-  primary: { label: string; href: string };
-  secondary: { label: string; href: string };
-  place?: string;
-  slideCopy: typeof heroSlidesCopy;
-  /** Revamp config `heroGlass`: the copy sits on a dark glass panel. */
-  glass?: boolean;
-  /** Revamp config `parallax`: the photograph drifts slower than the page (CSS, reduced-motion aware). */
-  parallax?: boolean;
+  portrait: Photo;
+  primary: NavItem;
+  secondary: NavItem;
+  slideCopy: { controls: string; dot: string; countSeparator: string };
 };
 
-export function HomeHero({ title, standfirst, slides, primary, secondary, place, slideCopy, glass = false, parallax = false }: HomeHeroProps) {
+export function HomeHero({ title, slides, portrait, primary, secondary, slideCopy }: Props) {
+  const narrow = useSyncExternalStore(subscribe, () => matchMedia(portraitQuery).matches, () => false);
+  const [selected, select] = useState(0);
+  const [peek, preview] = useState<number | null>(null);
+  const image = useRef<HTMLImageElement>(null);
+  const transition = useRef<ViewTransition | null>(null);
+  const active = selected;
+  const photo = slides[active];
+  const mobile = getImageProps({ ...portrait, fill: true, sizes: "min(150svh, 1600px)" }).props;
+
+  function choose(index: number) {
+    if (index === active) return;
+    if (narrow || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      select(index);
+      return;
+    }
+    document.documentElement.setAttribute("data-switching", "");
+    transition.current?.skipTransition();
+    const next = document.startViewTransition(async () => {
+      flushSync(() => select(index));
+      await image.current?.decode().catch(() => undefined);
+    });
+    transition.current = next;
+    const clear = () => {
+      if (transition.current !== next) return;
+      transition.current = null;
+      document.documentElement.removeAttribute("data-switching");
+    };
+    void next.finished.then(clear, clear);
+  }
+
   return (
-    <section className={`home-hero pull-under-nav registration hero-frame relative isolate overflow-hidden bg-green-deep text-surface ${parallax ? "hero-parallax" : ""}`}>
-      <HeroSlides
-        first={<PhotoFrame photo={slides[0]} sizes="(min-width: 64rem) 75vw, (max-width: 40rem) 130vw, 100vw" priority className="absolute inset-0 h-full w-full" />}
-        rest={slides.slice(1)}
-        copy={slideCopy}
-      />
-      <div className="shell home-hero-content flex flex-col justify-end md:justify-center">
-        <div className={glass ? "hero-glass glass-dark" : undefined}>
-          {place ? <p className="kicker mb-4 text-green-wash!">{place}</p> : null}
-          <h1>{title}</h1>
-          <p className="hero-lead leading-relaxed text-on-dark">{standfirst}</p>
-          <div className="hero-actions flex flex-wrap">
-            <Link href={primary.href} className="button button-green">
-              {primary.label}
-            </Link>
-            <Link href={secondary.href} className="button button-line-light">
-              {secondary.label}
-            </Link>
+    <section className="liquid-hero pull-under-nav" data-story>
+      <picture className="hero-photo" data-whole={photo.whole || undefined} style={focalStyle(photo)}>
+        {active === 0 && <source media={portraitQuery} srcSet={mobile.srcSet} sizes={mobile.sizes} />}
+        <Image ref={image} src={photo.src} alt={photo.alt} fill sizes="100vw" loading="eager" fetchPriority={active === 0 ? "high" : "auto"} />
+      </picture>
+      <div className="hero-foreground">
+        <div className="liquid-hero-content">
+          <StoryHeading title={title} hero />
+          <div className="liquid-actions" data-enter>
+            {[primary, secondary].map((item) => (
+              <Link className="liquid-pill" key={item.href} href={item.href}>
+                {item.label}<span aria-hidden="true">&rarr;</span>
+              </Link>
+            ))}
           </div>
+        </div>
+        <div role="group" aria-label={slideCopy.controls} className="photo-hub">
+          {slides.map((option, index) => (
+            <button key={option.src} type="button" aria-current={index === active || undefined}
+              aria-label={`${slideCopy.dot}${index + 1}${slideCopy.countSeparator}${slides.length}`}
+              onClick={() => choose(index)}
+              onPointerEnter={() => !narrow && matchMedia("(hover: hover)").matches && preview(index)}
+              onPointerLeave={() => preview(null)}
+              onFocus={(event) => !narrow && event.target.matches(":focus-visible") && preview(index)}
+              onBlur={() => preview(null)}>
+              {peek === index && !narrow && <Image className="photo-preview" loading="eager" onLoad={(event) => { event.currentTarget.dataset.ready = ""; }} src={option.src} alt="" width={200} height={125} sizes="200px" />}
+            </button>
+          ))}
         </div>
       </div>
     </section>

@@ -1,11 +1,6 @@
 // Home page copy. Text retyped from the old medtech.co.ke home page, 2026-12-04.
 /*
   Work order 2026-12-04, Main Page:
-  - The hero loads one photograph, server-rendered, with priority. No slider.
-    Superseded 2026-12-10 by the Drive "Hero page" folder, which suggests a
-    slider: the first photograph still loads alone and with priority; the
-    others join after the page is idle. Conflict recorded in BUILD_PLAN.md.
-  - The Prototype, Train and Fellowship cards move to About Us ("What we do").
   - The About Us and Our Studio bands are removed from the home page.
   - The East Africa Biodesign Fellowship sits in its own container. The 2025
     call is closed and is never shown; the main button sends readers to
@@ -19,15 +14,7 @@ export const homeHero = {
   title: "We don't just imagine the future of African healthcare. We build it.",
   // Meeting 2026-12-12: the landing page carries less text. The full sentence moves to About.
   standfirst: "Training, mentorship and a hands-on studio for East Africa's medtech innovators.",
-  /*
-    Slider photographs, in order. The first one paints first. The second and
-    third come from the Drive "Hero page" folder (2026-12-10): _RSL5446.JPG
-    and "Medtech Article 3.jpg". Visual revamp 2026-12-10: "Medtech Article
-    3.jpg" is 2048 px wide, under the 2400 px hero minimum, so the co-working
-    room (_RSL5448) replaces it until the original arrives. The folder's group photo and Stanford collage
-    are 603 and 800 px wide, too small for a full-width hero, and two more
-    files are over the connector's 10 MB limit; see BUILD_PLAN.md.
-  */
+  portrait: { src: "/photos/hero-building-front.jpg", alt: "The MedTech Accelerator building on the Kenyatta University campus" },
   slides: [
     // M5, 2026-12-12: the hero uses only the Drive "Hero page" folder. _RSL5446 (building front, legacy-photos hero.jpg), FRA_4851, 7I4A0365 and Medtech Article 3.
     { src: "/photos/revamp/building.webp", alt: "The MedTech Accelerator building on the Kenyatta University campus", focus: "50% 40%" },
