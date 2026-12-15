@@ -34,15 +34,15 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
     <footer className="site-footer relative mt-(--band-y) overflow-hidden">
       <div aria-hidden="true" className="blueprint-grid grid-under-text absolute inset-0" />
       <div className="shell relative">
-        <div className="footer-top flex flex-col gap-4 border-b border-footer-rule py-7 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-footer-rule py-7 md:flex-row md:items-center md:justify-between">
           <p className="font-display text-sub font-bold tracking-tight">
             {wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span>
-            <span className="footer-brand-detail ml-3 text-fine font-medium text-footer-fg-muted">
+            <span className="ml-3 text-fine font-medium text-footer-fg-muted">
               {longName}, {institution}
             </span>
           </p>
           <nav aria-label="Footer">
-            <ul className="footer-pages flex flex-wrap gap-x-6 text-fine font-semibold">
+            <ul className="flex flex-wrap gap-x-6 text-fine font-semibold">
               {items.map((item) => (
                 <li key={item.href}>
                   <NavAnchor href={item.href} newTab={item.newTab} className="footer-link">
@@ -54,7 +54,7 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
           </nav>
         </div>
 
-        <div className="footer-details flex flex-col gap-4 py-4 text-fine md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-4 text-fine md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap items-center gap-x-5">
             <li>
               <a href={`mailto:${contact.email}`} className="footer-link break-all font-semibold">
@@ -62,17 +62,17 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
               </a>
             </li>
             {contact.phones.map((phone) => (
-              <li className="footer-optional" key={phone.href}>
+              <li key={phone.href}>
                 <a href={phone.href} className="footer-link tabular-nums">
                   {phone.label}
                 </a>
               </li>
             ))}
-            <li className="footer-optional flex min-h-hit items-center text-footer-fg-muted">
+            <li className="flex min-h-hit items-center text-footer-fg-muted">
               {/* 2026-12-12 (M5): plain hours, no open or closed state. */}
               {contact.hours}
             </li>
-            <li className="footer-optional">
+            <li>
               <a href={contact.mapHref} target="_blank" rel="noreferrer" className="footer-link">
                 {contact.location}
                 <span className="sr-only"> (opens in Google Maps in a new tab)</span>
@@ -90,7 +90,7 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
           </ul>
         </div>
 
-        <p className="footer-fineprint flex items-center gap-2.5 border-t border-footer-rule py-5 font-mono text-micro tracking-wide text-footer-fg-muted">
+        <p className="flex items-center gap-2.5 border-t border-footer-rule py-5 font-mono text-micro tracking-wide text-footer-fg-muted">
           <span aria-hidden="true" className="reg-mark" />
           © {new Date().getFullYear()} {longName}, {institution}.
         </p>

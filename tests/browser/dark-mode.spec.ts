@@ -107,12 +107,13 @@ for (const scheme of ["light", "dark"] as const) {
     expect(pageColors.scheme).toContain("dark");
     expect(pageColors.background).not.toBe("rgba(0, 0, 0, 0)");
 
-    await page.locator('.liquid-hero-content').evaluate(async (hero) => {
+    await page.locator('.home-hero-content').evaluate(async (hero) => {
       await hero.closest('section')?.querySelector('img')?.decode();
     });
     await expectTextContrast(page, [
       'header a[aria-label="MedTech home"]',
-      ".liquid-hero-content h1",
+      ".home-hero-content h1",
+      ".home-hero-content .hero-lead",
     ]);
 
     await page.goto("/studio");
