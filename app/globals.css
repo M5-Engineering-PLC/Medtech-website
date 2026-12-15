@@ -1734,7 +1734,8 @@
   --liquid-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 body:has(.site-nav) {
-  background: linear-gradient(165deg, light-dark(#fff, #101815), var(--liquid-ground) 42rem);
+  background-color: var(--liquid-ground);
+  background-image: linear-gradient(165deg, light-dark(#fff, #101815), transparent 42rem);
   color: var(--liquid-ink);
 }
 .site-nav[data-tone] .nav-island {
@@ -1836,7 +1837,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 }
 .home-hero-content { position: relative; padding-bottom: clamp(0rem, 8svh - 2rem, 4rem); }
 .home-hero-content .liquid-actions { margin-top: clamp(1.5rem, 9svh, 6rem); }
-.story-heading { text-wrap: balance; font-weight: 800; letter-spacing: -.048em; line-height: 1.065; }
+.story-heading { text-wrap: balance; font-weight: 800; letter-spacing: -.04em; line-height: 1.065; }
 .liquid-hero h1 { max-width: 12em; font-size: clamp(2.5rem, min(4.55vw, 7svh), 5.3rem); }
 .liquid-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
 .liquid-pill {
@@ -1978,7 +1979,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 @media (width < 40rem) {
   :root { --liquid-pad: 5vw; }
   .home-hero-content .liquid-actions { gap: 2vw; margin-top: clamp(1.4rem, 12svh - 2.5rem, 4rem); }
-  .home-hero-content .liquid-pill { padding-inline: 3.8vw; min-height: 3rem; font-size: clamp(.75rem, 3.55vw, .95rem); }
+  .home-hero-content .liquid-pill { padding-inline: 3.8vw; min-height: 3rem; font-size: clamp(.875rem, 3.55vw, .95rem); }
   .fellowship-story .story-photo { margin-inline: calc(-1 * var(--liquid-pad)); border-radius: 0; }
   .fellowship-story .liquid-pill { font-size: .87rem; }
   .home-partners .partner-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
