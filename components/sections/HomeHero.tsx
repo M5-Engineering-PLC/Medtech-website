@@ -41,10 +41,10 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
         const active = frame.active === index;
         const layer = active ? "active" : frame.previous === index ? "previous" : undefined;
         return (
-          <picture key={photo.src} className="hero-photo" data-layer={layer} data-fading={active && frame.active !== frame.previous || undefined} aria-hidden={!active} style={focalStyle(photo)}>
+          <picture key={photo.src} className="hero-photo" data-layer={layer} data-fading={active && frame.active !== frame.previous || undefined} style={focalStyle(photo)}>
             {index === 0 && <source media={portraitQuery} srcSet={mobile.srcSet} sizes={mobile.sizes} />}
             <Image
-              src={photo.src} alt={photo.alt} fill sizes="100vw" loading="eager"
+              src={photo.src} alt={active ? photo.alt : ""} fill sizes="100vw" loading="eager"
               fetchPriority={index === 0 ? "high" : "auto"}
               onLoad={() => {
                 ready.current.add(index);
