@@ -2685,8 +2685,9 @@ html[data-fellowship-pending]::after {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: .75rem 1rem;
-  --book-width: min(22vw, 14rem);
-  --book-gap: 1rem;
+  --book-width: min(11.7vw, 8.5rem);
+  --book-depth: calc(var(--book-width) * .325);
+  --book-gap: .5rem;
 }
 .book-track {
   grid-area: row;
@@ -2708,8 +2709,8 @@ html[data-fellowship-pending]::after {
   --r: var(--book-offset);
   --open: clamp(0, calc(1 - abs(var(--r))), 1);
   --smooth: calc((var(--r) + sin(3.14159 * var(--r)) / 3.14159) / 2);
-  --x: calc(var(--r) * (var(--book-width) + var(--book-gap)) + (var(--book-width) * -.9 + var(--book-gap) * 1.6) * var(--smooth));
-  --turn: calc(var(--open) * -90deg);
+  --x: calc(var(--r) * (var(--book-depth) + var(--book-gap)) + (var(--book-width) * .67 + var(--book-gap)) * var(--smooth));
+  --turn: calc((1 - var(--open)) * 90deg);
   --tilt: calc(var(--open) * -4.5deg);
   --lift: calc(var(--open) * .12 * var(--book-width));
   z-index: calc(100 - abs(var(--r)));
@@ -2718,9 +2719,9 @@ html[data-fellowship-pending]::after {
 .book-cuboid { position: absolute; inset: 0; transform-style: preserve-3d; }
 .book-cuboid * { pointer-events: none; }
 .book-spine, .book-cover { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
-.book-spine { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: .5rem; background: linear-gradient(90deg, var(--color-green-deep), var(--color-green)); color: var(--color-on-dark); writing-mode: vertical-rl; transform: rotateY(90deg) translateZ(calc(var(--book-width) / 2)); font: 600 .8rem/1.2 var(--font-display); text-align: center; }
+.book-spine { left: 50%; width: var(--book-depth); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: .35rem .2rem; background: linear-gradient(90deg, var(--color-green-deep), var(--color-green)); color: var(--color-on-dark); writing-mode: vertical-rl; transform: translateX(-50%) rotateY(-90deg) translateZ(calc(var(--book-width) / 2)); font: 600 .8rem/1.2 var(--font-display); text-align: center; white-space: nowrap; text-overflow: ellipsis; opacity: calc(1 - var(--open)); }
 .book-spine small { margin-top: .75rem; font: .65rem var(--font-mono); }
-.book-cover { display: grid; place-items: center; background: var(--color-green); color: var(--color-on-dark); transform: translateZ(calc(var(--book-width) / 2)); }
+.book-cover { display: grid; place-items: center; background: var(--color-green); color: var(--color-on-dark); transform: translateZ(calc(var(--book-depth) / 2)); opacity: var(--open); }
 .book-cover img { object-fit: cover; }
 .book-cover > span { padding: 1rem; font: 700 1rem/1.2 var(--font-display); }
 .book-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgb(0 0 0 / calc(.28 * (1 - var(--open)))); }
@@ -2730,11 +2731,12 @@ html[data-fellowship-pending]::after {
 .book-caption small { color: var(--color-fg-subtle); font: .75rem var(--font-mono); }
 @keyframes book-caption-in { from { transform: translateY(105%); } to { transform: translateY(0); } }
 .book-cover {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: end;
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  width: var(--book-width);
+  height: 100%;
   padding: 12%;
   overflow: hidden;
   border-radius: .2rem .55rem .55rem .2rem;
@@ -2846,7 +2848,7 @@ html:has(.book-reader[open]) { overflow: hidden; }
   .book-reader[open] { clip-path: inset(0 round 1rem); }
   @starting-style { .book-reader[open] { clip-path: inset(calc(50% - var(--origin-y)) calc(50% - var(--origin-x)) calc(var(--origin-y) - 50%) calc(var(--origin-x) - 50%) round .3rem); } }
 }
-@media (max-width: 39.99rem) { .bookshelf { --book-width: min(42vw, 11rem); --book-gap: .65rem; grid-template-columns: 2.75rem minmax(0,1fr) 2.75rem; } .book-control { width: 2.75rem; height: 2.75rem; } .book-reader { padding-top: env(safe-area-inset-top); } }
+@media (max-width: 39.99rem) { .bookshelf { --book-width: min(27vw, 8.5rem); --book-gap: .5rem; grid-template-columns: 2.75rem minmax(0,1fr) 2.75rem; } .book-control { width: 2.75rem; height: 2.75rem; } .book-reader { padding-top: env(safe-area-inset-top); } }
 @media (hover: hover) and (pointer: fine) {
   .book-control:enabled:hover { transform: translateY(-2px); }
   .book-control:enabled:hover { background-color: var(--color-accent-quiet); }
