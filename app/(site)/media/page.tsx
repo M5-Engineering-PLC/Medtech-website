@@ -15,12 +15,10 @@ import { publicPosts } from "@/lib/admin/publicPosts";
 import { available, withPhoto } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbs } from "@/lib/structured-data";
-import { photoStudy } from "@/lib/photo-study";
 
 export const metadata = pageMetadata({ title: mediaCopy.title, description: searchDescriptions.media, path: "/media", image: sharePhotos.media });
 
-export default async function MediaPage({ searchParams }: { searchParams: Promise<{ study?: string | string[] }> }) {
-  const mode = await photoStudy(searchParams, "table");
+export default async function MediaPage() {
   const linkedIn = await publicPosts();
   const { fellowship, studio, visits } = mediaGroups;
   const fellowshipPhotos = fellowship.photos.flatMap((photo) => available(photo) ?? []);
@@ -31,7 +29,7 @@ export default async function MediaPage({ searchParams }: { searchParams: Promis
       <JsonLd data={breadcrumbs([{ name: mediaCopy.title, path: "/media" }])} />
       <PageHero eyebrow={mediaCopy.title} title={mediaCopy.title} />
       <Section id="newsletters" title={mediaCopy.stories}>
-        <NewsletterGrid mode={mode} items={posts.map(withPhoto)} />
+        <NewsletterGrid items={posts.map(withPhoto)} />
       </Section>
       <Section id="events" title={mediaCopy.events} tone="surface">
         <EventCards items={events.map(withPhoto)} />
