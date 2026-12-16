@@ -2484,6 +2484,104 @@ html[data-fellowship-pending]::after {
 #newsletters .inner-band { padding-top: 0; }
 #newsletters .inner-heading { margin-bottom: 1.25rem; }
 
+/* Studio specimen plate: a facility index that opens one row at a time beside a large photograph */
+.plate {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(.75rem, 2.5vw, 2rem);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(168deg, var(--color-bg) 40%, color-mix(in oklab, var(--color-bg-muted) 65%, var(--color-bg)));
+}
+.plate-index { border-top: 1px solid var(--color-border-soft); }
+.plate-index > li { border-bottom: 1px solid var(--color-border-soft); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.plate-index button {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  min-height: var(--spacing-hit);
+  padding: .85rem .25rem;
+  text-align: left;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color var(--motion-quick) var(--ease-glide), scale var(--motion-quick) var(--ease-glide);
+}
+.plate-index button:active { scale: .98; }
+.plate-index button[aria-expanded="true"] { color: var(--liquid-leaf); }
+.plate-index button:focus-visible { outline: 2px solid var(--liquid-leaf); outline-offset: 2px; border-radius: var(--radius-sm); }
+@media (hover: hover) and (pointer: fine) {
+  .plate-index button:hover { color: var(--liquid-leaf); }
+}
+.plate-no {
+  flex: none;
+  width: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-muted);
+}
+.plate-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-out-expo); }
+.plate-index > li[data-open] > .plate-panel { grid-template-rows: 1fr; }
+.plate-panel-body { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 200ms var(--ease-glide); }
+.plate-index > li[data-open] .plate-panel-body { opacity: 1; }
+.plate-panel p { max-width: 46ch; padding: 0 .25rem 1rem 2.65rem; color: var(--color-fg-muted); }
+.plate-inline-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin: 0 .25rem .85rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-muted);
+}
+.plate-inline-photo img, .plate-specimen-photo img { object-fit: cover; }
+.plate-specimen { display: none; }
+@media (width >= 64rem) {
+  .plate { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; }
+  .plate-inline-photo { display: none; }
+  .plate-specimen { display: block; position: sticky; top: calc(var(--nav-h) + 1rem); margin: 0; }
+  .plate-specimen-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-muted);
+  }
+  .plate-specimen-photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 1.03;
+    clip-path: inset(3% round var(--radius-xl));
+    transition:
+      opacity 240ms var(--ease-out-expo),
+      scale 280ms var(--ease-out-expo),
+      clip-path 280ms var(--ease-out-expo);
+  }
+  .plate-specimen-photo[data-active] { z-index: 1; opacity: 1; scale: 1; clip-path: inset(0 round var(--radius-xl)); }
+  .plate-tag {
+    position: absolute;
+    z-index: 2;
+    left: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    max-width: calc(100% - 2rem);
+    padding: .5rem .85rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font-size: .9rem;
+    font-weight: 650;
+  }
+  .plate-tag .plate-no { width: auto; }
+}
+/* End Studio specimen plate */
+
 .geometry-study {
   position: relative;
   isolation: isolate;

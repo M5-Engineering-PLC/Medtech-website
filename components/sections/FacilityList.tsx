@@ -1,3 +1,4 @@
+import { FacilityPlate } from "@/components/blocks/FacilityPlate";
 import { PhotoStudy } from "@/components/blocks/PhotoStudy";
 import Link from "next/link";
 import type { Photo } from "@/content/types";
@@ -18,11 +19,10 @@ type Props = {
 };
 
 export function FacilityList({ items, visit, mode }: Props) {
+  const entries = items.map(({ id, name, summary, photo }) => ({ id, title: name, detail: summary, photo }));
   return (
     <div className="shell study-catalogue">
-      <PhotoStudy mode={mode} items={items.map(({ id, name, summary, photo }) => ({
-        id, title: name, detail: summary, photo,
-      }))} />
+      {mode === "plate" ? <FacilityPlate items={entries} /> : <PhotoStudy mode={mode} items={entries} />}
       <div className="cta-panel studio-visit">
         <div>
           <h2>{visit.title}</h2>
