@@ -40,3 +40,25 @@ test("on a phone the photograph opens inside the open row", async ({ page }) => 
   await expect.poll(() => page.locator("#electronics-panel").evaluate((panel) => (panel as HTMLElement).offsetHeight)).toBe(0);
   expect(await noHorizontalOverflow(page)).toBe(true);
 });
+
+test("a late facility photo cannot replace a newer choice", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let release!: () => void;
+  const delay = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/drill-press/, async (route) => {
+    await delay;
+    await route.continue();
+  });
+  await page.goto("/studio", { waitUntil: "domcontentloaded" });
+  const tag = page.locator(".plate-tag");
+  await row(page, "Metalworking").click();
+  await expect(row(page, "Metalworking")).toHaveAttribute("aria-expanded", "true");
+  await expect(tag).toContainText("Electronics");
+  await row(page, "Robotics").click();
+  await expect(tag).toContainText("Robotics");
+  release();
+  await page.locator(".plate-specimen-photo img").nth(1).evaluate((image: HTMLImageElement) => image.decode());
+  await expect(tag).toContainText("Robotics");
+  await expect(page.locator(".plate-specimen-photo[data-active] img")).toHaveAttribute("alt", /robot car/);
+});

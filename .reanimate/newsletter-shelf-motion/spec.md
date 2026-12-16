@@ -1,9 +1,11 @@
-Target: https://motionsites.ai/?prompt=vasari-vhs-hero — the Leon VHS shelf; motion only.
-Destination: components/blocks/NewsletterGrid.tsx and app/globals.css in Next.js 16 / React 19.
-Fidelity: mixed, motion-faithful; retain MedTech copy, photos, green/cream palette, native accessible dialog.
+# Newsletter shelf motion
 
-## Reference motion notes
-Reference observed from the supplied interaction spec: a spring-smoothed endless shelf centers one book; the selected cuboid turns its cover toward the visitor while neighbors ease apart using the specified B(r) spacing curve. Cover shading follows openness. Caption changes through a direction-aware 650 ms masked slide. Arrows, keyboard, spine selection, and trackpad wheel navigate. Clicking the cover grows a sheet from its bounds over 1050 ms and staggers masked text lines. Mobile uses a compact shelf and full-screen sheet; reduced motion is instant.
+Reference: https://motionsites.ai/?prompt=vasari-vhs-hero
 
-## Implementation checks
-Record actual browser capture and frame comparison when reference access and capture tooling are available.
+The owner preferred the front-facing shelf from aa7f0a6. Use Leon as a motion reference on desktop only. The available brief described a turning tape, travelling shelf, masked caption and expanding reader. No frame comparison to the paid source was possible.
+
+- Retain the original finite shelf, visible titles and single-click reader.
+- Use native horizontal scrolling with snap points. During travel, rotate covers up to ten degrees and settle flat. Roll the incoming lead caption in the direction of travel.
+- Open the reader from the selected cover and stagger the text. Preserve Escape, focus return and the full-story link.
+- On phones use native touch scrolling. Leave out the desktop rotations and caption movement.
+- Respect reduced motion. Keep vertical wheel movement available for page scrolling.

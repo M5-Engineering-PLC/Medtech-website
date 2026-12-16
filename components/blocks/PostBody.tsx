@@ -1,9 +1,5 @@
 // A newsletter post: date, title, photo when there is one, and the text.
-/*
-  Most photos from the old site are small (158 to 420 px wide), so the photo
-  sits at its own size rather than stretched across the column.
-*/
-
+// Serve the approved WebP directly so the shelf, reader and article reuse one original.
 import Image from "next/image";
 import Link from "next/link";
 
@@ -22,7 +18,7 @@ export function PostBody({ back, title, date, image, paragraphs }: PostBodyProps
         <h1 className="mt-3 text-fg">{title}</h1>
         {image ? (
           <figure className="post-figure mt-10">
-            <Image src={image.src} alt={image.alt} width={900} height={600} sizes="(max-width: 768px) 100vw, 48rem" className="mx-auto h-auto w-auto" />
+            <Image unoptimized src={image.src} alt={image.alt} width={900} height={600} sizes="(max-width: 768px) 100vw, 48rem" className="mx-auto h-auto w-auto" />
           </figure>
         ) : null}
         <div className="post-text mt-10 border-t border-border-soft pt-10">

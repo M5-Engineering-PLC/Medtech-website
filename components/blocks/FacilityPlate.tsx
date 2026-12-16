@@ -11,12 +11,37 @@ const catalogue = (index: number) => String(index + 1).padStart(2, "0");
 /** A specimen plate: a facility index that opens one row at a time beside a large photograph. */
 export function FacilityPlate({ items }: { items: Entry[] }) {
   const [open, setOpen] = useState(0);
+  const [visible, setVisible] = useState(0);
+  const loaded = useRef(new Set<number>());
+  const requested = useRef(0);
+
+  const [failed, setFailed] = useState<Set<number>>(() => new Set());
+
+  function choose(index: number) {
+    requested.current = index;
+    setOpen(index);
+    if (loaded.current.has(index)) setVisible(index);
+  }
+
+  // Keep the last frame during a normal decode, then fall back to the selected label.
+  useEffect(() => {
+    if (open === visible) return;
+    const timeout = window.setTimeout(() => setVisible(open), 900);
+    return () => window.clearTimeout(timeout);
+  }, [open, visible]);
+
+  function unavailable(index: number) {
+    loaded.current.add(index);
+    setFailed((prev) => new Set(prev).add(index));
+    if (requested.current === index) setVisible(index);
+  }
+
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     function followAnchor() {
       const index = items.findIndex((item) => item.id === location.hash.slice(1));
-      if (index >= 0) setOpen(index);
+      if (index >= 0) choose(index);
     }
     followAnchor();
     window.addEventListener("hashchange", followAnchor);
@@ -31,7 +56,8 @@ export function FacilityPlate({ items }: { items: Entry[] }) {
     buttons.current[target]?.focus();
   }
 
-  const current = items[open];
+  const shown = items[open]?.photo ? visible : open;
+  const current = items[shown];
   if (!current) return null;
   return (
     <div className="plate">
@@ -47,7 +73,7 @@ export function FacilityPlate({ items }: { items: Entry[] }) {
                   id={`${item.id}-tab`}
                   aria-expanded={expanded}
                   aria-controls={`${item.id}-panel`}
-                  onClick={() => setOpen(index)}
+                  onClick={() => choose(index)}
                   onKeyDown={(event) => move(event, index)}
                 >
                   <span className="plate-no">{catalogue(index)}</span>
@@ -57,9 +83,9 @@ export function FacilityPlate({ items }: { items: Entry[] }) {
               <div className="plate-panel" id={`${item.id}-panel`} role="region"
                 aria-labelledby={`${item.id}-tab`} inert={!expanded}>
                 <div className="plate-panel-body">
-                  {item.photo && (
+                  {item.photo && !failed.has(index) && (
                     <div className="plate-inline-photo">
-                      <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 30vw, 92vw" />
+                      <Image unoptimized loading="lazy" onError={() => unavailable(index)} src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 30vw, 92vw" />
                     </div>
                   )}
                   <p>{item.detail}</p>
@@ -71,16 +97,21 @@ export function FacilityPlate({ items }: { items: Entry[] }) {
       </ol>
       <figure className="plate-specimen">
         <div className="plate-specimen-frame">
-          {items.map((item, index) => item.photo && (
-            <div key={item.id} className="plate-specimen-photo" data-active={open === index || undefined}
-              aria-hidden={open !== index}>
-              <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 55vw, 100vw" />
+          {(!current.photo || failed.has(shown)) && <p className="plate-fallback">{current.detail}</p>}
+          {items.map((item, index) => item.photo && !failed.has(index) && (
+            <div key={item.id} className="plate-specimen-photo" data-active={shown === index || undefined}
+              aria-hidden={shown !== index}>
+              <Image unoptimized loading="lazy" onError={() => unavailable(index)} src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 55vw, 100vw"
+                onLoad={() => {
+                  loaded.current.add(index);
+                  if (requested.current === index) setVisible(index);
+                }} />
             </div>
           ))}
         </div>
         <figcaption className="plate-tag" aria-live="polite">
-          <span className="plate-no">No. {catalogue(open)}</span>
-          <span>{current.title}</span>
+          <span className="plate-no">No. {catalogue(shown)}</span>
+          <span key={shown}>{current.title}</span>
         </figcaption>
       </figure>
     </div>
