@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoStudy } from "@/components/blocks/PhotoStudy";
 import Link from "next/link";
 import type { Photo } from "@/content/types";
 
@@ -12,31 +12,24 @@ export function StudioHeading({ title, standfirst }: { title: string; standfirst
 }
 
 type Props = {
+  mode: string;
   items: readonly { id: string; name: string; summary: string; photo?: Photo }[];
   visit: { title: string; body: string; action: { href: string; label: string } };
 };
 
-export function FacilityList({ items, visit }: Props) {
+export function FacilityList({ items, visit, mode }: Props) {
   return (
-    <ul className="shell facility-catalogue studio-facilities">
-      {items.map(({ id, name, summary, photo }) => (
-        <li key={id} id={id}>
-          {photo && <span className="studio-thumb">
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 48rem) 20vw, 96px" />
-          </span>}
-          <div>
-            <h2>{name}</h2>
-            <p>{summary}</p>
-          </div>
-        </li>
-      ))}
-      <li className="cta-panel studio-visit">
+    <div className="shell study-catalogue">
+      <PhotoStudy mode={mode} items={items.map(({ id, name, summary, photo }) => ({
+        id, title: name, detail: summary, photo,
+      }))} />
+      <div className="cta-panel studio-visit">
         <div>
           <h2>{visit.title}</h2>
           <p>{visit.body}</p>
         </div>
         <Link href={visit.action.href} className="liquid-pill">{visit.action.label}</Link>
-      </li>
-    </ul>
+      </div>
+    </div>
   );
 }
