@@ -145,6 +145,30 @@
   --ease-glide: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-step: 40ms;
+  --motion-intent: 80ms;
+  --ease-fade: linear;
+  --z-media: 0;
+  --z-selected: 2;
+  --z-caption: 3;
+  --z-nav: 40;
+  --z-scrim: 50;
+  --z-reader: 60;
+  --z-flight: 70;
+  --z-close: 80;
+  --reader-scrim: color-mix(in srgb, var(--color-photo-scrim) 56%, transparent);
+  --reader-scrim-solid: color-mix(in srgb, var(--color-photo-scrim) 84%, transparent);
+  --reader-blur: 16px;
+  --reader-blur-phone: 8px;
+  --spine-scrim: color-mix(in srgb, var(--color-photo-scrim) 72%, transparent);
+  --spine-size: 3.5rem;
+  --slat-gap: .5rem;
+  --media-gap: 1.5rem;
+  --media-lift: 1rem;
+  --media-shift: .5rem;
+  --media-counter: 2rem;
+  --reader-start: .97;
+  --darkroom-veil: color-mix(in srgb, var(--color-photo-scrim) 20%, transparent);
 }
 
 @layer base {
@@ -2185,56 +2209,38 @@ html[data-fellowship-pending]::after {
 @keyframes fellowship-progress { from { clip-path: inset(0 90% 0 0); } }
 
 /* Studio only â€” Launchpad photos, facilities and visit */
-.studio-heading { padding-block: clamp(1.5rem, 3vw, 3rem); }
-.studio-heading h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); }
-.studio-heading p { color: var(--color-fg-muted); margin-top: .4rem; }
-.studio-heading p { max-width: 69ch; font-size: var(--text-lead); }
-.studio-loop { position: relative; overflow: clip; }
-.studio-track, .studio-track > div { display: flex; width: max-content; }
-.studio-track { animation: studio-glide 55s linear infinite; }
-.studio-track > div { gap: .6rem; padding-right: .6rem; }
-@keyframes studio-glide { to { transform: translateX(-50%); } }
-.studio-view {
-  position: relative;
-  overflow: hidden;
-  width: 26vw;
-  aspect-ratio: 1.65;
-  border-radius: var(--radius-sm);
-  cursor: zoom-in;
+.studio-heading {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  column-gap: 1.5rem;
+  padding-block: 2rem;
 }
-.studio-view img { object-fit: cover; }
-.studio-view span {
-  position: absolute;
-  inset: auto 0 0;
-  background: linear-gradient(transparent, #000c 55%);
-  padding: 2.5rem 1rem .85rem;
-  color: white;
-  text-align: left;
-  font-size: var(--text-fine);
-  opacity: 0;
-  transition: opacity .18s;
+.studio-heading h1 {
+  grid-column: 1 / span 7;
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
-.studio-view:is(:hover, :focus, .studio-focus) span { opacity: 1; }
-.studio-focus {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  outline: .2rem solid white;
-  outline-offset: -.3rem;
-  pointer-events: none;
+.studio-heading p {
+  grid-column: 8 / span 5;
+  max-width: 38ch;
+  margin: 0 0 .15em;
+  color: var(--color-fg-muted);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.5;
 }
-@media (max-width: 48rem) {
-  .studio-view { width: 72vw; }
-}
-@media (hover: none), (pointer: coarse) {
-  .studio-view span { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .studio-loop { overflow-x: auto; }
-  .studio-track { animation: none; }
-  .studio-track > [aria-hidden], .studio-focus { display: none; }
-  .studio-view span { transition: none; opacity: 1; }
+@media (width < 64rem) {
+  .studio-heading {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+  .studio-heading h1, .studio-heading p { grid-column: 1; }
+  .studio-heading p { margin: 0; }
 }
 /* End Studio */
 

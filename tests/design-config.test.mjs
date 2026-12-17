@@ -65,7 +65,8 @@ test("hero photographs are at least 2048 px wide and studio photographs at least
     assert.ok(width >= 2048, `${src} is ${width} px`);
   }
   const studio = read("content/studio.ts");
-  for (const [, src] of studio.slice(studio.indexOf("studioPhotos")).matchAll(/src: "([^"]+)"/g)) {
+  const facilities = studio.slice(studio.indexOf("const facilityPhotos"), studio.indexOf("const facilityCopy"));
+  for (const [, src] of facilities.matchAll(/src: "([^"]+)"/g)) {
     const { width } = await sharp(`public${src}`).metadata();
     assert.ok(width >= 1600, `${src} is ${width} px`);
   }

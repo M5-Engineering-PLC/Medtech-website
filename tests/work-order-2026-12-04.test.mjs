@@ -21,7 +21,15 @@ test("the bar has no What we do, an EAB Fellowship item through the redirect, an
   const nav = site.slice(site.indexOf("export const nav"), site.indexOf("];", site.indexOf("export const nav")));
   assert.doesNotMatch(nav, /What we do/);
   assert.match(nav, /label: "EAB Fellowship", href: "\/east-africa-biodesign"/);
-  assert.match(nav, /\/studio/);
+  assert.match(nav, /label: "Launchpad Studio", href: "\/studio", short: "Studio"/);
+  assert.doesNotMatch(nav, /label: "Launchpad Design Studio"/);
+});
+
+test("the Studio route ends with its visit section and has no photo carousel", () => {
+  const route = read("app/(site)/studio/page.tsx");
+  assert.match(route, /<FacilityList[\s\S]*visit=\{studioVisit\}/);
+  assert.doesNotMatch(route, /StudioPhotos|studioPhotos|studioDetails/);
+  assert.equal(statSync("components/sections/StudioPhotos.tsx", { throwIfNoEntry: false }), undefined);
 });
 
 test("the home page has the fellowship container and no About or studio band", () => {

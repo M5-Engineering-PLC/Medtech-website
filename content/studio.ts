@@ -39,19 +39,3 @@ export const studioVisit = {
   body: "Tour the studio or ask to use a facility.",
   action: { label: "Book a visit", href: "/contact?topic=facilities" },
 };
-
-export const studioPhotos: Photo[] = [
-  { src: "/photos/revamp/workstations.webp", alt: "Workstations and storage shelves ready for design sessions" },
-  { src: "/photos/studio/3d-print-detail.webp", alt: "A freshly printed orange pelvis model on the bed of a 3D printer" },
-  { src: "/photos/revamp/high-bench.webp", alt: "A high timber bench with a bench drill and tools" },
-  { src: "/photos/revamp/lounge.webp", alt: "The brainstorming lounge, with sofas and low round tables" },
-  { src: "/photos/studio/laser-head.webp", alt: "A laser head above letters cut from blue acrylic" },
-  { src: "/photos/studio/electronics-desk.webp", alt: "A desk with a digital microscope, a robot kit and an oscilloscope" },
-];
-
-// Additional close-ups are available only in the full-screen viewer.
-export const studioDetails: Photo[] = [
-  { src: "/photos/studio/laser-front.webp", alt: "The laser cutting machine with its lid raised" },
-  { src: "/photos/studio/cnc-spindle.webp", alt: "The spindle of a CNC router above timber pieces" },
-  { src: "/photos/studio/oscilloscope-bench.webp", alt: "An oscilloscope, multimeter and hand tools on a bench" },
-];
