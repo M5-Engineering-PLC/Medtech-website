@@ -16,3 +16,12 @@ export function postParagraphs(id: string): string[] {
     .map((block) => block.replace(/\s+/g, " ").trim())
     .filter((block) => block && /[.!?"”]$/.test(block));
 }
+
+export function availablePostParagraphs(id: string): string[] {
+  try {
+    return postParagraphs(id);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
