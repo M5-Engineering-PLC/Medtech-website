@@ -1,47 +1,45 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { Photo } from "@/content/types";
 
-type Entry = { id: string; title: string; detail: string; photo?: Photo };
+export type Facility = {
+  id: string;
+  name: string;
+  word: string;
+  summary: string;
+  highlights: string[];
+  emphasis: string[];
+  photo?: Photo;
+};
 
-const catalogue = (index: number) => String(index + 1).padStart(2, "0");
+function Emphasis({ text, words }: { text: string; words: string[] }) {
+  const [word, ...rest] = words;
+  if (!word) return text;
+  const index = text.indexOf(word);
+  if (index < 0) return <Emphasis text={text} words={rest} />;
+  return (
+    <>
+      <Emphasis text={text.slice(0, index)} words={rest} />
+      <strong>{word}</strong>
+      <Emphasis text={text.slice(index + word.length)} words={rest} />
+    </>
+  );
+}
 
-/** A specimen plate: a facility index that opens one row at a time beside a large photograph. */
-export function FacilityPlate({ items }: { items: Entry[] }) {
-  const [open, setOpen] = useState(0);
-  const [visible, setVisible] = useState(0);
-  const loaded = useRef(new Set<number>());
-  const requested = useRef(0);
-
-  const [failed, setFailed] = useState<Set<number>>(() => new Set());
-
-  function choose(index: number) {
-    requested.current = index;
-    setOpen(index);
-    if (loaded.current.has(index)) setVisible(index);
-  }
-
-  // Keep the last frame during a normal decode, then fall back to the selected label.
-  useEffect(() => {
-    if (open === visible) return;
-    const timeout = window.setTimeout(() => setVisible(open), 900);
-    return () => window.clearTimeout(timeout);
-  }, [open, visible]);
-
-  function unavailable(index: number) {
-    loaded.current.add(index);
-    setFailed((prev) => new Set(prev).add(index));
-    if (requested.current === index) setVisible(index);
-  }
-
+export function FacilityPlate({ items }: { items: readonly Facility[] }) {
+  const [activeId, setActiveId] = useState<string>();
+  const open = items.findIndex((item) => item.id === activeId);
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     function followAnchor() {
       const index = items.findIndex((item) => item.id === location.hash.slice(1));
-      if (index >= 0) choose(index);
+      setActiveId(items[index]?.id);
+      if (index >= 0) list.current?.setAttribute("data-snap", "");
     }
     followAnchor();
     window.addEventListener("hashchange", followAnchor);
@@ -50,70 +48,83 @@ export function FacilityPlate({ items }: { items: Entry[] }) {
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = items.length - 1;
-    const target = { ArrowDown: index === last ? 0 : index + 1, ArrowUp: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+    const next = index === last ? 0 : index + 1;
+    const prev = index === 0 ? last : index - 1;
+    const target = { ArrowDown: next, ArrowUp: prev, ArrowRight: next, ArrowLeft: prev, Home: 0, End: last }[event.key];
     if (target === undefined) return;
     event.preventDefault();
     buttons.current[target]?.focus();
   }
 
-  const shown = items[open]?.photo ? visible : open;
-  const current = items[shown];
-  if (!current) return null;
+  function choose(index: number, snap: boolean) {
+    list.current?.toggleAttribute("data-snap", snap);
+    setActiveId(open === index ? undefined : items[index].id);
+  }
+
+  useLayoutEffect(() => {
+    if (open < 0) return;
+    const button = buttons.current[open];
+    if (!button) return;
+    const align = () => {
+      const top = button.getBoundingClientRect().top;
+      if (top < parseFloat(getComputedStyle(button).scrollMarginTop) || top >= innerHeight) {
+        button.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+    const animations = list.current?.getAnimations({ subtree: true }) ?? [];
+    if (!animations.length) return align();
+    let current = true;
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (current) align();
+    });
+    return () => { current = false; };
+  }, [open]);
+
   return (
-    <div className="plate">
-      <ol className="plate-index">
-        {items.map((item, index) => {
-          const expanded = open === index;
-          return (
-            <li key={item.id} id={item.id} data-open={expanded || undefined}>
-              <h3>
-                <button
-                  ref={(node) => { buttons.current[index] = node; }}
-                  type="button"
-                  id={`${item.id}-tab`}
-                  aria-expanded={expanded}
-                  aria-controls={`${item.id}-panel`}
-                  onClick={() => choose(index)}
-                  onKeyDown={(event) => move(event, index)}
-                >
-                  <span className="plate-no">{catalogue(index)}</span>
-                  <span>{item.title}</span>
-                </button>
-              </h3>
-              <div className="plate-panel" id={`${item.id}-panel`} role="region"
-                aria-labelledby={`${item.id}-tab`} inert={!expanded}>
-                <div className="plate-panel-body">
-                  {item.photo && !failed.has(index) && (
-                    <div className="plate-inline-photo">
-                      <Image unoptimized loading="lazy" onError={() => unavailable(index)} src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 30vw, 92vw" />
-                    </div>
-                  )}
-                  <p>{item.detail}</p>
+    <ol className="plate-index" aria-label="Facilities" ref={list} data-expanded={open >= 0 || undefined}
+      style={{ "--others": items.length - 1 } as CSSProperties}>
+      {items.map((item, index) => {
+        const expanded = open === index;
+        const photo = !failed.has(item.id) && item.photo;
+        const unavailable = () => setFailed((prev) => new Set(prev).add(item.id));
+        return (
+          <li key={item.id} data-after={open < index || undefined} data-open={expanded || undefined}
+            style={{ "--row": index } as CSSProperties}>
+            <h2>
+              <button ref={(node) => { buttons.current[index] = node; }} type="button"
+                id={item.id} className="plate-trigger" aria-label={item.name} title={item.name}
+                aria-expanded={expanded} aria-controls={`${item.id}-panel`}
+                onClick={(event) => choose(index, !event.detail)}
+                onKeyDown={(event) => move(event, index)}>
+                <span className="plate-no">{String(index + 1).padStart(2, "0")}</span>
+                <span className="plate-name">{item.name}</span>
+                <span className="plate-word">{item.word}</span>
+                {photo && <span className="plate-thumb">
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 64rem) 14rem, 1px" onError={unavailable} />
+                </span>}
+                <span className="plate-plus" aria-hidden="true" />
+              </button>
+            </h2>
+            <div className="plate-panel" id={`${item.id}-panel`} role="region" aria-labelledby={item.id}
+              inert={!expanded}>
+              <div className="plate-canvas">
+                {photo && <div className="plate-photo">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 70rem) 48rem, 94vw" onError={unavailable} />
+                </div>}
+                <div className="plate-copy">
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p><Emphasis text={item.summary} words={item.emphasis} /></p>
+                  </div>
+                  <ul>{item.highlights.map((line) =>
+                    <li key={line}><Emphasis text={line} words={item.emphasis} /></li>
+                  )}</ul>
                 </div>
               </div>
-            </li>
-          );
-        })}
-      </ol>
-      <figure className="plate-specimen">
-        <div className="plate-specimen-frame">
-          {(!current.photo || failed.has(shown)) && <p className="plate-fallback">{current.detail}</p>}
-          {items.map((item, index) => item.photo && !failed.has(index) && (
-            <div key={item.id} className="plate-specimen-photo" data-active={shown === index || undefined}
-              aria-hidden={shown !== index}>
-              <Image unoptimized loading="lazy" onError={() => unavailable(index)} src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 64rem) 55vw, 100vw"
-                onLoad={() => {
-                  loaded.current.add(index);
-                  if (requested.current === index) setVisible(index);
-                }} />
             </div>
-          ))}
-        </div>
-        <figcaption className="plate-tag" aria-live="polite">
-          <span className="plate-no">No. {catalogue(shown)}</span>
-          <span key={shown}>{current.title}</span>
-        </figcaption>
-      </figure>
-    </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

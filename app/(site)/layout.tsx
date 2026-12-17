@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 
+import { FellowshipStatus } from "@/components/chrome/FellowshipStatus";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { SkipLink } from "@/components/chrome/SkipLink";
@@ -49,6 +50,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         mark={available(site.mark)}
         socialAccounts={socialAccounts}
       />
+      <FellowshipStatus message={navCopy.fellowshipStatus} />
       <Analytics />
     </>
   );

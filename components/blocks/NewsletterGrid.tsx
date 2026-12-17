@@ -1,62 +1,58 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useStoryReader } from "@/components/media/StoryReaderProvider";
+import type { StoryCaption } from "@/lib/media-stories";
 import { useShelf } from "./useShelf";
 
-type Story = {
-  id: string;
-  title: string;
-  date?: string;
-  summary: string;
-  image?: { src: string; alt: string };
-  href?: string;
-};
-
-export function NewsletterGrid({ items }: { items: Story[] }) {
+export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
   const row = useRef<HTMLDivElement>(null);
   const open = useStoryReader();
-  const { position, step } = useShelf(row);
+  const { current, step, gestures } = useShelf(row, items);
+  const half = Math.floor(items.length / 2);
 
   return (
     <div className="bookshelf" role="group" aria-label="Newsletters" aria-roledescription="carousel">
-      <button className="book-control book-prev" disabled={position.start}
-        aria-label="Previous newsletter" onClick={() => step(-1)}>
+      <button className="book-control book-prev"
+        aria-label="Previous newsletter" onClick={(event) => step(-1, !event.detail)}>
         <Arrow back />
       </button>
-      <div className="book-track" ref={row} onKeyDown={(event) => {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-        event.preventDefault();
-        const book = event.target as HTMLElement;
-        const next = event.key === "ArrowRight" ? book.nextElementSibling : book.previousElementSibling;
-        if (next instanceof HTMLElement) {
-          next.focus({ preventScroll: true });
-          next.scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
-      }}>
-        {items.map((post) => (
-          <button key={post.id} className="book" aria-haspopup="dialog"
-            onClick={(event) => {
-              const trigger = event.currentTarget;
-              open(post.id, trigger, event.detail > 0 ? trigger.querySelector<HTMLElement>(".book-cover") : null);
-            }}>
-            <span className="book-cover" aria-hidden="true">
-              {post.image ? (
-                <Image unoptimized loading="lazy" src={post.image.src} alt="" fill
-                  sizes="(min-width: 1248px) 242px, (min-width: 1024px) 20vw, (min-width: 832px) 25vw, (min-width: 640px) 34vw, (min-width: 425px) 304px, 73vw" />
-              ) : post.title}
-            </span>
-            <span className="book-title">{post.title}</span>
-            {post.date && <span className="book-date">{post.date}</span>}
-          </button>
-        ))}
+      <div className="book-window">
+        <div className="book-track" ref={row} {...gestures} onKeyDown={(event) => {
+          const index = Array.from(event.currentTarget.children).indexOf(event.target as Element);
+          const delta = { ArrowRight: index + 1 - current, ArrowLeft: index - 1 - current, Home: -current, End: items.length - 1 - current }[event.key];
+          if (delta === undefined) return;
+          event.preventDefault();
+          step(delta, true).focus({ preventScroll: true });
+        }}>
+          {items.map((post, index) => (
+            <button key={post.id} className="book" aria-haspopup="dialog" data-issue={post.id}
+              tabIndex={index === current ? 0 : -1}
+              style={{ "--slot": (index - current + half + items.length) % items.length - half } as CSSProperties}
+              onClick={(event) => {
+                const trigger = event.currentTarget;
+                open(post.id, trigger, post.image && event.detail > 0 ? trigger.querySelector<HTMLElement>(".book-cover") : null);
+              }}>
+              <span className="book-cover" aria-hidden="true">
+                {post.image ? (
+                  <Image draggable={false} src={post.image.src} alt="" fill
+                    sizes="(min-width: 1248px) 242px, (min-width: 1024px) 20vw, (min-width: 832px) 25vw, (min-width: 640px) 34vw, (min-width: 425px) 304px, 73vw" />
+                ) : (
+                  <Image className="book-mark" draggable={false} src="/brand/medtech-mark.png" alt="" fill sizes="10rem" />
+                )}
+              </span>
+              <span className="book-title">{post.title}</span>
+              {post.date && <span className="book-date">{post.date}</span>}
+            </button>
+          ))}
+        </div>
       </div>
-      <button className="book-control book-next" disabled={position.end}
-        aria-label="Next newsletter" onClick={() => step(1)}>
+      <button className="book-control book-next"
+        aria-label="Next newsletter" onClick={(event) => step(1, !event.detail)}>
         <Arrow />
       </button>
-      <span className="book-progress" aria-hidden="true" />
+      <span className="sr-only" aria-live="polite">{items[current]?.title}</span>
     </div>
   );
 }

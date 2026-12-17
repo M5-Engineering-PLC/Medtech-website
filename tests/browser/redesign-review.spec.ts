@@ -22,20 +22,20 @@ test("the mobile sheet scrolls to Book a visit on a short viewport", async ({ pa
 });
 
 test("the first backdrop tap after a clickless swipe closes the lightbox", async ({ page }) => {
-  await page.goto("/studio");
-  await page.getByRole("button", { name: "A high timber bench with a bench drill and tools" }).click();
-  const lightbox = page.getByRole("dialog", { name: "A high timber bench with a bench drill and tools" });
+  await page.goto("/media");
+  await page.getByRole("button", { name: "Tall stools along a wooden bench" }).click();
+  const lightbox = page.getByRole("dialog", { name: "Tall stools along a wooden bench" });
   const backdrop = lightbox.locator(".lightbox-bar");
   const touch = { pointerId: 2, pointerType: "touch", isPrimary: true };
   await backdrop.dispatchEvent("pointerdown", { ...touch, clientX: 350 });
   await backdrop.dispatchEvent("pointerup", { ...touch, clientX: 160 });
-  const nextPhoto = page.getByRole("dialog", { name: "The brainstorming lounge, with sofas and low round tables" });
+  const nextPhoto = page.getByRole("dialog", { name: "A dark sofa and round tables" });
   await expect(nextPhoto).toBeVisible();
 
   await nextPhoto.locator(".lightbox-bar").click();
   await expect(nextPhoto).toBeHidden();
 
-  await page.getByRole("button", { name: "A high timber bench with a bench drill and tools" }).click();
+  await page.getByRole("button", { name: "Tall stools along a wooden bench" }).click();
   await backdrop.dispatchEvent("pointerdown", { ...touch, clientX: 350 });
   await backdrop.dispatchEvent("pointerup", { ...touch, clientX: 160 });
   const nextBackdrop = nextPhoto.locator(".lightbox-bar");
@@ -77,15 +77,8 @@ test("redesign copy renders with the existing wording and comes from content", a
   await page.goto("/studio");
   await expect(page.getByRole("banner").getByRole("link", { name: "MedTech home" })).toHaveText("MedTech");
   await expect(page.getByRole("contentinfo").getByText(/Open now|Closed now/)).toHaveCount(0);
-  // 2026-12-14 (M5): the studio gallery is one carousel, with no filters. Focusing a photograph stops the glide.
-  await expect(page.getByRole("group", { name: "Filter photos" })).toHaveCount(0);
-  await page.getByRole("button", { name: "The brainstorming lounge, with sofas and low round tables" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Next photo" })).toBeVisible();
-  await page.getByRole("button", { name: "Close", exact: true }).click();
-  // 2026-12-12 (M5): the site search is gone.
-  await expect(page.getByRole("button", { name: "Search the site" })).toHaveCount(0);
-
+  await page.getByRole("button", { name: "Co-Working & Brainstorming Space" }).press("Enter");
+  await expect(page.getByRole("img", { name: "Black sofas and low round tables beside a kitchenette" })).toBeVisible();
   // Moving ownership without changing rendered copy requires a source check as well.
   const rules = [
     ["components/chrome/Wordmark.tsx", /Med<span|1\.0625rem/],

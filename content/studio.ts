@@ -23,13 +23,48 @@ const facilityPhotos: Record<string, Photo> = {
 };
 
 const facilityCopy = [
-  { id: "electronics", name: "Electrical & Electronics Lab", summary: "Oscilloscopes, microcontrollers and circuit design software" },
-  { id: "metalworking", name: "Metalworking", summary: "Milling machines, welding stations and hacksaws" },
-  { id: "cnc-laser", name: "CNC Machining & Laser Cutting", summary: "Custom parts, intricate cuts and engraving" },
-  { id: "robotics", name: "Robotics", summary: "Robot programming, sensors and automated mechanisms" },
-  { id: "3d-printing", name: "3D Printing", summary: "FDM and SLA printing with plastics and resins" },
-  { id: "woodworking", name: "Woodworking Workshop", summary: "Wooden components, models and prototypes" },
-  { id: "coworking", name: "Co-Working & Brainstorming Space", summary: "Individual desks and space for team discussions" },
+  {
+    id: "electronics", name: "Electrical & Electronics Lab", word: "Electronics",
+    summary: "Prototype, test, and refine electronic systems.",
+    highlights: ["Oscilloscopes and microcontrollers", "Circuit design software", "Signal processing modules"],
+    emphasis: ["Oscilloscopes", "microcontrollers"],
+  },
+  {
+    id: "metalworking", name: "Metalworking", word: "Metalwork",
+    summary: "Cut, shape, and assemble metal components.",
+    highlights: ["Milling machines", "Welding stations", "Hacksaws"],
+    emphasis: ["Milling machines", "Welding stations"],
+  },
+  {
+    id: "cnc-laser", name: "CNC Machining & Laser Cutting", word: "CNC & Laser",
+    summary: "Produce intricate, highly precise components.",
+    highlights: ["Cutting complex geometries", "Engraving detailed patterns", "Machining custom parts"],
+    emphasis: ["custom parts"],
+  },
+  {
+    id: "robotics", name: "Robotics", word: "Robotics",
+    summary: "Design, build, and program robotic systems.",
+    highlights: ["Automated mechanisms", "Sensor-integrated prototypes"],
+    emphasis: ["Sensor-integrated prototypes"],
+  },
+  {
+    id: "3d-printing", name: "3D Printing", word: "3D Printing",
+    summary: "Iterating on a medical device prototype.",
+    highlights: ["FDM and SLA printing", "Biodegradable plastics", "Engineering-grade resins"],
+    emphasis: ["prototype", "FDM", "SLA"],
+  },
+  {
+    id: "woodworking", name: "Woodworking Workshop", word: "Woodwork",
+    summary: "From early-stage concept models to refined structural pieces.",
+    highlights: ["Wood-based components", "Prototypes"],
+    emphasis: ["Wood-based components"],
+  },
+  {
+    id: "coworking", name: "Co-Working & Brainstorming Space", word: "Co-working",
+    summary: "The space is purpose-built for interdisciplinary teams.",
+    highlights: ["Group discussions", "Deep-dive brainstorming sessions"],
+    emphasis: ["interdisciplinary teams"],
+  },
 ];
 
 export const facilities = facilityCopy.map((item) => ({ ...item, photo: facilityPhotos[item.id] }));

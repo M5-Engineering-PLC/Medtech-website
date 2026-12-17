@@ -1,39 +1,35 @@
 import { expect, test } from "@playwright/test";
 
-test("newsletter controls reach the last book", async ({ page }) => {
+test("both arrows loop through uniform covers and image-free issues open directly", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/media");
-  const shelf = page.locator("#newsletters");
-  const row = shelf.locator(".book-track");
-  const next = shelf.getByRole("button", { name: "Next newsletter" });
-  const prev = shelf.getByRole("button", { name: "Previous newsletter" });
-  await expect(prev).toBeDisabled();
-  await next.click();
-  await expect.poll(() => row.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await expect(prev).toBeEnabled();
-  const count = await row.getByRole("button").count();
-  for (let i = 1; i < count; i++) {
-    const remaining = await row.evaluate((el) => el.scrollWidth - el.clientWidth - el.scrollLeft);
-    if (remaining <= 1) break;
-    await next.click();
-  }
-  await expect(next).toBeDisabled();
-  const rightGap = await row.evaluate((el) =>
-    el.getBoundingClientRect().right - el.lastElementChild!.getBoundingClientRect().right
-  );
-  expect(Math.abs(rightGap)).toBeLessThanOrEqual(1);
+  const books = page.locator(".book");
+  const next = page.getByRole("button", { name: "Next newsletter" });
+  const prev = page.getByRole("button", { name: "Previous newsletter" });
+  const count = await books.count();
   await prev.click();
-  await expect(next).toBeEnabled();
-  const cover = row.getByRole("button", { name: /First bootcamp/ });
+  await expect(books.last()).toBeInViewport({ ratio: .99 });
+  await prev.click();
+  const cover = books.filter({ hasText: /First bootcamp/i });
+  await expect(cover.locator(".book-mark")).toBeVisible();
   await cover.click();
-  const reader = page.getByRole("dialog", { name: /First bootcamp/ });
+  const reader = page.getByRole("dialog", { name: /First bootcamp/i });
   await expect(reader).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(reader).toBeHidden();
   await expect(cover).toBeFocused();
+  await next.click();
+  for (let i = 0; i < count; i++) {
+    await next.click();
+    const book = books.nth(i);
+    await expect(book).toBeInViewport({ ratio: .99 });
+    const frame = await book.locator(".book-cover").boundingBox();
+    expect(frame!.width / frame!.height).toBeCloseTo(4 / 3, 2);
+    await book.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+  }
 });
 
-test("phone shelf opens a story and restores focus", async ({ page }) => {
+test("phone shelf opens the full story and restores focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/media");
   const books = page.locator("#newsletters .book");
@@ -44,34 +40,44 @@ test("phone shelf opens a story and restores focus", async ({ page }) => {
   await books.first().click();
   const reader = page.getByRole("dialog", { name: /A landmark graduation/ });
   await expect(reader.getByRole("heading")).toHaveText(await books.first().locator(".book-title").innerText());
-  await expect(reader.getByRole("link", { name: "Read the full story" })).toHaveAttribute("href", "/media/graduation-2025");
+  await expect(reader).toContainText("Eight fellows, based in Kenya and Rwanda");
   await page.keyboard.press("Escape");
   await expect(reader).toBeHidden();
   await expect(books.first()).toBeFocused();
 });
 
-test("desktop shelf glides two places on rapid input and keeps the covers facing forward", async ({ page }) => {
+test("rapid steps and keyboard navigation keep the correct issue through Back", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/media");
-  const row = page.locator(".book-track");
-  const books = row.locator(".book");
-  await expect(books.first()).toHaveAttribute("data-lead", "");
-  await row.evaluate((el) => {
-    el.addEventListener("scroll", () => {
-      if (Math.abs(Number(el.style.getPropertyValue("--turn"))) > .01) el.dataset.turned = "yes";
-    });
-  });
+  const books = page.locator(".book");
   await page.getByRole("button", { name: "Next newsletter" }).dblclick();
-  await expect(row).toHaveAttribute("data-turned", "yes");
-  await expect(books.nth(2)).toHaveAttribute("data-lead", "");
-  await expect.poll(() => row.evaluate((el) => el.style.getPropertyValue("--turn"))).toBe("0");
-  await expect(books.nth(5)).toBeInViewport({ ratio: .95 });
-  await books.nth(2).focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(books.nth(2)).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(books.nth(3)).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/story=susan-externship/);
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toBeHidden();
   await expect(books.nth(3)).toBeFocused();
+});
+
+test("the desktop reader fills the photo column while only the article moves", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/media?story=graduation-2025");
+  const reader = page.getByRole("dialog");
+  const photo = reader.getByRole("img");
+  const original = await photo.boundingBox();
+  expect(original!.height).toBeCloseTo((await reader.boundingBox())!.height, 0);
+  const title = reader.getByRole("heading");
+  const before = await title.boundingBox();
+  await reader.getByRole("region").evaluate((region) => { region.scrollTop = region.scrollHeight; });
+  expect((await title.boundingBox())!.y).toBeLessThan(before!.y);
+  expect(await photo.boundingBox()).toEqual(original);
+  await page.keyboard.press("Escape");
+  await page.locator("#events button").first().click();
+  await expect(reader.getByRole("link", { name: "View on LinkedIn" })).toBeVisible();
+  await page.goBack();
+  await expect(reader).toBeHidden();
 });

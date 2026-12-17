@@ -1,5 +1,6 @@
 export const navCopy = {
   label: "Main",
+  fellowshipStatus: "Opening East Africa Biodesign",
   home: "MedTech home",
   theme: "Switch between light and dark mode",
   openMenu: "Open menu",

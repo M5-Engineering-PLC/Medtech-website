@@ -140,4 +140,45 @@ test("the fellowship opens in the same tab after the MedTech handoff", async ({ 
   await page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: "EAB Fellowship" }).click();
   await expect(page).toHaveURL("https://eabiodesign.org/");
   expect(context.pages()).toHaveLength(1);
+  await page.goBack();
+  await expect(page.getByText("Opening East Africa Biodesign")).toBeHidden();
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`the fellowship wait respects grace, motion and timeout (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.clock.install();
+    await page.goto("/");
+    const status = page.getByRole("status").filter({ hasText: "Opening East Africa Biodesign" });
+    const link = page.locator("#fellowship a[href='https://eabiodesign.org/']");
+    await link.scrollIntoViewIfNeeded();
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
+    // Keep the old document inspectable after the link handler runs.
+    await link.evaluate((element: HTMLAnchorElement) => {
+      document.addEventListener("click", (event) => event.preventDefault(), { once: true });
+      element.click();
+    });
+    await page.clock.runFor(149);
+    await expect(status).toBeHidden();
+    await page.clock.runFor(1);
+    await expect(status).toBeVisible();
+    await expect(status.locator("svg")).toBeVisible();
+    if (reducedMotion === "reduce") {
+      expect(await status.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+    }
+    await page.clock.fastForward(7850);
+    await expect(status).toBeHidden();
+  });
+}
+
+test("modified fellowship activation leaves the original page unobscured", async ({ page, context }) => {
+  await context.route("https://eabiodesign.org/", (route) => route.fulfill({ body: "Fellowship" }));
+  await page.goto("/");
+  const tab = context.waitForEvent("page");
+  await page.getByRole("banner").getByRole("link", { name: "EAB Fellowship" }).click({ modifiers: ["ControlOrMeta"] });
+  const destination = await tab;
+  await destination.waitForURL("https://eabiodesign.org/");
+  await expect(page).toHaveURL("/");
+  await expect(page.getByText("Opening East Africa Biodesign")).toBeHidden();
+  await destination.close();
 });
