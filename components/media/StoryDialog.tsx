@@ -52,8 +52,10 @@ export function StoryDialog({ dialog, story, dismiss }: {
           <div className="story-scroll" tabIndex={0} role="region" aria-labelledby="story-title">
             {story.image && (
               <div className="story-reader-photo">
-                <Image src={story.image.src} alt={story.image.alt} fill loading="eager"
-                  sizes="(min-width: 83rem) 36rem, (min-width: 64rem) 44vw, 98vw" />
+                <div className="story-reader-image">
+                  <Image src={story.image.src} alt={story.image.alt} fill loading="eager"
+                    sizes="(min-width: 83rem) 36rem, (min-width: 64rem) 44vw, 98vw" />
+                </div>
               </div>
             )}
             <div className="story-copy">
