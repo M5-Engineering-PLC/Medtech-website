@@ -137,19 +137,24 @@ test("the fellowship opens in the same tab after the MedTech handoff", async ({ 
   await page.setViewportSize({ width: 1280, height: 800 });
   await context.route("https://eabiodesign.org/", (route) => route.fulfill({ contentType: "text/html", body: "<title>Fellowship</title>" }));
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: "EAB Fellowship" }).click();
+  const link = page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: "EAB Fellowship" });
+  await link.focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL("https://eabiodesign.org/");
   expect(context.pages()).toHaveLength(1);
   await page.goBack();
-  await expect(page.getByText("Opening East Africa Biodesign")).toBeHidden();
+  await expect(page.getByRole("status")).toBeEmpty();
+  await expect(page.locator(".fellowship-status")).toBeHidden();
 });
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`the fellowship wait respects grace, motion and timeout (${reducedMotion})`, async ({ page }) => {
+  test(`the fellowship wait respects the grace period, motion preference and dismissal (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     await page.clock.install();
     await page.goto("/");
-    const status = page.getByRole("status").filter({ hasText: "Opening East Africa Biodesign" });
+    const status = page.getByRole("status");
+    const overlay = page.locator(".fellowship-status");
+    await expect(status).toBeEmpty();
     const link = page.locator("#fellowship a[href='https://eabiodesign.org/']");
     await link.scrollIntoViewIfNeeded();
     await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
@@ -159,15 +164,19 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       element.click();
     });
     await page.clock.runFor(149);
-    await expect(status).toBeHidden();
+    await expect(status).toBeEmpty();
+    await expect(overlay).toBeHidden();
     await page.clock.runFor(1);
-    await expect(status).toBeVisible();
-    await expect(status.locator("svg")).toBeVisible();
+    await expect(status).toHaveText("Opening East Africa Biodesign");
+    await expect(overlay.locator("svg")).toBeVisible();
     if (reducedMotion === "reduce") {
-      expect(await status.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+      expect(await overlay.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+      await page.keyboard.press("Escape");
+    } else {
+      await page.clock.fastForward(7850);
     }
-    await page.clock.fastForward(7850);
-    await expect(status).toBeHidden();
+    await expect(status).toBeEmpty();
+    await expect(overlay).toBeHidden();
   });
 }
 
@@ -179,6 +188,7 @@ test("modified fellowship activation leaves the original page unobscured", async
   const destination = await tab;
   await destination.waitForURL("https://eabiodesign.org/");
   await expect(page).toHaveURL("/");
-  await expect(page.getByText("Opening East Africa Biodesign")).toBeHidden();
+  await expect(page.getByRole("status")).toBeEmpty();
+  await expect(page.locator(".fellowship-status")).toBeHidden();
   await destination.close();
 });
