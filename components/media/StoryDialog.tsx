@@ -20,6 +20,7 @@ export function StoryDialog({ dialog, story, dismiss }: {
   return (
     <dialog ref={dialog} className="story-dialog" aria-labelledby="story-title"
       onCancel={(event) => { event.preventDefault(); dismiss(false); }}
+      onClose={() => dismiss(false)}
       onPointerDown={(event) => {
         backdropPointer.current = onBackdrop(event) ? event.pointerId : null;
       }}
