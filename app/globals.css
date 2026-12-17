@@ -2990,6 +2990,7 @@ html:has(.story-dialog[open]) body { padding-inline-end: var(--story-scrollbar, 
   height: var(--story-photo-height);
   background: var(--color-bg-muted);
 }
+.story-reader-image { position: relative; height: 100%; }
 .story-reader-photo img, .story-flight { object-fit: cover; }
 .story-copy {
   position: relative;
