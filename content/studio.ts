@@ -36,7 +36,7 @@ const facilityCopy = [
     emphasis: ["Milling machines", "Welding stations"],
   },
   {
-    id: "cnc-laser", name: "CNC Machining & Laser Cutting", word: "CNC & Laser",
+    id: "cnc-laser", name: "CNC Machining & Laser Cutting", word: "CNC",
     summary: "Produce intricate, highly precise components.",
     highlights: ["Cutting complex geometries", "Engraving detailed patterns", "Machining custom parts"],
     emphasis: ["custom parts"],
@@ -48,7 +48,7 @@ const facilityCopy = [
     emphasis: ["Sensor-integrated prototypes"],
   },
   {
-    id: "3d-printing", name: "3D Printing", word: "3D Printing",
+    id: "3d-printing", name: "3D Printing", word: "Printing",
     summary: "Iterating on a medical device prototype.",
     highlights: ["FDM and SLA printing", "Biodegradable plastics", "Engineering-grade resins"],
     emphasis: ["prototype", "FDM", "SLA"],
@@ -72,5 +72,5 @@ export const facilities = facilityCopy.map((item) => ({ ...item, photo: facility
 export const studioVisit = {
   title: "See it for yourself",
   body: "Tour the studio or ask to use a facility.",
-  action: { label: "Book a visit", href: "/contact?topic=facilities" },
+  action: { href: "/contact?topic=facilities" },
 };

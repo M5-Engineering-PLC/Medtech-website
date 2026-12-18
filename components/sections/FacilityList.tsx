@@ -1,6 +1,6 @@
 import { FacilityPlate, type Facility } from "@/components/blocks/FacilityPlate";
 import { PhotoStudy } from "@/components/blocks/PhotoStudy";
-import Link from "next/link";
+import { DiscoverLink } from "@/components/ui/DiscoverLink";
 
 export function StudioHeading({ title, standfirst }: { title: string; standfirst: string }) {
   return (
@@ -13,21 +13,19 @@ export function StudioHeading({ title, standfirst }: { title: string; standfirst
 
 type Props = {
   mode: string;
+  facility?: string;
   items: readonly Facility[];
-  visit: { title: string; body: string; action: { href: string; label: string } };
+  visit: { title: string; body: string; action: { href: string } };
 };
 
-export function FacilityList({ items, visit, mode }: Props) {
+export function FacilityList({ items, visit, mode, facility }: Props) {
   const entries = items.map(({ id, name, summary, photo }) => ({ id, title: name, detail: summary, photo }));
   return (
     <div className="shell study-catalogue">
-      {mode === "plate" ? <FacilityPlate items={items} /> : <PhotoStudy mode={mode} items={entries} />}
+      {mode === "plate" ? <FacilityPlate initial={facility} items={items} /> : <PhotoStudy mode={mode} items={entries} />}
       <div className="cta-panel studio-visit">
-        <div>
-          <h2>{visit.title}</h2>
-          <p>{visit.body}</p>
-        </div>
-        <Link href={visit.action.href} className="liquid-pill">{visit.action.label}</Link>
+        <h2><DiscoverLink href={visit.action.href}>{visit.title}</DiscoverLink></h2>
+        <p>{visit.body}</p>
       </div>
     </div>
   );

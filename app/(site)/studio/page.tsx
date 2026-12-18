@@ -13,13 +13,14 @@ export const metadata: Metadata = pageMetadata({
   title: studioHero.title, description: studioMeta.description, path: "/studio", image: sharePhotos.studio,
 });
 
-export default async function StudioPage({ searchParams }: { searchParams: Promise<{ study?: string | string[] }> }) {
+export default async function StudioPage({ searchParams }: { searchParams: Promise<{ study?: string | string[]; facility?: string }> }) {
+  const { facility } = await searchParams;
   const mode = await photoStudy(searchParams, "plate");
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: studioHero.title, path: "/studio" }])} />
       <StudioHeading {...studioHero} />
-      <FacilityList mode={mode} items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
+      <FacilityList facility={facility} mode={mode} items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
     </>
   );
 }
