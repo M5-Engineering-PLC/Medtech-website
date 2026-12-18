@@ -5,6 +5,13 @@ import { useRef, type PointerEvent, type RefObject } from "react";
 
 import type { MediaStory } from "@/lib/media-stories";
 
+// For wide photos, object-fit: cover scales to the pane height before cropping.
+const readerSizes = [
+  "(min-width: 64rem) max(min(51vw, 42.125rem), 164dvh)",
+  "(orientation: landscape) max(calc(100vw - 1rem), 86svh)",
+  "max(calc(100vw - 1rem), 100svh)",
+].join(", ");
+
 function onBackdrop(event: PointerEvent<HTMLDialogElement>) {
   if (event.target !== event.currentTarget) return false;
   const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
@@ -53,8 +60,7 @@ export function StoryDialog({ dialog, story, dismiss }: {
             {story.image && (
               <div className="story-reader-photo">
                 <div className="story-reader-image" data-issue={story.kind === "newsletter" ? story.id : undefined}>
-                  <Image src={story.image.src} alt={story.image.alt} fill loading="eager"
-                    sizes="(min-width: 83rem) 42rem, (min-width: 64rem) 51vw, 98vw" />
+                  <Image src={story.image.src} alt={story.image.alt} fill loading="eager" sizes={readerSizes} />
                 </div>
               </div>
             )}
