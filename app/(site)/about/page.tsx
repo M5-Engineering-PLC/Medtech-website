@@ -27,8 +27,7 @@ export default function AboutPage() {
       <InnerHero layout="right" title={aboutHero.title} lead={aboutHero.lead} image={available(aboutHero.image)} />
 
       <Section>
-        <MissionVision items={[mission, vision]} />
-        <p className="about-introduction">{aboutHero.standfirst}</p>
+        <MissionVision items={[mission, vision]} introduction={aboutHero.standfirst} />
       </Section>
 
       <Section id="what-we-do" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title} tone="surface">

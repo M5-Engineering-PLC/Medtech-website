@@ -140,7 +140,7 @@ test("app/ declares no styles of its own", () => {
 });
 
 test("only the hero image gets priority", () => {
-  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PageHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
+  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PageHero.tsx") && !f.endsWith("InnerHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
     assert.doesNotMatch(read(file), /\bpriority\b(?!\?)(?=[\s=}])/, file);
   }
 });
