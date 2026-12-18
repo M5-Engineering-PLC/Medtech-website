@@ -75,11 +75,25 @@ export const studioVisit = {
   action: { href: "/contact?topic=facilities" },
 };
 
-export const studioDetails: Photo[] = [
-  { src: "/photos/studio/3d-print-detail.webp", alt: "Detail of a 3D print" },
-  { src: "/photos/studio/cnc-spindle.webp", alt: "The CNC router spindle" },
-  { src: "/photos/studio/electronics-desk.webp", alt: "Equipment on the electronics workbench" },
-  { src: "/photos/studio/laser-front.webp", alt: "Front view of the laser cutter" },
-  { src: "/photos/studio/laser-head.webp", alt: "The cutting head inside the laser cutter" },
-  { src: "/photos/studio/oscilloscope-bench.webp", alt: "An oscilloscope on the electronics bench" },
-];
+export const studioGallery = {
+  title: "Studio",
+  photos: [
+    { src: "/photos/revamp/building.webp", alt: "A stone building under a blue sky" },
+    { src: "/photos/revamp/sign.webp", alt: "Blue MED TECH letters on a stone wall" },
+    { src: "/photos/revamp/coworking.webp", alt: "Shared wooden tables facing a wall screen" },
+    { src: "/photos/revamp/high-bench.webp", alt: "Tall stools along a wooden bench" },
+    { src: "/photos/revamp/lounge.webp", alt: "A dark sofa and round tables" },
+    { src: "/photos/revamp/meeting-room.webp", alt: "Black chairs around a long table" },
+    { src: "/photos/revamp/workshop-benches.webp", alt: "Tools on a bench beneath a window" },
+    { src: "/photos/revamp/workstations.webp", alt: "Desks with laptops and shelves" },
+    { src: "/photos/revamp/building-corner.webp", alt: "A stone building and a tree under a blue sky" },
+    { src: "/photos/revamp/electronics-bench.webp", alt: "A bench drill and instruments on a timber bench" },
+    { src: "/photos/revamp/coworking-lounge.webp", alt: "Sofas and round tables beside a sink" },
+    { src: "/photos/studio/3d-print-detail.webp", alt: "Detail of a 3D print" },
+    { src: "/photos/studio/cnc-spindle.webp", alt: "The CNC router spindle" },
+    { src: "/photos/studio/electronics-desk.webp", alt: "Equipment on the electronics workbench" },
+    { src: "/photos/studio/laser-front.webp", alt: "Front view of the laser cutter" },
+    { src: "/photos/studio/laser-head.webp", alt: "The cutting head inside the laser cutter" },
+    { src: "/photos/studio/oscilloscope-bench.webp", alt: "An oscilloscope on the electronics bench" },
+  ] satisfies Photo[],
+};

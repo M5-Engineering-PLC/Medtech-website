@@ -28,7 +28,7 @@ test("the bar has no What we do, an EAB Fellowship item through the redirect, an
 test("the Studio gallery precedes the visit section after round three", () => {
   const route = read("app/(site)/studio/page.tsx");
   assert.match(route, /<FacilityList[\s\S]*visit=\{studioVisit\}/);
-  assert.match(route, /mediaGroups\.studio\.photos/);
+  assert.match(route, /studioGallery\.photos/);
   assert.match(read("components/sections/FacilityList.tsx"), /<StudioGallery[\s\S]*studio-visit/);
 });
 

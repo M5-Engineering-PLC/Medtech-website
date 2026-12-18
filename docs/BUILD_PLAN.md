@@ -163,6 +163,7 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-18 | Home hero dots and autoplay | The review branch used manual dots; the live MedTech site used an active pill with progress, a 6.5-second timer, and a pause control | The owner chose the live controls. Autoplay holds on hover, on keyboard focus, and while the tab is hidden. Play clears the keyboard hold. Reduced motion disables autoplay. The responsive building photo opens the hero |
 | 2026-12-18 | Fellowship card summary | The longer approved summary occupied more lines than Prototype and Train | The owner asked to shorten it on Home and About. Both cards read "An intensive ten-month programme to identify, invent and implement solutions to real clinical needs." |
 | 2026-12-18 | What we do card photos, round 3 | The three Home cards use separate photographs | Prototype uses `3d-print-detail.webp`, Train uses `bootcamp-room.webp`, and Fellowship uses `park-standing.webp` |
+| 2026-12-18 | Media description, round 3 | The Studio gallery is on Studio | Remove "and the studio" from the Media description |
 
 ## 10. Design system v2
 
