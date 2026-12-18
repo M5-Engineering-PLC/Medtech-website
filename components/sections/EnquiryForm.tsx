@@ -60,14 +60,14 @@ export function EnquiryForm({
     <form className="relative flex max-w-2xl flex-col gap-5" onSubmit={onSubmit} aria-busy={state === "sending"}>
       <fieldset disabled={state === "sending"} className="contents">
         <div className="grid gap-5 md:grid-cols-2">
-          <label className="flex flex-col gap-2">
-            <span className="field-label">{labels.name}</span>
-            <input type="text" name="name" autoComplete="name" required maxLength={120} className="field" />
-          </label>
-          <label className="flex flex-col gap-2">
-            <span className="field-label">{labels.email}</span>
-            <input type="email" name="email" autoComplete="email" required maxLength={200} className="field" />
-          </label>
+          <div className="well-field">
+            <label htmlFor="enquiry-name" className="well-label">{labels.name}</label>
+            <input id="enquiry-name" type="text" name="name" autoComplete="name" required maxLength={120} className="well-control" />
+          </div>
+          <div className="well-field">
+            <label htmlFor="enquiry-email" className="well-label">{labels.email}</label>
+            <input id="enquiry-email" type="email" name="email" autoComplete="email" required maxLength={200} className="well-control" />
+          </div>
         </div>
 
         {/* 2026-09-25: the honeypot. Hidden from people and assistive technology;
@@ -79,14 +79,15 @@ export function EnquiryForm({
           </label>
         </div>
 
-        <label className="flex flex-col gap-2">
-          <span className="field-label">{labels.reason}</span>
+        <div className="well-field">
+          <label htmlFor="enquiry-reason" className="well-label">{labels.reason}</label>
           <span className="select-wrap">
             <select
+              id="enquiry-reason"
               name="reason"
               value={reason.value}
               onChange={(event) => setReason({ query: routeTopic.query, value: event.target.value })}
-              className="field"
+              className="well-control"
             >
               {topics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
@@ -95,12 +96,12 @@ export function EnquiryForm({
               ))}
             </select>
           </span>
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-2">
-          <span className="field-label">{labels.message}</span>
-          <textarea name="message" rows={5} required maxLength={5000} className="field" />
-        </label>
+        <div className="well-field">
+          <label htmlFor="enquiry-message" className="well-label">{labels.message}</label>
+          <textarea id="enquiry-message" name="message" rows={5} required maxLength={5000} className="well-control" />
+        </div>
       </fieldset>
 
       <button type="submit" disabled={state === "sending"} className="button button-green w-full sm:w-auto sm:self-start">

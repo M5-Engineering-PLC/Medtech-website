@@ -1133,6 +1133,20 @@
     border-block: 1px solid var(--color-border-soft);
     padding-block: 1rem;
     color: var(--color-fg);
+    font-size: var(--text-body);
+  }
+
+  .contact-heading {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .contact-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--color-accent-strong);
   }
 
   .contact-panel .inner-kicker {
@@ -1175,7 +1189,6 @@
     min-height: var(--spacing-hit);
     align-content: center;
     overflow-wrap: anywhere;
-    font-size: var(--text-fine);
     font-weight: 700;
   }
 
@@ -1252,7 +1265,7 @@
     opacity: 0.6;
   }
 
-  select.field {
+  .select-wrap select.well-control {
     appearance: none;
     padding-right: 2.5rem;
   }
@@ -2219,6 +2232,7 @@ body:has(.liquid-home) .review-palette {
   font-weight: 750;
   font-size: var(--text-fine);
 }
+.contact-heading .inner-kicker { margin-bottom: 0; }
 .inner-section { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .inner-section[data-tone="surface"] { background: light-dark(#eaf0ed, #14201b); }
 .inner-band { padding-block: clamp(2.7rem, 5vw, 6rem); }

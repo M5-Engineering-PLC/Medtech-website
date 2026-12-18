@@ -13,6 +13,8 @@ const TOUCH_GRACE_MS = 50;
 export function PluckScript() {
   useEffect(() => {
     const root = document.documentElement;
+    const onKeyDown = () => { root.dataset.input = "keyboard"; };
+    const onPointerDown = () => { root.dataset.input = "pointer"; };
     const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
     let armed: HTMLElement | null = null;
     let last: { x: number; y: number } | undefined;
@@ -85,6 +87,8 @@ export function PluckScript() {
     };
 
     root.dataset.pluck = "on";
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerout", onOut);
     document.addEventListener("pointerdown", onDown, { passive: true });
@@ -94,6 +98,8 @@ export function PluckScript() {
     document.addEventListener("transitioncancel", onEnd);
     return () => {
       delete root.dataset.pluck;
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerout", onOut);
       document.removeEventListener("pointerdown", onDown);
