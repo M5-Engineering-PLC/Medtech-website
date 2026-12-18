@@ -36,7 +36,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         name={site.name}
         institution={site.institution}
         logo={logo}
-        mark={available(site.mark)}
         cta={studioVisit.action}
         copy={navCopy}
         wordmark={wordmarkCopy}
@@ -49,7 +48,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         longName={site.longName}
         institution={site.institution}
         wordmark={wordmarkCopy}
-        mark={available(site.mark)}
         socialAccounts={socialAccounts}
       />
       <FellowshipStatus message={navCopy.fellowshipStatus} />

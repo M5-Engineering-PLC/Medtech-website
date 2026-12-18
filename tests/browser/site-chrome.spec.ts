@@ -168,7 +168,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await expect(overlay).toBeHidden();
     await page.clock.runFor(1);
     await expect(status).toHaveText("Opening East Africa Biodesign");
-    await expect(overlay.locator("svg")).toBeVisible();
+    await expect(overlay.locator("img")).toBeVisible();
     if (reducedMotion === "reduce") {
       expect(await overlay.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
       await page.keyboard.press("Escape");

@@ -18,7 +18,6 @@ export type SiteNavProps = {
   name: string;
   institution: string;
   logo?: Photo;
-  mark?: Photo;
   cta: NavItem;
   copy: typeof navCopy;
   wordmark: typeof wordmarkCopy;
@@ -28,7 +27,7 @@ export type SiteNavProps = {
 
 type Lens = { left: number; width: number; shown: boolean };
 
-export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordmark, tone }: SiteNavProps) {
+export function SiteNav({ items, name, institution, logo, cta, copy, wordmark, tone }: SiteNavProps) {
   const pathname = usePathname();
   const [hovered, setHovered] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>({ left: 0, width: 0, shown: false });
@@ -61,7 +60,7 @@ export function SiteNav({ items, name, institution, logo, mark, cta, copy, wordm
         <div className="nav-island mx-auto">
           <div className="nav-island-inner flex items-center justify-between">
             <Link href="/" aria-label={copy.home} className="shrink-0 rounded-full px-1.5">
-              <Wordmark name={name} institution={institution} logo={logo} mark={mark} copy={wordmark} />
+              <Wordmark name={name} institution={institution} logo={logo} copy={wordmark} />
             </Link>
 
             <nav aria-label={copy.label} className="relative hidden lg:block" onMouseLeave={() => setHovered(null)}>

@@ -2145,7 +2145,7 @@ body:has(.liquid-home) .review-palette {
 }
 .footer-top { border-bottom: 1px solid var(--color-footer-rule); }
 .footer-brand { display: flex; align-items: center; gap: .55rem; }
-.footer-mark { width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-surface); padding: .2rem; }
+.footer-mark { width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: white; padding: .2rem; }
 .footer-brand-detail { margin-left: .6rem; font-size: var(--text-fine); font-weight: 500; color: var(--color-footer-fg-muted); }
 .footer-pages, .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: var(--text-fine); }
 .footer-hours, .footer-fineprint { font-size: var(--text-fine); color: var(--color-footer-fg-muted); }
@@ -2232,14 +2232,13 @@ body:has(.liquid-home) .review-palette {
   text-wrap: balance;
 }
 html[data-fellowship-pending] .fellowship-status { display: grid; }
-.fellowship-status svg {
+.fellowship-status img {
   width: min(42vw, 32dvh, 14rem);
   height: auto;
-  fill: currentColor;
-  translate: 2% 0;
+  border-radius: 50%;
+  background: white;
+  padding: .5rem;
 }
-.fellowship-status .green-circle { fill: light-dark(#075e45, #52bf96); }
-.fellowship-status .red-lane { fill: light-dark(#df2f32, #ff6062); }
 @media (prefers-reduced-motion: no-preference) {
   .fellowship-status { animation: handoff-fade var(--motion-quick) linear; }
   .fellowship-status > * { animation: handoff-arrive var(--motion-glide) var(--ease-out-expo) both; }

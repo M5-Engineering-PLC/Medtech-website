@@ -1,18 +1,10 @@
-// The one footer every page shares. Compact: the mark and pages on one line, every way to reach us on the next.
-/*
-  Work order 2026-12-04: each detail appears once, here. Design pass
-  2026-12-08: the footer was taller than a phone screen; it is now two rows
-  and a fine print line, set like the title block of a drawing sheet. It uses
-  its own footer colour roles so every line clears 4.5:1 on its ground.
-*/
-
 import { ReviewPalette } from "./ReviewPalette";
 import { NavAnchor } from "@/components/chrome/NavAnchor";
 import { Pluck } from "@/components/ui/Pluck";
-import Image from "next/image";
+import { BrandMark } from "./BrandMark";
 
 import type { SocialId } from "@/content/site";
-import type { NavItem, Photo } from "@/content/types";
+import type { NavItem } from "@/content/types";
 import type { wordmarkCopy } from "@/content/ui";
 
 import { SocialIcon } from "./SocialIcon";
@@ -29,17 +21,16 @@ export type SiteFooterProps = {
   longName: string;
   institution: string;
   wordmark: typeof wordmarkCopy;
-  mark?: Photo;
   socialAccounts: { id: SocialId; label: string; href: string }[];
 };
 
-export function SiteFooter({ items, contact, longName, institution, wordmark, mark, socialAccounts }: SiteFooterProps) {
+export function SiteFooter({ items, contact, longName, institution, wordmark, socialAccounts }: SiteFooterProps) {
   return (
     <footer className="site-footer relative overflow-hidden">
       <div className="shell relative">
         <div className="footer-top">
           <p className="footer-brand font-display text-sub font-bold tracking-tight">
-            {mark && <Image className="footer-mark" src={mark.src} alt="" width={320} height={320} sizes="36px" />}
+            <BrandMark className="footer-mark" sizes="36px" />
             <span>{wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span></span>
             <span className="footer-brand-detail">
               {longName}, {institution}
