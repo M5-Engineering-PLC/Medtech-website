@@ -18,7 +18,7 @@ import type { Person, ServiceCard, Value } from "./types";
 export const aboutHero = {
   title: "About",
   lead: "MedTech Accelerator, Kenyatta University",
-  image: { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", focus: "59% 50%" },
+  image: { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", focus: "75% 50%" },
   standfirst:
     "MedTech Accelerator is a Kenyatta University project building East Africa's capacity to design, develop and deliver its own medical technologies. We work with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda to train innovators, incubate ideas and open our facilities.",
 };
