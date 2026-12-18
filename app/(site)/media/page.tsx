@@ -23,9 +23,8 @@ export const metadata = pageMetadata({ title: mediaCopy.title, description: sear
 
 export default async function MediaPage() {
   const linkedIn = await publicPosts();
-  const { fellowship, studio, visits } = mediaGroups;
+  const { fellowship, visits } = mediaGroups;
   const fellowshipPhotos = fellowship.photos.flatMap((photo) => available(photo) ?? []);
-  const studioPhotos = studio.photos.flatMap((photo) => available(photo) ?? []);
   const visitPhotos = visits.photos.flatMap((photo) => available(photo) ?? []);
   const newsletters = posts.map(withPhoto);
   const { newsletterStories, eventStories } = mediaStories(newsletters, events.map(withPhoto), availablePostParagraphs);
@@ -48,11 +47,6 @@ export default async function MediaPage() {
         <Section id="fellowship-photos">
           <EabLockup title={fellowship.title} word={fellowship.lockup} />
           <FellowshipPhotoGallery photos={fellowshipPhotos} copy={galleryCopy.lightbox} />
-        </Section>
-      )}
-      {studioPhotos.length > 0 && (
-        <Section title={studio.title} tone="surface">
-          <MediaPhotoGrid photos={studioPhotos} copy={galleryCopy.lightbox} wideFirst />
         </Section>
       )}
       {visitPhotos.length > 0 && (
