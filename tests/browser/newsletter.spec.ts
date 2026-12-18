@@ -15,6 +15,10 @@ test("both arrows loop through uniform covers and image-free issues open directl
   await cover.click();
   const reader = page.getByRole("dialog", { name: /First bootcamp/i });
   await expect(reader).toBeVisible();
+  await expect(reader.getByRole("img")).toHaveCount(0);
+  await expect(reader.locator("header")).toHaveCSS("padding", "0px");
+  await expect(reader.locator("header")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(reader.locator(".story-paper")).toHaveCSS("scale", "none");
   await page.mouse.click(5, 5);
   await expect(reader).toBeHidden();
   await expect(cover).toBeFocused();

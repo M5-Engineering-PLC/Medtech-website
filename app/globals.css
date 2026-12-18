@@ -168,6 +168,7 @@
   --media-shift: .5rem;
   --media-counter: 2rem;
   --reader-start: .97;
+  --reader-peak: 1.012;
   --darkroom-veil: color-mix(in srgb, var(--color-photo-scrim) 20%, transparent);
 }
 
@@ -3037,10 +3038,6 @@ html:has(.story-dialog[open]) body { padding-inline-end: var(--story-scrollbar, 
   color: var(--color-accent);
 }
 .story-paper[data-no-photo] .story-copy { margin: 0; padding-top: 4rem; }
-.story-paper[data-no-photo] header {
-  background: var(--color-bg-muted);
-  padding: clamp(2rem, 8vw, 6rem) 1rem;
-}
 .story-close {
   position: absolute;
   z-index: var(--z-close);
