@@ -23,6 +23,17 @@ test("the lab shows all twelve live-site photographs without a scroll reveal", a
   for (const photo of await photos.all()) await expect(photo).toBeVisible();
 });
 
+test("hover leaves the lab photo and its crop still", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const tile = page.locator("#lab .rail-item").first();
+  await tile.hover();
+  const image = tile.locator("img");
+  await expect(image).toHaveCSS("scale", "none");
+  await expect(image).toHaveCSS("transform", "none");
+  await expect(image).toHaveCSS("transition-duration", "0s");
+});
+
 test("the mobile lab photographs keep a manual swipe row", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

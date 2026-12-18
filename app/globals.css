@@ -2045,10 +2045,6 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   .rail[data-mosaic] :is([data-span="big"], [data-span="wide"]) { grid-column: span 2; }
   .rail[data-mosaic] :is([data-span="big"], [data-span="tall"]) { grid-row: span 2; }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .rail[data-mosaic] img { transition: scale var(--liquid-ui) var(--ease-glide); }
-  .rail[data-mosaic] li:hover img { scale: 1.025; }
-}
 .story-photo { position: relative; overflow: hidden; aspect-ratio: 2.25; border-radius: 1.7rem; }
 .fellowship-story { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 5vw; }
 .fellowship-story .story-photo { aspect-ratio: 1.18; grid-area: 1 / 1; }
