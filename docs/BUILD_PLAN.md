@@ -160,6 +160,7 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-15 | Home lab photos | The live comparison shows 12 images. The owner requested the 11 tiles in this branch | Home v2 uses all 11 records in `content/home.ts`. No additional live images were imported |
 | 2026-12-17 | Media event links | The 12 December decision sent event cards to social posts. The Launchpad specification calls for reading in place | Event photographs and captions open the shared Media reader. It shows the stored summary and opens the LinkedIn post in the same tab |
 | 2026-12-18 | Home hero dots and autoplay | The review branch used manual dots; the live MedTech site used an active pill with progress, a 6.5-second timer, and a pause control | The owner chose the live controls. Rotation holds while the group is hovered or focused, and is off with reduced motion. The responsive building photo still opens the hero |
+| 2026-12-18 | Fellowship card summary | The longer approved summary occupied more lines than Prototype and Train | The owner asked to shorten it on Home and About. Both cards read "An intensive ten-month programme to identify, invent and implement solutions to real clinical needs." |
 
 ## 10. Design system v2
 

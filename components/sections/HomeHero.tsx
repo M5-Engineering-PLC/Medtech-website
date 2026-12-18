@@ -81,7 +81,8 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
           <picture key={photo.src} className="hero-photo" data-layer={layer} data-fading={active && frame.active !== frame.previous || undefined} style={focalStyle(photo)}>
             {index === 0 && <source media={portraitQuery} srcSet={mobile.srcSet} sizes={mobile.sizes} />}
             <Image
-              src={photo.src} alt={active ? photo.alt : ""} fill sizes="100vw" loading="eager"
+              src={photo.src} alt={active ? photo.alt : ""} fill sizes="100vw"
+              loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               onLoad={() => {
                 ready.current.add(index);

@@ -124,6 +124,8 @@
   --hero-dot-active: 1.75rem;
   --hero-dot-hit: 1.25rem;
   --hero-control-gap: 0.375rem;
+  --hero-control-bottom: 1.75rem;
+  --hero-control-edge: calc(var(--spacing-gutter) + 2rem);
   --hero-pause-offset: 0.5rem;
   --hero-control-blur: 10px;
   --color-hero-dot: #ffffff8c;
@@ -136,7 +138,8 @@
 
   /* Shared Home and About photo cards. */
   --service-gap: clamp(0.75rem, 1.7vw, 1.5rem);
-  --service-inset: clamp(1rem, 2vw, 1.65rem);
+  --service-inset-block: clamp(1rem, 2vw, 1.65rem);
+  --service-inset-inline: 1rem;
   --service-copy-gap: 0.5rem;
   --service-copy-width: 30ch;
   --service-photo-room: clamp(5rem, 8vw, 8rem);
@@ -889,7 +892,7 @@
     display: grid;
     justify-items: start;
     gap: var(--service-copy-gap);
-    padding: var(--service-inset);
+    padding: var(--service-inset-block) var(--service-inset-inline);
   }
 
   .service-card-copy h3 { font-size: var(--text-title); font-weight: 750; }
@@ -902,10 +905,6 @@
   @media (hover: hover) and (pointer: fine) {
     .service-card-copy p { opacity: 0; }
     .service-card:is(:hover, :focus-within) .service-card-copy p { opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .service-card-copy p { transition: opacity var(--motion-quick); }
   }
 
   /* Partners: a hairline-divided grid, logos muted until hover or focus. */
@@ -1958,7 +1957,9 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .liquid-pill:active { transform: scale(.97); }
 .liquid-pill:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 7px #063e29; }
 .hero-slide-controls {
-  position: relative;
+  position: absolute;
+  inset-inline-end: var(--hero-control-edge);
+  bottom: var(--hero-control-bottom);
   display: flex;
   align-items: center;
   flex: none;
@@ -2010,6 +2011,9 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .hero-slide-button:focus-visible { outline-color: var(--color-on-dark); box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-slide-dot[data-running] > span::after { animation: hero-dot-fill var(--hero-slide-duration) linear both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-button { display: none; }
 }
 @keyframes hero-dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .liquid-band { max-width: 100rem; margin: auto; padding: clamp(4.5rem, 8vw, 9rem) var(--liquid-pad) 0; }
@@ -2082,7 +2086,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   .hero-foreground::before { background: linear-gradient(transparent 22%, #00160e44 39%, #011810bf 62%, #011810ed); }
   .hero-photo img { object-position: var(--focus-narrow, 49% center); }
   .liquid-hero h1 { font-size: clamp(1.8rem, 9vw, 3.9rem); line-height: 1.09; }
-  .hero-slide-controls { align-self: center; }
+  .hero-slide-controls { position: relative; inset: auto; align-self: center; }
   .hero-slide-dot { min-width: var(--spacing-hit); }
 }
 @media (width < 40rem) {

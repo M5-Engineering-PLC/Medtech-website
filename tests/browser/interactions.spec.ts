@@ -85,6 +85,12 @@ for (const path of ["/", "/about"]) {
       const before = await link.boundingBox();
       await card.hover();
       await expect(copy).toHaveCSS("opacity", "1");
+      expect(await copy.evaluate(async (paragraph) => {
+        await document.fonts.ready;
+        const range = document.createRange();
+        range.selectNodeContents(paragraph);
+        return range.getClientRects().length;
+      })).toBe(3);
       await expect(image).toHaveCSS("transform", "none");
       await expect(image).toHaveCSS("scale", "none");
       expect(await link.boundingBox()).toEqual(before);

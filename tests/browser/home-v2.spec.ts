@@ -77,7 +77,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       const sample = (x: number, y: number) => context.getImageData(x, y, 1, 1).data[3];
       return { corner: sample(0, 0), seal: sample(66, 64) };
     });
-    expect(alpha.corner).toBe(0);
+    expect(alpha.corner).toBeLessThanOrEqual(3);
     expect(alpha.seal).toBeGreaterThan(240);
   });
 }

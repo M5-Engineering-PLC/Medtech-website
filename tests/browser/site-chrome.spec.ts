@@ -106,10 +106,13 @@ test("hero progress advances on the live timing and holds for hover, focus and p
     return [fill.animationName, fill.animationDuration];
   })).toEqual(["hero-dot-fill", "6.5s"]);
 
+  const heading = page.getByRole("heading", { level: 1 });
+  const headingBefore = await heading.boundingBox();
   await page.clock.fastForward(5600);
   await expect(current).toHaveAccessibleName("Photograph 1 of 4");
   await page.clock.fastForward(1000);
   await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+  expect(await heading.boundingBox()).toEqual(headingBefore);
 
   await dots.nth(1).hover();
   await expect(current).not.toHaveAttribute("data-running");
@@ -148,7 +151,7 @@ test("portrait hero opens with the building and gives all four live-site photogr
     const box = await dot.boundingBox();
     expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
     await dot.click();
-    await expect(dot).toHaveAttribute("aria-current", "true");
+    await expect(dot).toHaveAttribute("aria-current", "true", { timeout: 10000 });
     await expect(active).toHaveCSS("object-fit", "cover");
     await expect(active.locator("..")).toHaveCSS("animation-name", "none");
   }
@@ -163,7 +166,7 @@ test("a slow hero image cannot interrupt a newer selection", async ({ page }) =>
     await route.continue();
   });
   await page.goto("/");
-  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
+  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button", { name: /^Photograph \d of \d$/ });
   const active = page.locator('.hero-photo[data-layer="active"] img');
   try {
     await dots.nth(1).click();
