@@ -36,6 +36,7 @@ test("the home page has the fellowship container and no About or studio band", (
   const page = read("app/(site)/page.tsx");
   assert.match(page, /FellowshipPanel/);
   assert.doesNotMatch(page, /ServiceCards|TeamGrid|Gallery/);
+  assert.match(read("components/sections/HomeStories.tsx"), /<ServiceCards items=\{services\}/);
   assert.match(home, /eabiodesign\.org/);
 });
 

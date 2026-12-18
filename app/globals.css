@@ -134,6 +134,14 @@
   --color-hero-control-hover: #04281bad;
   --color-hero-control-border: light-dark(#ffffff5c, #a1b6ac);
 
+  /* Shared Home and About photo cards. */
+  --service-gap: clamp(0.75rem, 1.7vw, 1.5rem);
+  --service-inset: clamp(1rem, 2vw, 1.65rem);
+  --service-copy-gap: 0.5rem;
+  --service-copy-width: 30ch;
+  --service-photo-room: clamp(5rem, 8vw, 8rem);
+  --service-scrim: color-mix(in srgb, var(--color-photo-scrim) 78%, transparent);
+
   /*
     3c. Radius scale. The revamp config sets radius 22 (content/design.ts):
     cards, the nav island, the hero glass and gallery tiles use it. Chips,
@@ -844,36 +852,60 @@
     -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.28);
   }
 
-  /* What we do: tall photo cards. */
+  .service-cards {
+    display: grid;
+    gap: var(--service-gap);
+  }
+
+  #what-we-do .service-cards { margin-top: var(--service-gap); }
+
+  @media (width > 56.25rem) {
+    .service-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
   .service-card {
-    min-height: 26rem;
+    display: flex;
+    align-items: end;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block-start: var(--service-photo-room);
     border-radius: var(--radius-lg);
     background: var(--color-photo-scrim);
     color: var(--color-on-dark);
     box-shadow: var(--shadow-1);
   }
 
-  @media (min-width: 48rem) {
-    .service-card {
-      min-height: 32rem;
-    }
+  .service-card-photo { z-index: -2; }
+
+  .service-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(transparent, var(--service-scrim) var(--service-photo-room), var(--color-photo-scrim));
   }
 
-  .service-card > :has(> .stretch) {
-    background: linear-gradient(180deg, light-dark(transparent, rgb(8 23 18 / 0.76)), light-dark(transparent, rgb(8 23 18 / 0.92)));
+  .service-card-copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--service-copy-gap);
+    padding: var(--service-inset);
   }
 
-  .service-card .link-arrow {
-    margin-top: 1rem;
-    color: var(--color-on-dark-muted);
-  }
-
-  .service-card:hover .link-arrow {
+  .service-card-copy h3 { font-size: var(--text-title); font-weight: 750; }
+  .service-card-copy p {
+    max-inline-size: var(--service-copy-width);
+    min-block-size: 3lh;
     color: var(--color-on-dark);
   }
 
-  .service-card:hover .arrow {
-    transform: translateX(3px);
+  @media (hover: hover) and (pointer: fine) {
+    .service-card-copy p { opacity: 0; }
+    .service-card:is(:hover, :focus-within) .service-card-copy p { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-card-copy p { transition: opacity var(--motion-quick); }
   }
 
   /* Partners: a hairline-divided grid, logos muted until hover or focus. */
@@ -1982,10 +2014,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 @keyframes hero-dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .liquid-band { max-width: 100rem; margin: auto; padding: clamp(4.5rem, 8vw, 9rem) var(--liquid-pad) 0; }
 .liquid-band h2 { font-size: clamp(2.1rem, 4vw, 4.6rem); }
-.story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
-.story-cards li { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.5vw, 3rem); border-radius: 1.7rem; background: light-dark(white, #1b2923); }
-.story-cards h3 { font-size: clamp(1.45rem, 2vw, 2rem); font-weight: 750; letter-spacing: -.035em; }
-.story-cards p, .fellowship-story p { line-height: 1.65; margin: 1rem 0 1.3rem; color: light-dark(#384940, #cadaD2); }
+.fellowship-story p { line-height: 1.65; margin: 1rem 0 1.3rem; color: light-dark(#384940, #cadaD2); }
 .story-link, .footer-link {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -2048,10 +2077,9 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   .site-nav[data-condensed="true"] .nav-island-inner { gap: .45rem; padding: .12rem .35rem; }
 }
 @media (width <= 56.25rem) {
-  .story-cards, .fellowship-story { grid-template-columns: 1fr; }
+  .fellowship-story { grid-template-columns: 1fr; }
   .fellowship-story .story-photo { grid-area: auto; aspect-ratio: 1.55; }
   .story-photo { aspect-ratio: 1.2; }
-  .story-cards p { margin: .6rem 0; }
 }
 @media (width <= 50rem), (orientation: portrait) {
   .hero-foreground { flex-direction: column; align-items: start; justify-content: end; padding-bottom: max(1.5rem, 4svh, env(safe-area-inset-bottom)); }
@@ -2200,9 +2228,6 @@ body:has(.liquid-home) .review-palette {
   .inner-intro { font-size: 1rem; }
   .inner-band { padding-block: 2.25rem; }
   .liquid-band { padding-top: 2.6rem; }
-  .story-cards { gap: .6rem; margin-top: 1rem; }
-  .story-cards li { padding: .85rem 1rem; border-radius: var(--radius-lg); }
-  .story-cards p { margin-block: .35rem; }
   .rail[data-mosaic] .rail-track { padding-block: 0 .25rem; }
   .rail[data-mosaic] .rail-item { width: 84%; }
   .rail[data-bleed] .rail-item { width: 82vw; }
