@@ -23,19 +23,20 @@ test("the mobile sheet scrolls to Book a visit on a short viewport", async ({ pa
 
 test("the first backdrop tap after a clickless swipe closes the lightbox", async ({ page }) => {
   await page.goto("/media");
-  await page.getByRole("button", { name: "Tall stools along a wooden bench" }).click();
-  const lightbox = page.getByRole("dialog", { name: "Tall stools along a wooden bench" });
+  await expect(page.getByRole("heading", { name: "Studio", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "A group on a red carpet beside a Transforming African MedTech conference wall" }).click();
+  const lightbox = page.getByRole("dialog", { name: "A group on a red carpet beside a Transforming African MedTech conference wall" });
   const backdrop = lightbox.locator(".lightbox-bar");
   const touch = { pointerId: 2, pointerType: "touch", isPrimary: true };
   await backdrop.dispatchEvent("pointerdown", { ...touch, clientX: 350 });
   await backdrop.dispatchEvent("pointerup", { ...touch, clientX: 160 });
-  const nextPhoto = page.getByRole("dialog", { name: "A dark sofa and round tables" });
+  const nextPhoto = page.getByRole("dialog", { name: "A group beside a Biodesign banner in an open workspace" });
   await expect(nextPhoto).toBeVisible();
 
   await nextPhoto.locator(".lightbox-bar").click();
   await expect(nextPhoto).toBeHidden();
 
-  await page.getByRole("button", { name: "Tall stools along a wooden bench" }).click();
+  await page.getByRole("button", { name: "A group on a red carpet beside a Transforming African MedTech conference wall" }).click();
   await backdrop.dispatchEvent("pointerdown", { ...touch, clientX: 350 });
   await backdrop.dispatchEvent("pointerup", { ...touch, clientX: 160 });
   const nextBackdrop = nextPhoto.locator(".lightbox-bar");

@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 
-type Drag = { x: number; y: number; offset: number };
+import { milliseconds, token } from "@/components/media/story-flight";
+
+type Drag = { x: number; y: number; offset: number; start?: number };
 
 function cardStride(track: HTMLElement) {
-  return track.clientWidth * parseFloat(getComputedStyle(track).getPropertyValue("--stride")) / 100;
+  return track.getBoundingClientRect().width * parseFloat(getComputedStyle(track).getPropertyValue("--stride")) / 100;
 }
 
 export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly { id: string }[]) {
@@ -28,10 +30,9 @@ export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly 
 
   function animate(track: HTMLElement) {
     if (!travel.current || matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches) return;
-    const css = getComputedStyle(track);
     glide.current = track.animate([{ transform: `translateX(${travel.current}px)` }, { transform: "none" }], {
-      duration: parseFloat(css.getPropertyValue("--motion-glide")),
-      easing: css.getPropertyValue("--ease-out-expo"),
+      duration: milliseconds(token("--motion-glide")),
+      easing: token("--ease-out-expo"),
     });
   }
 
@@ -72,9 +73,10 @@ export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly 
       }
       const track = event.currentTarget;
       track.setPointerCapture(event.pointerId);
+      gesture.start ??= track.getBoundingClientRect().left - track.parentElement!.getBoundingClientRect().left;
       glide.current?.cancel();
       const limit = track.clientWidth;
-      gesture.offset = Math.max(-limit, Math.min(limit, dx));
+      gesture.offset = Math.max(-limit, Math.min(limit, gesture.start + dx));
       track.style.transform = `translateX(${gesture.offset}px)`;
     },
     onPointerUp: finish,

@@ -15,6 +15,10 @@ test("both arrows loop through uniform covers and image-free issues open directl
   await cover.click();
   const reader = page.getByRole("dialog", { name: /First bootcamp/i });
   await expect(reader).toBeVisible();
+  await expect(reader.getByRole("img")).toHaveCount(0);
+  await expect(reader.locator("header")).toHaveCSS("padding", "0px");
+  await expect(reader.locator("header")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(reader.locator(".story-paper")).toHaveCSS("scale", "none");
   await page.mouse.click(5, 5);
   await expect(reader).toBeHidden();
   await expect(cover).toBeFocused();
@@ -52,6 +56,7 @@ test("rapid steps and keyboard navigation keep the correct issue through Back", 
   const books = page.locator(".book");
   await page.getByRole("button", { name: "Next newsletter" }).dblclick();
   await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
   await expect(books.nth(2)).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(books.nth(3)).toBeFocused();
@@ -80,4 +85,59 @@ test("the desktop reader fills the photo column while only the article moves", a
   await expect(reader.getByRole("link", { name: "View on LinkedIn" })).toBeVisible();
   await page.goBack();
   await expect(reader).toBeHidden();
+});
+
+for (const [width, diameter] of [[390, 48], [1440, 56]]) {
+  test(`shelf controls at ${width}px sit below the cards and advance a single issue`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/media");
+    const shelf = page.locator(".bookshelf");
+    await shelf.scrollIntoViewIfNeeded();
+    const row = (await shelf.locator(".book-window").boundingBox())!;
+    const previous = (await shelf.locator(".book-prev").boundingBox())!;
+    const next = shelf.locator(".book-next");
+    const right = (await next.boundingBox())!;
+    expect(previous.width).toBe(diameter);
+    expect(right.height).toBe(diameter);
+    expect(previous.y).toBeGreaterThanOrEqual(row.y + row.height);
+    expect(right.y).toBe(previous.y);
+    expect((previous.x + right.x + right.width) / 2).toBeCloseTo(row.x + row.width / 2, 0);
+    const books = shelf.locator(".book");
+    const start = (await books.first().boundingBox())!;
+    for (const issue of [1, 2]) {
+      await next.click();
+      await expect.poll(async () => (await books.nth(issue).boundingBox())!.x).toBeCloseTo(start.x, 0);
+    }
+  });
+}
+
+test("a second press continues from the rendered position during the 480ms glide", async ({ page }) => {
+  await page.goto("/media");
+  await page.locator(".bookshelf").scrollIntoViewIfNeeded();
+  const motion = await page.locator(".book-next").evaluate(async (button: HTMLButtonElement) => {
+    const track = document.querySelector(".book-track")!;
+    const incoming = track.children[1];
+    const x = () => incoming.getBoundingClientRect().x;
+    const start = x();
+    const press = async () => {
+      button.click();
+      await Promise.resolve();
+      const [animation] = track.getAnimations();
+      animation.pause();
+      animation.currentTime = 0;
+      return animation;
+    };
+    const first = await press();
+    const duration = first.effect!.getTiming().duration;
+    first.currentTime = 100;
+    const middle = x();
+    const second = await press();
+    const resumed = x();
+    second.finish();
+    return { start, duration, middle, resumed, end: x() };
+  });
+  expect(motion.duration).toBe(480);
+  expect(motion.middle).toBeLessThan(motion.start);
+  expect(motion.resumed).toBeCloseTo(motion.middle, 1);
+  expect(motion.end).toBeLessThan(motion.resumed);
 });

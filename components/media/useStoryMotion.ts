@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { dialogueFrame, flight, paperMask, play, storyOrigin, token, type StoryOrigin } from "./story-flight";
+import { dialogueFrame, flight, paperMask, play, settlePaper, storyOrigin, token, type StoryOrigin } from "./story-flight";
 
 type Active = { stop: () => void; returning?: ReturnType<typeof flight>; id?: string };
 const motionAllowed = () => !matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches;
@@ -60,10 +60,11 @@ export function useStoryMotion() {
   function enter(dialog: HTMLDialogElement, id: string, animated: boolean, origin?: StoryOrigin) {
     const reversed = active.current?.id === id ? active.current.returning?.current() : undefined;
     settle();
-    if (!animated || !motionAllowed()) return;
+    if (!motionAllowed()) return;
     const { paper, photo, copy } = parts(dialog);
-    if (!origin || !photo) {
+    if (!animated || !origin || !photo) {
       track([
+        settlePaper(paper),
         play(paper, [{ transform: `scale(${token("--reader-start")})` }, { transform: "none" }], "--motion-glide"),
         play(paper, [{ opacity: 0 }, { opacity: 1 }], "--motion-swift", "--ease-fade"),
       ], () => {});
@@ -71,10 +72,11 @@ export function useStoryMotion() {
     }
     const from = reversed ?? origin.frame;
     const moving = flight(dialog, origin.photo, from, dialogueFrame(photo));
+    moving.animation.onfinish = () => moving.image.remove();
     const visible = origin.visual.style.opacity;
     const hideSource = requestAnimationFrame(() => { origin.visual.style.opacity = "0"; });
     track([
-      moving.animation,
+      moving.animation, settlePaper(paper),
       play(paper, [
         { clipPath: paperMask(paper, from.rect), transform: `scale(${token("--reader-start")})` },
         { clipPath: fullMask, transform: "none" },
@@ -92,7 +94,7 @@ export function useStoryMotion() {
     const source = storyOrigin(visual);
     const { paper, photo, copy } = parts(dialog);
     const moving = active.current?.returning;
-    const from = moving?.current() ?? (photo ? dialogueFrame(photo) : undefined);
+    const from = moving?.image.isConnected ? moving.current() : photo && dialogueFrame(photo);
     const photoPixels = source?.photo ?? photo?.querySelector("img");
     const clipPath = getComputedStyle(paper).clipPath;
     const opacity = getComputedStyle(copy).opacity;

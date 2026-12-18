@@ -90,6 +90,14 @@ export function play(
   });
 }
 
-function milliseconds(value: string) {
+export function milliseconds(value: string) {
   return parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+}
+
+export function settlePaper(paper: HTMLElement) {
+  return play(paper, [
+    { scale: "1", easing: token("--ease-glide") },
+    { scale: token("--reader-peak"), offset: .38, easing: token("--ease-glide") },
+    { scale: "1" },
+  ], "--motion-swift", "--ease-fade", "--motion-glide");
 }

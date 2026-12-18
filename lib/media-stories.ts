@@ -12,9 +12,9 @@ export type MediaStory = StorySource & {
   paragraphs: string[];
 };
 
-export function mediaStories(
+export function mediaStories<Event extends StorySource>(
   newsletters: StorySource[],
-  events: StorySource[],
+  events: Event[],
   paragraphsFor: (id: string) => string[],
 ) {
   const ids = new Set([...newsletters, ...events].map(({ id }) => id));
@@ -22,7 +22,7 @@ export function mediaStories(
   const newsletterStories = newsletters.map((post): MediaStory => ({
     ...post, kind: "newsletter", paragraphs: paragraphsFor(post.id),
   }));
-  const eventStories = events.map((event): MediaStory => {
+  const eventStories = events.map((event): MediaStory & Event => {
     let id = event.id;
     if (used.has(id)) {
       do { id = `event-${id}`; } while (ids.has(id) || used.has(id));

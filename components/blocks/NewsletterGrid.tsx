@@ -7,7 +7,7 @@ import type { StoryCaption } from "@/lib/media-stories";
 import { useShelf } from "./useShelf";
 
 // A 16:9 photo needs a third more pixels across when cropped to a 4:3 cover.
-const coverSizes = "(min-width: 64rem) min(calc(32vw - 3rem), 22rem), (min-width: 40rem) calc(48vw - 2.5rem), calc(102vw - 3rem)";
+const coverSizes = "(min-width: 64rem) min(calc(40vw - 2rem), 30rem), (min-width: 40rem) calc(56vw - 1rem), calc(112vw - 2rem)";
 
 export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
   const row = useRef<HTMLDivElement>(null);
@@ -17,10 +17,6 @@ export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
 
   return (
     <div className="bookshelf" role="group" aria-label="Newsletters" aria-roledescription="carousel">
-      <button className="book-control book-prev"
-        aria-label="Previous newsletter" onClick={(event) => step(-1, !event.detail)}>
-        <Arrow back />
-      </button>
       <div className="book-window">
         <div className="book-track" ref={row} {...gestures} onKeyDown={(event) => {
           const index = Array.from(event.currentTarget.children).indexOf(event.target as Element);
@@ -50,10 +46,16 @@ export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
           ))}
         </div>
       </div>
-      <button className="book-control book-next"
-        aria-label="Next newsletter" onClick={(event) => step(1, !event.detail)}>
-        <Arrow />
-      </button>
+      <div className="book-controls">
+        <button className="book-control book-prev"
+          aria-label="Previous newsletter" onClick={() => step(-1)}>
+          <Arrow back />
+        </button>
+        <button className="book-control book-next"
+          aria-label="Next newsletter" onClick={() => step(1)}>
+          <Arrow />
+        </button>
+      </div>
       <span className="sr-only" aria-live="polite">{items[current]?.title}</span>
     </div>
   );
