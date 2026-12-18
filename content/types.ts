@@ -7,8 +7,8 @@ export type NavItem = { label: string; href: string; short?: string; newTab?: bo
 /** `focus` is the CSS object-position that keeps faces in frame; `focusNarrow` replaces it below 64rem (phones, upright tablets). `whole` shows the full frame, for group photographs that no crop can hold. */
 export type Photo = { src: string; alt: string; focus?: string; focusNarrow?: string; whole?: boolean };
 
-/** An event card on Media: links to its social post once the address is supplied. */
-export type EventCard = { id: string; title: string; date?: string; summary: string; image: Photo; href?: string; source?: string };
+/** An event card on Media. The YYYY-MM month sorts cards independently of the display date. */
+export type EventCard = { id: string; title: string; date?: string; month: string; summary: string; image: Photo; href?: string; source?: string };
 
 export type Partner = { id: string; name: string; href: string; logo?: Photo };
 

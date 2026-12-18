@@ -51,8 +51,8 @@ export const mediaGroups = {
   This list is not a feed: a newer post has to be added here.
 */
 
-const post = (id: string, title: string, date: string, summary: string, src: string, alt: string, urn: string): EventCard => ({
-  id, title, date, summary, image: { src, alt }, href: `https://www.linkedin.com/feed/update/urn:li:${urn}/`, source: "LinkedIn",
+const post = (id: string, title: string, date: string, month: string, summary: string, src: string, alt: string, urn: string): EventCard => ({
+  id, title, date, month, summary, image: { src, alt }, href: `https://www.linkedin.com/feed/update/urn:li:${urn}/`, source: "LinkedIn",
 });
 
 export const events: EventCard[] = [
@@ -60,6 +60,7 @@ export const events: EventCard[] = [
     "industry-seminar",
     "Industry seminar with Isaiah Okoth",
     "November 2026",
+    "2026-11",
     "Isaiah Okoth of Xenopia Group joined the MSc Medical Device Innovation students at Kenyatta University to talk about starting from the problem and its root cause.",
     "/photos/events/li-industry-seminar.webp",
     "Students and staff standing together in a classroom",
@@ -69,6 +70,7 @@ export const events: EventCard[] = [
     "faculty-brown",
     "Meet a faculty member: Dr. Cyan Brown",
     "September 2026",
+    "2026-09",
     "Dr. Cyan Brown serves as faculty for East Africa Biodesign, coaching and teaching teams and supporting two startups spun out of the program.",
     "/photos/events/li-faculty-brown.webp",
     "Three people beside a Stanford Biodesign banner",
@@ -78,6 +80,7 @@ export const events: EventCard[] = [
     "esidai-butaro",
     "EsidAI at the Butaro Dialogues",
     "July 2026",
+    "2026-07",
     "U-von Health showcased EsidAI, a clinical decision support tool in development for earlier assessment of obstructed labour risk, at the Butaro Dialogues in Rwanda.",
     "/photos/events/li-esidai.webp",
     "A presenter with a conference lanyard standing beside a screen",
@@ -87,6 +90,7 @@ export const events: EventCard[] = [
     "innoheza-butaro",
     "InnoHeza at the Butaro Dialogues",
     "July 2026",
+    "2026-07",
     "The InnoHeza team joined the Butaro Dialogues on maternal and newborn health and reaffirmed its work towards ending preventable maternal deaths.",
     "/photos/events/li-butaro-panel.webp",
     "A panel on stage in front of a maternal and newborn health backdrop",
@@ -96,6 +100,7 @@ export const events: EventCard[] = [
     "innoheza-pph",
     "Acting fast on postpartum haemorrhage",
     "July 2026",
+    "2026-07",
     "\"PPH doesn't wait, so we've got to act now and fast.\" East Africa Biodesign on InnoHeza's work to end postpartum haemorrhage in East Africa.",
     "/photos/events/li-innoheza.webp",
     "MedTech logo",
@@ -105,6 +110,7 @@ export const events: EventCard[] = [
     "hello-april",
     "Hello April",
     "April 2026",
+    "2026-04",
     "A new month to innovate, design and create solutions that matter.",
     "/photos/events/li-hello-april.webp",
     "A graphic reading Happy New Month",
@@ -114,6 +120,7 @@ export const events: EventCard[] = [
     "imnhc-sessions",
     "Sessions for mothers and babies at IMNHC 2026",
     "March 2026",
+    "2026-03",
     "Sessions for mothers and their babies at the International Maternal Newborn Health Conference, with a visit to Phoenix Medical Systems.",
     "/photos/events/li-imnhc-booth.webp",
     "Visitors and exhibitors at a conference stand with newborn care equipment",
@@ -123,6 +130,7 @@ export const events: EventCard[] = [
     "imnhc-reflection",
     "Need-driven innovation for better outcomes",
     "March 2026",
+    "2026-03",
     "At the IMNHC 2026 conference: better outcomes for mothers and newborns need need-driven innovation, strong clinical partnerships and solutions designed for adoption from the start.",
     "/photos/events/li-imnhc-banner.webp",
     "A delegate beside an International Maternal Newborn Health Conference banner",
@@ -132,6 +140,7 @@ export const events: EventCard[] = [
     "innovator-faces",
     "Meet the faces behind the innovation",
     "March 2026",
+    "2026-03",
     "East Africa Biodesign introduces the people behind health innovation for mothers and children, through their childhood photographs.",
     "/photos/events/li-faces.webp",
     "Two childhood photographs with captions about the innovators",
@@ -141,6 +150,7 @@ export const events: EventCard[] = [
     "faculty-wanyoro",
     "Meet a faculty member: Prof. Anthony Wanyoro",
     "March 2026",
+    "2026-03",
     "Prof. Anthony Wanyoro works with fellows on clinical immersion and needs research, which he considers the DNA of any innovation.",
     "/photos/events/li-faculty-wanyoro.webp",
     "A clinician in a white coat talking with a visitor at a desk",

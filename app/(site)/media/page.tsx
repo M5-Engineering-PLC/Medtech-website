@@ -38,7 +38,7 @@ export default async function MediaPage() {
         </Section>
         {eventStories.length > 0 && (
           <Section id="events" title={mediaCopy.events} tone="surface">
-            <EventCards items={eventStories.map(({ id, title, date, image }) => ({ id, title, date, image }))} />
+            <EventCards items={eventStories} />
           </Section>
         )}
       </StoryReaderProvider>

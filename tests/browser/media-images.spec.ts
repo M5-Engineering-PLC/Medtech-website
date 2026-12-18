@@ -63,3 +63,26 @@ test("the reader stops enlarging the shelf cover even if its image is still load
   const frame = await imageFrame(page.getByRole("dialog", { name: externship }).getByRole("img"));
   expect(frame.filters).not.toContainEqual(expect.stringContaining("blur("));
 });
+
+test("text-only readers align the heading, date, and body like photo readers", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const { id, date } of [
+    { id: "needs-screening", date: "March 2025" },
+    { id: "stanford-visit", date: "May 2025" },
+  ]) {
+    await page.goto(`/media?story=${id}`);
+    const reader = page.getByRole("dialog");
+    const heading = reader.getByRole("heading");
+    const dateLabel = reader.getByText(date, { exact: true });
+    const firstParagraph = reader.locator(".story-prose p").first();
+    await expect(dateLabel).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+
+    const headingBox = (await heading.boundingBox())!;
+    const dateBox = (await dateLabel.boundingBox())!;
+    const paragraphBox = (await firstParagraph.boundingBox())!;
+    expect(headingBox.x).toBeCloseTo(paragraphBox.x, 0);
+    expect(dateBox.x).toBeCloseTo(paragraphBox.x, 0);
+  }
+});

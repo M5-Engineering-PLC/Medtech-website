@@ -22,8 +22,8 @@ function eventCard({ id, title, date, image }: StoryCaption) {
   );
 }
 
-export function EventCards({ items }: { items: StoryCaption[] }) {
-  const ordered = items.toSorted((a, b) => (Date.parse(b.date ?? "") || 0) - (Date.parse(a.date ?? "") || 0));
+export function EventCards({ items }: { items: (StoryCaption & { month: string })[] }) {
+  const ordered = items.toSorted((a, b) => b.month.localeCompare(a.month));
   const recent = ordered.length >= 3 ? ordered.splice(0, 3) : [];
   return (
     <>
