@@ -1,10 +1,6 @@
-// The six core values as a wheel, after the work order's reference graphics, in the logo colours.
-/*
-  Each value is a segment with its own icon. The wheel is decorative for a
-  screen reader; the same values follow as a list with one line each, so
-  nothing is held only in the picture.
-*/
+"use client";
 
+import { useState } from "react";
 import type { Value } from "@/content/types";
 import { ValueIcon } from "@/components/blocks/ValueIcon";
 
@@ -26,11 +22,26 @@ const point = (radius: number, degrees: number) => {
 const arc = (outer: number, inner: number, from: number, to: number) =>
   `M ${point(outer, from)} A ${outer} ${outer} 0 0 1 ${point(outer, to)} L ${point(inner, to)} A ${inner} ${inner} 0 0 0 ${point(inner, from)} Z`;
 
+const hoverMode = () => document.documentElement.dataset.vValues !== "click";
+
 export function ValuesWheel({ values, centre }: { values: Value[]; centre: string }) {
+  const [selected, select] = useState<Value | null>(null);
   const step = 360 / values.length;
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,34rem)_1fr] lg:gap-16">
-      <svg viewBox="0 0 600 600" className="mx-auto w-full max-w-[34rem]" aria-hidden="true">
+    <div
+      className="values-stage"
+      data-open={selected ? "" : undefined}
+      onPointerLeave={(event) => {
+        if (hoverMode() && event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) select(null);
+      }}
+      onBlur={(event) => {
+        if (hoverMode() && !event.currentTarget.contains(event.relatedTarget)) select(null);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") select(null);
+      }}
+    >
+      <svg viewBox="0 0 600 600" className="values-wheel" role="group" aria-label={centre}>
         {values.map((value, index) => {
           const from = -90 - step / 2 + index * step + 1.5;
           const to = from + step - 3;
@@ -38,7 +49,26 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
           const tone = TONES[index % TONES.length];
           const [ix, iy] = point(200, mid).split(" ").map(Number);
           return (
-            <g key={value.id} className={tone.text}>
+            <g
+              key={value.id}
+              className={tone.text}
+              role="button"
+              tabIndex={0}
+              aria-label={value.name}
+              aria-pressed={selected?.id === value.id}
+              onPointerMove={(event) => {
+                // Moving the wheel under a stationary pointer must not select another sector.
+                if (hoverMode() && event.pointerType === "mouse") select(value);
+              }}
+              onFocus={() => { if (hoverMode()) select(value); }}
+              onClick={() => select(value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  select(value);
+                }
+              }}
+            >
               <path d={arc(RIM, INNER, from, to)} className={tone.body} />
               <path d={arc(OUTER, RIM + 4, from, to)} className={tone.rim} />
               <ValueIcon icon={value.icon} x={ix} y={iy - 18} />
@@ -57,14 +87,14 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
         </text>
       </svg>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {values.map((value, index) => (
-          <li key={value.id} className={`value-item ${TONES[index % TONES.length].text}`}>
-            <p className="font-display text-lead font-bold">{value.name}</p>
-            <p className="mt-1 text-fg-muted">{value.line}</p>
-          </li>
+      <div className="values-details" aria-live="polite" aria-atomic="true">
+        {values.map((value) => (
+          <div key={value.id} className="value-detail" aria-hidden={selected?.id !== value.id}>
+            <h3 className="text-head text-fg">{value.name}</h3>
+            <p className="text-lead text-fg-muted">{value.line}</p>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 // The leadership team: a portrait where one is supplied with consent, initials otherwise.
 
-import Image from "next/image";
-
+import { PhotoFrame } from "@/components/blocks/PhotoFrame";
 import type { Person } from "@/content/types";
 
 const initials = (name: string) =>
@@ -16,12 +15,12 @@ const initials = (name: string) =>
 
 export function TeamGrid({ people }: { people: Person[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+    <ul className="team-grid">
       {people.map((person) => (
         <li key={person.id} className="team-card">
           <div className="relative aspect-[4/5] overflow-hidden bg-accent-quiet">
             {person.portrait ? (
-              <Image src={person.portrait.src} alt={person.portrait.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="portrait object-cover object-top" />
+              <PhotoFrame photo={person.portrait} sizes="(min-width: 1248px) 288px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="portrait" />
             ) : (
               <span aria-hidden="true" className="brand-panel team-initials portrait absolute inset-0 grid place-items-center">
                 {initials(person.name)}

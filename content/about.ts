@@ -5,20 +5,19 @@
   - Core values become a wheel graphic with all six values. The old block
     talked mostly about the Biodesign programme and its buttons led nowhere,
     so it is gone.
-  - Leadership photos for June Madete, Kenneth Iloka and Jacqueline Muitungu
-    come from the CDIE site. Others show initials until a photo with consent
-    is supplied.
+  - Leadership cards use approved portraits where available and initials
+    elsewhere.
   - The partner strip and the studio gallery are removed from this page.
   - "What we do" moves here from the navigation and the home page.
 */
 
-import { bootcampRoom, externshipLab, fellowsPark } from "./photos";
+import { bootcampRoom, fellowsPark } from "./photos";
 import type { Person, ServiceCard, Value } from "./types";
 
 export const aboutHero = {
-  eyebrow: "About us",
-  title: "MedTech Accelerator, Kenyatta University",
-  image: externshipLab,
+  title: "About",
+  lead: "MedTech Accelerator, Kenyatta University",
+  image: { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", focus: "75% 50%" },
   standfirst:
     "MedTech Accelerator is a Kenyatta University project building East Africa's capacity to design, develop and deliver its own medical technologies. We work with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda to train innovators, incubate ideas and open our facilities.",
 };
@@ -36,14 +35,6 @@ export const vision = {
 export const whatWeDo = {
   eyebrow: "What we do",
   title: "Prototype, train, and grow innovators",
-  /*
-    2026-12-12 (old-site text review, REPORT.md): replaces the old second
-    "What is our mission?" paragraph. Drafted for review; not yet in the
-    client's final document. The "2.5-year" and "2024" phrasing is dropped,
-    as the final document asks.
-  */
-  standfirst:
-    "Our aim is a lasting health technology innovation ecosystem in East Africa. With Stanford Biodesign, the University of Global Health Equity and the University of Rwanda, we bring academic, local and international partners together to train the people who teach innovation, run the East Africa Biodesign Fellowship, and give innovators the space and tools to turn ideas into working devices, in service of global health equity.",
 };
 
 export const services: ServiceCard[] = [
@@ -89,7 +80,8 @@ export const fellowshipDetail = {
     "Fellows work in two teams, at Kenyatta University in Nairobi and the University of Global Health Equity in Kigali, immersed in the East African healthcare system.",
     "Identify: fellows work inside clinical settings to find and validate unmet needs. Invent: needs become concepts, prototyped in the Accelerator's facilities. Implement: fellows plan the path to adoption, from regulation and business to reaching patients.",
   ],
-  image: externshipLab,
+  // Opening slide at eabiodesign.org/images/photo-team.jpg, 2026-12-18.
+  image: { src: "/photos/fellows/eab-team.webp", alt: "EAB fellows and faculty in front of the East Africa Biodesign banners" },
 };
 
 /*
@@ -140,7 +132,16 @@ const portrait = (id: string, name: string) => ({ src: `/team/${id}.jpg`, alt: `
   Iloka pointed to Noel Waithaka's profile, so it is left out.
 */
 export const leadership: Person[] = [
-  { id: "fidelis-kilonzo", name: "Dr. Eng. Fidelis Kilonzo", role: "Principal Investigator" },
+  {
+    id: "fidelis-kilonzo",
+    name: "Dr. Eng. Fidelis Kilonzo",
+    role: "Principal Investigator",
+    portrait: {
+      src: "/photos/revamp/hero-7i4a0365.webp",
+      alt: "Dr. Eng. Fidelis Kilonzo speaking beside an East Africa Biodesign banner",
+      focus: "20% 50%",
+    },
+  },
   { id: "june-madete", name: "Dr. June Madete", role: "Principal Investigator", portrait: portrait("june-madete", "Dr. June Madete"), linkedin: "https://www.linkedin.com/in/junemadete/" },
   { id: "anthony-wanyoro", name: "Prof. Anthony Wanyoro", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("anthony-wanyoro", "Prof. Anthony Wanyoro"), linkedin: "https://www.linkedin.com/in/anthony-wanyoro-37839512a/" },
   { id: "kenneth-iloka", name: "Dr. Kenneth Iloka", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("kenneth-iloka", "Dr. Kenneth Iloka"), linkedin: "https://www.linkedin.com/in/kenneth-iloka-phd-b781a416/" },
