@@ -3088,3 +3088,16 @@ html:has(.story-dialog[open]) body { padding-inline-end: var(--story-scrollbar, 
   .story-paper, .story-close { background: Canvas; color: CanvasText; outline: .125rem solid CanvasText; }
   .media-event-trigger:focus-visible::before { outline-color: Highlight; }
 }
+
+/* Dev review panel: rendered only when NEXT_PUBLIC_REVIEW_VARIANTS=1 */
+.review-variants {
+  position: fixed; inset-inline-start: 1rem; inset-block-end: 1rem; z-index: 90;
+  max-inline-size: 18rem; padding: .75rem 1rem; border-radius: var(--radius-md);
+  background: var(--color-bg-raised); color: var(--color-fg);
+  box-shadow: 0 .5rem 2rem color-mix(in srgb, var(--color-fg) 18%, transparent);
+  font-size: .8125rem;
+}
+.review-variants summary { cursor: pointer; font-weight: 700; }
+.review-variants fieldset { margin-block-start: .5rem; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.review-variants legend { font-weight: 600; inline-size: 100%; }
+.review-variants label { display: inline-flex; gap: .35rem; align-items: center; }
