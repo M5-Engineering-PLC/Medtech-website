@@ -41,7 +41,8 @@ test("mobile footer keeps the final links paired and contact details in bounds",
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 800 });
     const footer = page.locator("footer");
-    await expect(footer.locator(".footer-hours")).toBeVisible();
+    await expect(footer.locator(".footer-phones")).toBeVisible();
+    await expect(footer.locator(".footer-online")).toBeVisible();
     expect(await footer.evaluate((node) => {
       const links = node.querySelectorAll(".footer-pages a");
       return links[3].getBoundingClientRect().top === links[4].getBoundingClientRect().top &&
