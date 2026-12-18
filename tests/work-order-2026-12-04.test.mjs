@@ -25,11 +25,11 @@ test("the bar has no What we do, an EAB Fellowship item through the redirect, an
   assert.doesNotMatch(nav, /label: "Launchpad Design Studio"/);
 });
 
-test("the Studio route ends with its visit section and has no photo carousel", () => {
+test("the Studio gallery precedes the visit section after round three", () => {
   const route = read("app/(site)/studio/page.tsx");
   assert.match(route, /<FacilityList[\s\S]*visit=\{studioVisit\}/);
-  assert.doesNotMatch(route, /StudioPhotos|studioPhotos|studioDetails/);
-  assert.equal(statSync("components/sections/StudioPhotos.tsx", { throwIfNoEntry: false }), undefined);
+  assert.match(route, /mediaGroups\.studio\.photos/);
+  assert.match(read("components/sections/FacilityList.tsx"), /<StudioGallery[\s\S]*studio-visit/);
 });
 
 test("the home page has the fellowship container and no About or studio band", () => {

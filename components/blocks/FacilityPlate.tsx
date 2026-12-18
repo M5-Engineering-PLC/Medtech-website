@@ -28,8 +28,8 @@ function Emphasis({ text, words }: { text: string; words: string[] }) {
   );
 }
 
-export function FacilityPlate({ items }: { items: readonly Facility[] }) {
-  const [activeId, setActiveId] = useState<string>();
+export function FacilityPlate({ items, initial }: { items: readonly Facility[]; initial?: string }) {
+  const [activeId, setActiveId] = useState(initial);
   const open = items.findIndex((item) => item.id === activeId);
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -38,13 +38,14 @@ export function FacilityPlate({ items }: { items: readonly Facility[] }) {
   useEffect(() => {
     function followAnchor() {
       const index = items.findIndex((item) => item.id === location.hash.slice(1));
-      setActiveId(items[index]?.id);
-      if (index >= 0) list.current?.setAttribute("data-snap", "");
+      if (index < 0) return;
+      setActiveId(items[index].id);
+      list.current?.setAttribute("data-snap", "");
     }
     followAnchor();
     window.addEventListener("hashchange", followAnchor);
     return () => window.removeEventListener("hashchange", followAnchor);
-  }, [items]);
+  }, [items, initial]);
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = items.length - 1;
@@ -56,8 +57,8 @@ export function FacilityPlate({ items }: { items: readonly Facility[] }) {
     buttons.current[target]?.focus();
   }
 
-  function choose(index: number, snap: boolean) {
-    list.current?.toggleAttribute("data-snap", snap);
+  function choose(index: number) {
+    list.current?.removeAttribute("data-snap");
     setActiveId(open === index ? undefined : items[index].id);
   }
 
@@ -88,19 +89,19 @@ export function FacilityPlate({ items }: { items: readonly Facility[] }) {
         const photo = !failed.has(item.id) && item.photo;
         const unavailable = () => setFailed((prev) => new Set(prev).add(item.id));
         return (
-          <li key={item.id} data-after={open < index || undefined} data-open={expanded || undefined}
+          <li key={item.id} data-open={expanded || undefined}
             style={{ "--row": index } as CSSProperties}>
             <h2>
               <button ref={(node) => { buttons.current[index] = node; }} type="button"
                 id={item.id} className="plate-trigger" aria-label={item.name} title={item.name}
                 aria-expanded={expanded} aria-controls={`${item.id}-panel`}
-                onClick={(event) => choose(index, !event.detail)}
+                onClick={() => choose(index)}
                 onKeyDown={(event) => move(event, index)}>
                 <span className="plate-no">{String(index + 1).padStart(2, "0")}</span>
                 <span className="plate-name">{item.name}</span>
                 <span className="plate-word">{item.word}</span>
                 {photo && <span className="plate-thumb">
-                  <Image src={photo.src} alt="" fill sizes="(min-width: 64rem) 14rem, 1px" onError={unavailable} />
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 64rem) 14vw, 1px" onError={unavailable} />
                 </span>}
                 <span className="plate-plus" aria-hidden="true" />
               </button>
@@ -109,7 +110,7 @@ export function FacilityPlate({ items }: { items: readonly Facility[] }) {
               inert={!expanded}>
               <div className="plate-canvas">
                 {photo && <div className="plate-photo">
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 70rem) 48rem, 94vw" onError={unavailable} />
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 70rem) 36rem, 94vw" onError={unavailable} />
                 </div>}
                 <div className="plate-copy">
                   <div>

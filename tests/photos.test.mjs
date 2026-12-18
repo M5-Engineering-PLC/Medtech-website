@@ -8,15 +8,7 @@ const content = ["home", "studio", "media", "about", "photos"].map((name) => rea
 const exported = ["revamp", "fellows", "events", "studio"].flatMap((dir) => readdirSync(at(`public/photos/${dir}`)).map((file) => `public/photos/${dir}/${file}`));
 
 test("every new client photo is used and stays web-sized", () => {
-  const removedStudioCarouselPhotos = [
-    "public/photos/studio/3d-print-detail.webp",
-    "public/photos/studio/cnc-spindle.webp",
-    "public/photos/studio/electronics-desk.webp",
-    "public/photos/studio/laser-front.webp",
-    "public/photos/studio/laser-head.webp",
-    "public/photos/studio/oscilloscope-bench.webp",
-  ];
-  for (const file of exported.filter((path) => !path.startsWith("public/photos/revamp/") && !removedStudioCarouselPhotos.includes(path))) {
+  for (const file of exported.filter((path) => !path.startsWith("public/photos/revamp/"))) {
     assert.ok(content.includes(file.replace("public", "")), `${file} is not referenced`);
   }
   const added = ["building-corner", "meeting-table", "electronics-bench", "electronics-stools", "coworking-lounge"];

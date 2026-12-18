@@ -37,7 +37,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         institution={site.institution}
         logo={logo}
         mark={available(site.mark)}
-        cta={studioVisit.action}
+        cta={{ label: "Book a visit", ...studioVisit.action }}
         copy={navCopy}
         wordmark={wordmarkCopy}
         tone={navDesign.tone}

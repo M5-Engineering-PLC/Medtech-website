@@ -12,7 +12,13 @@ test("the list opens a single slat and returns to the list", async ({ page }) =>
   const first = row(page, "Electrical & Electronics Lab");
   const metal = row(page, "Metalworking");
   await expect(first).toHaveAttribute("aria-expanded", "false");
-  expect((await metal.boundingBox())!.y).toBeGreaterThan((await first.boundingBox())!.y);
+  const before = (await metal.boundingBox())!;
+  expect(before.y).toBe((await first.boundingBox())!.y);
+  expect(before.x).toBeGreaterThan((await first.boundingBox())!.x);
+  for (const word of await page.locator(".plate-word").all()) {
+    await expect(word).toHaveCSS("writing-mode", "vertical-rl");
+    await expect(word).toHaveText(/^\S+$/);
+  }
   await expect(metal).toHaveAttribute("aria-expanded", "false");
 
   await metal.click();
@@ -21,7 +27,14 @@ test("the list opens a single slat and returns to the list", async ({ page }) =>
   await expect(page.locator("#metalworking-panel img"))
     .toHaveAttribute("alt", "A bench drill press on a timber bench");
   await expect(first.locator(".plate-word")).toBeVisible();
-  expect((await first.boundingBox())!.width).toBeLessThan((await metal.boundingBox())!.width);
+  expect((await first.boundingBox())!.width).toBeLessThan(before.width);
+  expect((await metal.boundingBox())!.x).toBeLessThan(before.x);
+  const panel = page.locator("#metalworking-panel");
+  await expect(panel.locator("img")).toHaveCSS("object-fit", "contain");
+  await expect(panel.locator(".plate-copy")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  const photo = (await panel.locator("img").boundingBox())!;
+  expect(photo.x + photo.width).toBeLessThanOrEqual((await panel.locator(".plate-copy").boundingBox())!.x + 1);
+  expect((await row(page, "Co-Working").boundingBox())!.x).toBeLessThan(photo.x);
   await expect(page.locator("#metalworking-panel")).toContainText("Milling machines");
 
   await metal.click();
@@ -67,5 +80,80 @@ test("a deep link opens its facility and keeps keyboard navigation available", a
   await wood.press("Home");
   await page.keyboard.press("Enter");
   await expect(row(page, "Electrical & Electronics Lab")).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("main").getByRole("link", { name: "Book a visit" })).toHaveAttribute("href", "/contact?topic=facilities");
+  await expect(page.getByRole("main").getByRole("link", { name: "Book a visit" })).toHaveCount(0);
+  await expect(page.locator(".studio-visit .discover")).toHaveText("See it for yourself");
+  await expect(page.getByRole("main").getByRole("link", { name: "See it for yourself" })).toHaveAttribute("href", "/contact?topic=facilities");
+});
+
+test("query selection survives arrow focus and rapid switches settle on the last choice", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/studio?facility=robotics");
+  const robot = row(page, "Robotics");
+  await expect(robot).toHaveAttribute("aria-expanded", "true");
+  await robot.press("ArrowRight");
+  await expect(row(page, "3D Printing")).toBeFocused();
+  await expect(robot).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".plate-index [aria-expanded=true]")).toHaveCount(1);
+  await expect(robot).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#robotics-panel .plate-copy")).toHaveCSS("opacity", "1");
+});
+
+test("query selection stays open when a later hash is not a facility", async ({ page }) => {
+  await page.goto("/studio?facility=robotics");
+  const robot = row(page, "Robotics");
+  await expect(robot).toHaveAttribute("aria-expanded", "true");
+
+  await row(page, "Woodworking Workshop").click();
+  await expect(row(page, "Woodworking Workshop")).toHaveAttribute("aria-expanded", "true");
+  await page.evaluate(() => { location.hash = "main"; });
+  await expect(row(page, "Woodworking Workshop")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("step shows static mixed photos under reduced motion and advances in view", async ({ page }) => {
+  await page.goto("/studio");
+  const grid = page.locator(".studio-grid");
+  await grid.scrollIntoViewIfNeeded();
+  await expect(grid.locator("img")).toHaveCount(5);
+  const lead = grid.locator("img").first();
+  const initial = await lead.getAttribute("alt");
+  expect((await lead.boundingBox())!.width).toBeGreaterThan((await grid.locator("img").nth(1).boundingBox())!.width);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(grid.locator("img")).toHaveCount(10);
+  await expect(lead).not.toHaveAttribute("alt", initial!, { timeout: 10000 });
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(grid.locator("img")).toHaveCount(5);
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, "hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(grid.locator("img")).toHaveCount(10);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(grid.locator("img")).toHaveCount(5);
+});
+
+test("review marquee responds to dragging and releases with momentum", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/studio");
+  await page.evaluate(() => document.documentElement.setAttribute("data-v-studio-photos", "marquee"));
+  const rail = page.locator(".studio-marquee");
+  await rail.scrollIntoViewIfNeeded();
+  const strip = rail.locator(":scope > div");
+  await expect(strip).toHaveAttribute("style", /translate3d/);
+  const { x, y, width, height } = (await rail.boundingBox())!;
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  const left = (await strip.boundingBox())!.x;
+  await page.mouse.move(x + width / 4, y + height / 2, { steps: 5 });
+  expect((await strip.boundingBox())!.x).toBeLessThan(left - width / 5);
+  const dragged = (await strip.boundingBox())!.x;
+  await page.mouse.up();
+  await expect.poll(async () => (await strip.boundingBox())!.x).toBeLessThan(dragged);
+  await page.evaluate(() => document.documentElement.setAttribute("data-v-studio-photos", "step"));
+  await expect(page.locator(".studio-grid")).toBeVisible();
 });
