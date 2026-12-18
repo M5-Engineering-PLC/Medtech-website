@@ -2146,8 +2146,21 @@ body:has(.liquid-home) .review-palette {
 .footer-top { border-bottom: 1px solid var(--color-footer-rule); }
 .footer-brand { display: flex; align-items: center; gap: .55rem; }
 .footer-mark { width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: white; padding: .2rem; }
-.footer-brand-detail { margin-left: .6rem; font-size: var(--text-fine); font-weight: 500; color: var(--color-footer-fg-muted); }
-.footer-pages, .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: var(--text-fine); }
+.footer-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  column-gap: clamp(1.5rem, 5vw, 6rem);
+  font-size: var(--text-fine);
+}
+.footer-online { overflow-wrap: anywhere; text-align: right; }
+.footer-online ul { justify-content: flex-end; }
+.footer-hours { display: flex; align-items: center; min-height: var(--spacing-hit); }
+@media (width < 64rem) {
+  .footer-details { grid-template-columns: 1fr auto; }
+  .footer-online { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; text-align: left; }
+}
+.footer-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: var(--text-fine); }
 .footer-hours, .footer-fineprint { font-size: var(--text-fine); color: var(--color-footer-fg-muted); }
 .footer-fineprint { border-top: 1px solid var(--color-footer-rule); padding-block: .7rem; }
 .site-footer { margin-top: clamp(2.25rem, 5vw, 5rem); }
@@ -2167,8 +2180,9 @@ body:has(.liquid-home) .review-palette {
   .rail[data-bleed] .rail-item { width: 82vw; }
   .footer-top { display: block; padding-block: .65rem .3rem; }
   .footer-pages { column-gap: .85rem; }
-  .footer-brand-detail, .footer-optional, body:has(.liquid-home) .review-palette { display: none; }
-  .footer-details { flex-wrap: wrap; gap: .3rem; padding-block: .25rem; }
+  body:has(.liquid-home) .review-palette { display: none; }
+  .footer-details { grid-template-columns: 1fr; gap: .3rem; padding-block: .5rem; }
+  .footer-phones { display: flex; flex-wrap: wrap; gap: 0 1rem; }
   .footer-fineprint { padding-block: .5rem; }
 }
 

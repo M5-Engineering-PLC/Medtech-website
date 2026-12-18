@@ -32,9 +32,6 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
           <p className="footer-brand font-display text-sub font-bold tracking-tight">
             <BrandMark className="footer-mark" sizes="36px" />
             <span>{wordmark.lead}<span className="text-footer-accent">{wordmark.accent}</span></span>
-            <span className="footer-brand-detail">
-              {longName}, {institution}
-            </span>
           </p>
           <nav aria-label="Footer">
             <ul className="footer-pages">
@@ -50,39 +47,36 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, so
         </div>
 
         <div className="footer-details">
-          <ul className="footer-contacts">
-            <li>
-              <a href={`mailto:${contact.email}`} className="footer-link break-all font-semibold">
-                {contact.email}
-              </a>
-            </li>
+          <div className="footer-address">
+            <a href={contact.mapHref} target="_blank" rel="noreferrer" className="footer-link pluck">
+              <Pluck>{contact.location}</Pluck>
+              <span className="sr-only"> (opens in Google Maps in a new tab)</span>
+            </a>
+            <p className="footer-hours">{contact.hours}</p>
+          </div>
+          <ul className="footer-phones">
             {contact.phones.map((phone) => (
-              <li className="footer-optional" key={phone.href}>
-                <a href={phone.href} className="footer-link tabular-nums">
-                  {phone.label}
-                </a>
-              </li>
-            ))}
-            <li className="footer-hours footer-optional">
-              {/* 2026-12-12 (M5): plain hours, no open or closed state. */}
-              {contact.hours}
-            </li>
-            <li className="footer-optional">
-              <a href={contact.mapHref} target="_blank" rel="noreferrer" className="footer-link">
-                {contact.location}
-                <span className="sr-only"> (opens in Google Maps in a new tab)</span>
-              </a>
-            </li>
-          </ul>
-          <ul className="-ml-3 flex gap-1 md:ml-0 md:-mr-3" aria-label="Social media">
-            {socialAccounts.map((account) => (
-              <li key={account.id}>
-                <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="footer-social">
-                  <SocialIcon id={account.id} />
+              <li key={phone.href}>
+                <a href={phone.href} className="footer-link pluck tabular-nums">
+                  <Pluck>{phone.label}</Pluck>
                 </a>
               </li>
             ))}
           </ul>
+          <div className="footer-online">
+            <a href={`mailto:${contact.email}`} className="footer-link pluck font-semibold">
+              <Pluck>{contact.email}</Pluck>
+            </a>
+            <ul className="-ml-3 flex gap-1 md:ml-0 md:-mr-3" aria-label="Social media">
+              {socialAccounts.map((account) => (
+                <li key={account.id}>
+                  <a href={account.href} target="_blank" rel="noreferrer" aria-label={account.label} className="footer-social">
+                    <SocialIcon id={account.id} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <p className="footer-fineprint">
