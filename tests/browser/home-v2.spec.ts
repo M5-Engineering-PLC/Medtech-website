@@ -67,8 +67,9 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(logo).toHaveAttribute("src", /university-of-rwanda-transparent/);
     await expect(logo.locator("..")).toHaveCSS("background-color",
       colorScheme === "light" ? "rgb(255, 255, 255)" : "rgb(205, 214, 209)");
-    const alpha = await logo.evaluate(async (element: HTMLImageElement) => {
-      await element.decode();
+    await expect.poll(() => logo.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0),
+      { timeout: 15_000 }).toBe(true);
+    const alpha = await logo.evaluate((element: HTMLImageElement) => {
       const canvas = document.createElement("canvas");
       canvas.width = 300;
       canvas.height = 137;
