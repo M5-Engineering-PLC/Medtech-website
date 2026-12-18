@@ -2841,16 +2841,16 @@ html[data-fellowship-pending] .fellowship-status { display: grid; }
 .bookshelf {
   container-type: inline-size;
   position: relative;
-  --stride: 24;
+  --stride: 30;
   --gap: var(--media-gap);
-  --anchor: 33.333%;
+  --anchor: 50%;
 }
 .book-window { overflow: clip; }
 .book-track {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  padding-block: 2rem .5rem;
+  padding-block: 3rem 2rem;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
@@ -2888,13 +2888,11 @@ html[data-theme="dark"] .book-mark { filter: grayscale(1) invert(1); mix-blend-m
   transition: text-decoration-color var(--motion-swift) linear;
 }
 .book-date { display: block; margin-top: .375rem; color: var(--color-fg-muted); font-size: var(--text-nav); }
+.book-controls { display: flex; justify-content: center; gap: 1rem; }
 .book-control {
   display: grid;
   place-items: center;
-  position: absolute;
-  z-index: var(--z-selected);
-  top: calc(2rem + (var(--stride) * 1cqw - var(--gap)) * .375);
-  translate: 0 -50%;
+  transition: background-color var(--motion-quick) var(--ease-glide);
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
@@ -2903,12 +2901,23 @@ html[data-theme="dark"] .book-mark { filter: grayscale(1) invert(1); mix-blend-m
   box-shadow: 0 0 0 .125rem var(--color-surface), var(--shadow-2);
   cursor: pointer;
 }
-.book-prev { left: .75rem; }
-.book-next { right: .75rem; }
-.book-control:hover { background: var(--color-green-night); }
+.book-control:active { background: var(--color-green-night); transition: none; }
+.book[tabindex="0"] .book-cover {
+  transform: translateY(-1rem);
+  box-shadow: var(--shadow-2);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .book-cover {
+    transition: transform var(--motion-swift) var(--ease-glide), box-shadow var(--motion-swift) var(--ease-glide);
+  }
+  .book[tabindex="0"] .book-cover {
+    transition: transform var(--motion-glide) var(--ease-spring) var(--motion-step),
+      box-shadow var(--motion-swift) var(--ease-glide) var(--motion-step);
+  }
+}
 .book:focus-visible { outline-offset: -.25rem; }
 .book:active .book-cover { outline: .125rem solid var(--color-focus-inner); outline-offset: -.125rem; }
-.book-cover:not(:has(.book-mark))::after, .plate-thumb::before, .media-event-photo::after {
+.plate-thumb::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2918,24 +2927,20 @@ html[data-theme="dark"] .book-mark { filter: grayscale(1) invert(1); mix-blend-m
   clip-path: inset(0);
   transition: clip-path var(--motion-swift) var(--ease-glide);
 }
-.book:is(:hover, :focus-visible) .book-cover::after,
-.media-event:has(.media-event-trigger:is(:hover, :focus-visible)) .media-event-photo::after,
 .plate-trigger:is(:hover, :focus-visible) .plate-thumb::before {
   clip-path: inset(0 100% 0 0);
   transition: clip-path var(--motion-glide) var(--ease-out-expo);
 }
 .book:is(:hover, :focus-visible) .book-title { text-decoration-color: currentColor; }
 @media (width < 64rem) {
-  .bookshelf { --stride: 36; --gap: 1rem; --anchor: 50%; }
+  .bookshelf { --stride: 42; --gap: 1rem; }
 }
 @media (width < 40rem) {
-  .bookshelf { --stride: 76; }
+  .bookshelf { --stride: 84; }
   .book-control { width: 3rem; height: 3rem; }
-  .book-prev { left: .375rem; }
-  .book-next { right: .375rem; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .book .book-cover::after, .book .book-title, .plate-trigger .plate-thumb::before, .media-event-photo::after { transition: none !important; }
+  .book-control, .book .book-title, .plate-trigger .plate-thumb::before { transition: none !important; }
 }
 [data-issue="graduation-2025"] img { object-position: 45% 50%; }
 [data-issue="externship-experience"] img { object-position: 80% 50%; }

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 
-type Drag = { x: number; y: number; offset: number };
+type Drag = { x: number; y: number; offset: number; start?: number };
 
 function cardStride(track: HTMLElement) {
-  return track.clientWidth * parseFloat(getComputedStyle(track).getPropertyValue("--stride")) / 100;
+  return track.getBoundingClientRect().width * parseFloat(getComputedStyle(track).getPropertyValue("--stride")) / 100;
 }
 
 export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly { id: string }[]) {
@@ -72,9 +72,10 @@ export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly 
       }
       const track = event.currentTarget;
       track.setPointerCapture(event.pointerId);
+      gesture.start ??= track.getBoundingClientRect().left - track.parentElement!.getBoundingClientRect().left;
       glide.current?.cancel();
       const limit = track.clientWidth;
-      gesture.offset = Math.max(-limit, Math.min(limit, dx));
+      gesture.offset = Math.max(-limit, Math.min(limit, gesture.start + dx));
       track.style.transform = `translateX(${gesture.offset}px)`;
     },
     onPointerUp: finish,

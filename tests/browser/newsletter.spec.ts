@@ -52,6 +52,7 @@ test("rapid steps and keyboard navigation keep the correct issue through Back", 
   const books = page.locator(".book");
   await page.getByRole("button", { name: "Next newsletter" }).dblclick();
   await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
   await expect(books.nth(2)).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(books.nth(3)).toBeFocused();
@@ -81,3 +82,27 @@ test("the desktop reader fills the photo column while only the article moves", a
   await page.goBack();
   await expect(reader).toBeHidden();
 });
+
+for (const [width, diameter] of [[390, 48], [1440, 56]]) {
+  test(`shelf controls at ${width}px sit below the cards and advance a single issue`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/media");
+    const shelf = page.locator(".bookshelf");
+    await shelf.scrollIntoViewIfNeeded();
+    const row = (await shelf.locator(".book-window").boundingBox())!;
+    const previous = (await shelf.locator(".book-prev").boundingBox())!;
+    const next = shelf.locator(".book-next");
+    const right = (await next.boundingBox())!;
+    expect(previous.width).toBe(diameter);
+    expect(right.height).toBe(diameter);
+    expect(previous.y).toBeGreaterThanOrEqual(row.y + row.height);
+    expect(right.y).toBe(previous.y);
+    expect((previous.x + right.x + right.width) / 2).toBeCloseTo(row.x + row.width / 2, 0);
+    const books = shelf.locator(".book");
+    const start = (await books.first().boundingBox())!;
+    for (const issue of [1, 2]) {
+      await next.click();
+      await expect.poll(async () => (await books.nth(issue).boundingBox())!.x).toBeCloseTo(start.x, 0);
+    }
+  });
+}
