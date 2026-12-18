@@ -30,9 +30,9 @@ export function StudioGallery({ photos, title }: Gallery) {
     const variants = new MutationObserver(sync);
     variants.observe(document.documentElement, { attributeFilter: ["data-v-studio-photos"] });
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+      inView = entry.intersectionRatio >= 0.55;
       sync();
-    });
+    }, { threshold: 0.55 });
     observer.observe(node);
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);

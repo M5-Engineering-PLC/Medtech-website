@@ -112,6 +112,18 @@ test("step shows static mixed photos under reduced motion and advances in view",
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(grid.locator("img")).toHaveCount(10);
   await expect(lead).not.toHaveAttribute("alt", initial!, { timeout: 10000 });
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(grid.locator("img")).toHaveCount(5);
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, "hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(grid.locator("img")).toHaveCount(10);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(grid.locator("img")).toHaveCount(5);
 });
 
 test("review marquee responds to dragging and releases with momentum", async ({ page }) => {
@@ -128,7 +140,9 @@ test("review marquee responds to dragging and releases with momentum", async ({ 
   const left = (await strip.boundingBox())!.x;
   await page.mouse.move(x + width / 4, y + height / 2, { steps: 5 });
   expect((await strip.boundingBox())!.x).toBeLessThan(left - width / 5);
+  const dragged = (await strip.boundingBox())!.x;
   await page.mouse.up();
+  await expect.poll(async () => (await strip.boundingBox())!.x).toBeLessThan(dragged);
   await page.evaluate(() => document.documentElement.setAttribute("data-v-studio-photos", "step"));
   await expect(page.locator(".studio-grid")).toBeVisible();
 });

@@ -2732,8 +2732,12 @@ html[data-fellowship-pending] .fellowship-status { display: grid; }
     grid-template-rows: 1fr;
     width: var(--paper);
     background: var(--color-surface);
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 0 0 100%);
     transition: clip-path var(--move);
+  }
+  /* Keep the last panel beneath the new one until its leading edge reaches the rail. */
+  .plate-index[data-expanded] > li:not([data-open]) > .plate-panel {
+    transition: clip-path 0s var(--motion-glide);
   }
   [data-open] > .plate-panel { clip-path: inset(0); pointer-events: auto; z-index: 1; }
   .plate-canvas { display: grid; grid-template-columns: 58% 1fr; align-items: center; }
