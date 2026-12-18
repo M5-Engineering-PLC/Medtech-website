@@ -2128,6 +2128,7 @@ body:has(.liquid-home) .review-palette {
   font-weight: 750;
   font-size: var(--text-fine);
 }
+.contact-heading .inner-kicker { margin-bottom: 0; }
 .inner-section { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .inner-section[data-tone="surface"] { background: light-dark(#eaf0ed, #14201b); }
 .inner-band { padding-block: clamp(2.7rem, 5vw, 6rem); }

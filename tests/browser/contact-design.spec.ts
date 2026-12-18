@@ -17,6 +17,20 @@ test("contact details show labelled icons at the enquiry button's text size", as
   }
 });
 
+test("contact icons align with their headings on desktop and mobile", async ({ page }) => {
+  await page.goto("/contact");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const heading of await page.locator(".contact-heading").all()) {
+      const icon = await heading.locator("svg").boundingBox();
+      const label = await heading.locator(".inner-kicker").boundingBox();
+      expect(icon).not.toBeNull();
+      expect(label).not.toBeNull();
+      expect(Math.abs((icon!.y + icon!.height / 2) - (label!.y + label!.height / 2))).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test("contact form controls sit in soft wells and show a ring on keyboard focus", async ({ page }) => {
   await page.goto("/contact");
 
@@ -28,10 +42,24 @@ test("contact form controls sit in soft wells and show a ring on keyboard focus"
     await expect(control).toHaveClass(/\bwell-control\b/);
   }
 
-  const message = page.getByRole("textbox", { name: "Message" });
-  const restingShadow = await message.evaluate((element) => getComputedStyle(element).boxShadow);
-  await page.getByRole("button", { name: "Send enquiry" }).focus();
+  const name = page.getByRole("textbox", { name: "Your name" });
+  const restingShadow = await name.evaluate((element) => getComputedStyle(element).boxShadow);
+  await name.click();
+  await expect(page.locator("html")).toHaveAttribute("data-input", "pointer");
+  await expect.poll(() => name.evaluate((element) => getComputedStyle(element).boxShadow)).toBe(restingShadow);
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Shift+Tab");
-  await expect.poll(() => message.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-  await expect.poll(() => message.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(restingShadow);
+  await expect(page.locator("html")).toHaveAttribute("data-input", "keyboard");
+  await expect.poll(() => name.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(restingShadow);
+});
+
+test("empty contact submission marks the name field invalid", async ({ page }) => {
+  await page.goto("/contact");
+  const name = page.getByRole("textbox", { name: "Your name" });
+  const restingBackground = await name.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const restingShadow = await name.evaluate((element) => getComputedStyle(element).boxShadow);
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect.poll(() => name.evaluate((element) => element.matches(":user-invalid"))).toBe(true);
+  await expect.poll(() => name.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(restingBackground);
+  await expect.poll(() => name.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(restingShadow);
 });
