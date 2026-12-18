@@ -80,7 +80,7 @@ for (const variant of ["circle", "curtain"]) {
 
 test("EAB gets a single connection and document hint after load", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('link[rel="preconnect"][href="https://eabiodesign.org/"][crossorigin]')).toHaveCount(1);
+  await expect(page.locator('link[rel="preconnect"][href="https://eabiodesign.org/"]:not([crossorigin])')).toHaveCount(1);
   const rules = page.locator('script[type="speculationrules"]');
   await expect(rules).toHaveCount(1);
   expect(JSON.parse(await rules.innerText()).prefetch[0].urls).toEqual(["https://eabiodesign.org/"]);
