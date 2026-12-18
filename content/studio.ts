@@ -1,11 +1,14 @@
+import { externshipLab } from "./photos";
 import type { Photo } from "./types";
 
 export const studioHero = {
-  title: "Launchpad Design Studio",
+  title: "Studio",
   standfirst: "Launchpad, our design studio: sketching tools and CAD workstations at Kenyatta University.",
+  image: externshipLab,
 };
 
 export const studioMeta = {
+  title: "Launchpad Design Studio",
   description: "Explore Launchpad Design Studio at Kenyatta University, from electronics and robotics to 3D printing and laser cutting. Book a visit or ask to use a facility.",
 };
 

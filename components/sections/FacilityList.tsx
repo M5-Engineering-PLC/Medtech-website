@@ -3,15 +3,6 @@ import { PhotoStudy } from "@/components/blocks/PhotoStudy";
 import { StudioGallery, type Gallery } from "@/components/blocks/StudioGallery";
 import { DiscoverLink } from "@/components/ui/DiscoverLink";
 
-export function StudioHeading({ title, standfirst }: { title: string; standfirst: string }) {
-  return (
-    <header className="shell studio-heading">
-      <h1 className="story-heading">{title}</h1>
-      <p>{standfirst}</p>
-    </header>
-  );
-}
-
 type Props = {
   gallery: Gallery;
   mode: string;

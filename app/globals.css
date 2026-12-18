@@ -2229,7 +2229,23 @@ body:has(.liquid-home) .review-palette {
 }
 
 /* Shared inner heroes. Texture recipes from Liveblocks and fffuel gggrain. */
-.page-intro { position: relative; isolation: isolate; background: var(--color-bg); }
+.page-intro {
+  position: relative;
+  isolation: isolate;
+  background: var(--intro-wash, none) var(--color-bg);
+}
+.page-intro[data-layout="editorial"] {
+  --intro-wash: radial-gradient(ellipse at top right, var(--color-info-quiet), transparent 70%);
+  --intro-grain-mask: linear-gradient(to bottom, black 45%, transparent);
+}
+.page-intro[data-layout="left"] {
+  --intro-wash: radial-gradient(ellipse at bottom right, color-mix(in srgb, var(--color-warning) 15%, var(--color-bg)), transparent 72%);
+  --intro-grain-mask: linear-gradient(to bottom right, transparent, black 65%);
+}
+.page-intro[data-layout="compact"] {
+  --intro-wash: radial-gradient(ellipse at top left, var(--color-accent-quiet), transparent 75%);
+  --intro-grain-mask: radial-gradient(ellipse at top left, black 25%, transparent 82%);
+}
 .page-intro::after {
   content: "";
   position: absolute;
@@ -2238,12 +2254,14 @@ body:has(.liquid-home) .review-palette {
   pointer-events: none;
   background-image: var(--texture-grain);
   background-size: 180px 180px;
+  mask-image: var(--intro-grain-mask, none);
   mix-blend-mode: multiply;
   opacity: .08;
 }
 html[data-theme="dark"] .page-intro::after { mix-blend-mode: soft-light; opacity: .3; }
 html[data-v-hero-texture="second"] .page-intro {
   background:
+    var(--intro-wash, linear-gradient(transparent, transparent)),
     radial-gradient(120% 90% at 100% 0%, var(--color-accent-quiet), transparent 60%),
     radial-gradient(90% 90% at 0% 100%, var(--color-info-quiet), transparent 65%),
     var(--color-bg);
@@ -2262,8 +2280,12 @@ html[data-theme="dark"][data-v-hero-texture="second"] .page-intro::after { opaci
   padding-block: var(--band-y);
   min-height: 34rem;
 }
-.page-intro[data-layout="text"] .page-intro-layout { min-height: 28rem; }
-.page-intro[data-layout="compact"] .page-intro-layout { min-height: 20rem; padding-block: 3rem; }
+.page-intro[data-layout="editorial"] .page-intro-layout { min-height: 28rem; }
+.page-intro[data-layout="compact"] .page-intro-layout {
+  min-height: 0;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+}
 .page-intro h1 {
   max-width: none;
   font: 700 var(--text-hero)/1.02 var(--font-display);
@@ -2296,16 +2318,22 @@ html[data-theme="dark"][data-v-hero-texture="second"] .page-intro::after { opaci
   overflow: hidden;
   border-radius: var(--radius-card);
 }
+.page-intro[data-layout="editorial"] .page-intro-photo { aspect-ratio: 2 / 1; }
+.page-intro[data-layout="compact"] .page-intro-photo { aspect-ratio: 3 / 1; }
+@media (width < 64rem) {
+  .page-intro:is([data-layout="editorial"], [data-layout="left"]) .page-intro-layout { min-height: 0; }
+}
 @media (width >= 64rem) {
   .page-intro:has(.page-intro-photo) .page-intro-layout { grid-template-columns: 7fr 5fr; }
+  .page-intro[data-layout="compact"]:has(.page-intro-photo) .page-intro-layout { grid-template-columns: 2fr 1fr; }
   .page-intro[data-layout="right"] .page-intro-photo { aspect-ratio: 4 / 5; }
   .page-intro[data-layout="left"] .page-intro-photo { order: -1; }
   .page-intro[data-layout="left"] .page-intro-copy { align-self: end; }
-  html:not([data-v-hero-texture="second"]) .page-intro[data-layout="right"]::after {
-    mask-image: linear-gradient(to right, black 55%, transparent);
+  html:not([data-v-hero-texture="second"]) .page-intro[data-layout="right"] {
+    --intro-grain-mask: linear-gradient(to right, black 55%, transparent);
   }
-  html:not([data-v-hero-texture="second"]) .page-intro[data-layout="left"]::after {
-    mask-image: linear-gradient(to left, black 45%, transparent);
+  .page-intro[data-layout="left"] {
+    --intro-grain-mask: linear-gradient(to left, black 45%, transparent);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2314,34 +2342,6 @@ html[data-theme="dark"][data-v-hero-texture="second"] .page-intro::after { opaci
 }
 
 /* Public pages share the homepage's open canvas and photograph spacing. */
-.inner-hero { padding-block: clamp(2rem, 4vw, 4rem); }
-.inner-hero-layout[data-photo] {
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(1.25rem, 5vw, 5rem);
-}
-.inner-hero h1 {
-  max-width: 19ch;
-  font-size: clamp(2.5rem, 5.8vw, 6.2rem);
-  font-weight: 800;
-  letter-spacing: -.05em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-.inner-hero-photo {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-}
-.inner-hero-photo { aspect-ratio: 1.3; }
-.inner-intro {
-  max-width: 59ch;
-  margin-top: 1rem;
-  color: var(--color-fg-muted);
-  line-height: 1.65;
-  font-size: var(--text-lead);
-}
 .inner-kicker {
   margin-bottom: .65rem;
   color: var(--liquid-leaf);
@@ -2369,7 +2369,6 @@ html[data-theme="dark"][data-v-hero-texture="second"] .page-intro::after { opaci
 .rail-toggle { margin-top: .3rem; }
 .photo-row-head .eab-lockup { max-width: 16rem; }
 .contact-entry { padding-block: clamp(.85rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem); }
-.contact-entry h1 { margin-bottom: clamp(.85rem, 2vw, 1.5rem); }
 .footer-top, .footer-details {
   display: flex;
   align-items: center;
@@ -2399,11 +2398,7 @@ html[data-theme="dark"][data-v-hero-texture="second"] .page-intro::after { opaci
 .footer-fineprint { border-top: 1px solid var(--color-footer-rule); padding-block: .7rem; }
 .site-footer { margin-top: clamp(2.25rem, 5vw, 5rem); }
 @media (width < 48rem) {
-  .inner-hero { padding-block: 1.35rem; }
-  .inner-hero-layout[data-photo], .inner-heading { grid-template-columns: 1fr; }
-  .inner-hero h1 { font-size: clamp(2.2rem, 9vw, 3.75rem); }
-  .inner-hero-photo { aspect-ratio: 16 / 10; }
-  .inner-intro { font-size: 1rem; }
+  .inner-heading { grid-template-columns: 1fr; }
   .inner-band { padding-block: 2.25rem; }
   .liquid-band { padding-top: 2.6rem; }
   .rail[data-mosaic] .rail-track { padding-block: 0 .25rem; }
@@ -2502,42 +2497,6 @@ html[data-fellowship-pending] .fellowship-status { display: grid; }
 }
 @keyframes handoff-fade { from { opacity: 0; } }
 @keyframes handoff-arrive { from { opacity: 0; transform: translateY(.5rem); } }
-
-/* Studio only â€” Launchpad photos, facilities and visit */
-.studio-heading {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
-  column-gap: 1.5rem;
-  padding-block: 2rem;
-}
-.studio-heading h1 {
-  grid-column: 1 / span 7;
-  font-size: var(--text-hero);
-  font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-.studio-heading p {
-  grid-column: 8 / span 5;
-  max-width: 38ch;
-  margin: 0 0 .15em;
-  color: var(--color-fg-muted);
-  font-size: var(--text-lead);
-  font-weight: 400;
-  line-height: 1.5;
-}
-@media (width < 64rem) {
-  .studio-heading {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding-block: 1.5rem;
-  }
-  .studio-heading h1, .studio-heading p { grid-column: 1; }
-  .studio-heading p { margin: 0; }
-}
-/* End Studio */
 
 /* Media editorial page */
 .media-story-date {

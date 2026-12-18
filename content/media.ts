@@ -7,6 +7,7 @@ export const mediaCopy = {
   eyebrow: "MedTech",
   title: "Media",
   description: "Read the newsletters and browse photographs from MedTech events.",
+  image: bootcampRoom,
   /* 2026-12-12 (M5): the Newsletters page merged into Media. */
   stories: "Newsletters",
   events: "Events",

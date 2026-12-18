@@ -7,9 +7,8 @@
 */
 
 export const contactHero = {
-  eyebrow: "Contact",
-  title: "Talk to the team",
-  standfirst: "Every enquiry comes through this form. Choose what it is about and the right person will reply.",
+  title: "Contact",
+  standfirst: "Every enquiry comes through this form.",
 };
 
 export const topics = [
