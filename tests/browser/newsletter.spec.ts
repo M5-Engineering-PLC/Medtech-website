@@ -110,3 +110,34 @@ for (const [width, diameter] of [[390, 48], [1440, 56]]) {
     }
   });
 }
+
+test("a second press continues from the rendered position during the 480ms glide", async ({ page }) => {
+  await page.goto("/media");
+  await page.locator(".bookshelf").scrollIntoViewIfNeeded();
+  const motion = await page.locator(".book-next").evaluate(async (button: HTMLButtonElement) => {
+    const track = document.querySelector(".book-track")!;
+    const incoming = track.children[1];
+    const x = () => incoming.getBoundingClientRect().x;
+    const start = x();
+    const press = async () => {
+      button.click();
+      await Promise.resolve();
+      const [animation] = track.getAnimations();
+      animation.pause();
+      animation.currentTime = 0;
+      return animation;
+    };
+    const first = await press();
+    const duration = first.effect!.getTiming().duration;
+    first.currentTime = 100;
+    const middle = x();
+    const second = await press();
+    const resumed = x();
+    second.finish();
+    return { start, duration, middle, resumed, end: x() };
+  });
+  expect(motion.duration).toBe(480);
+  expect(motion.middle).toBeLessThan(motion.start);
+  expect(motion.resumed).toBeCloseTo(motion.middle, 1);
+  expect(motion.end).toBeLessThan(motion.resumed);
+});

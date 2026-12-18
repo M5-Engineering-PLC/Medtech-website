@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 
+import { milliseconds, token } from "@/components/media/story-flight";
+
 type Drag = { x: number; y: number; offset: number; start?: number };
 
 function cardStride(track: HTMLElement) {
@@ -28,10 +30,9 @@ export function useShelf(row: RefObject<HTMLDivElement | null>, items: readonly 
 
   function animate(track: HTMLElement) {
     if (!travel.current || matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches) return;
-    const css = getComputedStyle(track);
     glide.current = track.animate([{ transform: `translateX(${travel.current}px)` }, { transform: "none" }], {
-      duration: parseFloat(css.getPropertyValue("--motion-glide")),
-      easing: css.getPropertyValue("--ease-out-expo"),
+      duration: milliseconds(token("--motion-glide")),
+      easing: token("--ease-out-expo"),
     });
   }
 

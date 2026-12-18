@@ -90,7 +90,7 @@ export function play(
   });
 }
 
-function milliseconds(value: string) {
+export function milliseconds(value: string) {
   return parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
 }
 
