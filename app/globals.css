@@ -2510,6 +2510,44 @@ html[data-fellowship-pending] .fellowship-status { display: grid; }
 .study-index button[aria-pressed="true"], .study-index button:hover { color: var(--liquid-leaf); }
 .study-index button[aria-pressed="true"] img { outline: 2px solid currentColor; outline-offset: 2px; }
 .study-index > li > a { display: grid; place-items: center; flex: none; width: var(--spacing-hit); height: var(--spacing-hit); }
+.studio-gallery { margin-block: clamp(2rem, 5vw, 5rem); }
+.studio-gallery img { object-fit: cover; }
+.studio-grid {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: var(--slat-gap);
+  aspect-ratio: 8 / 3;
+}
+.studio-tile { overflow: hidden; border-radius: var(--radius-xs); background: var(--color-bg-muted); }
+.studio-tile:first-child { grid-area: span 2 / span 2; }
+.studio-push { display: flex; height: 100%; gap: var(--slat-gap); }
+.studio-push > div { position: relative; flex: none; width: 100%; }
+.studio-grid[data-moving] .studio-push {
+  transform: translateX(calc(-100% - var(--slat-gap)));
+  transition: transform var(--motion-glide) var(--ease-out-expo);
+}
+.studio-grid[data-moving] .studio-tile:nth-child(even) .studio-push { transition-delay: 60ms; }
+.studio-grid[data-moving] .studio-tile:nth-child(odd):not(:first-child) .studio-push { transition-delay: 100ms; }
+.studio-marquee { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.studio-marquee:active { cursor: grabbing; }
+.studio-marquee > div, .studio-marquee > div > div { display: flex; width: max-content; }
+.studio-marquee > div > div { gap: var(--slat-gap); padding-right: var(--slat-gap); }
+.studio-marquee > div > div > div {
+  position: relative;
+  width: 34cqw;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+}
+@container (max-width: 40rem) {
+  .studio-grid { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); aspect-ratio: 2 / 3; }
+  .studio-marquee > div > div > div { width: 74cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-marquee { overflow-x: auto; touch-action: auto; cursor: auto; }
+  .studio-marquee > div { transform: none !important; }
+  .studio-marquee [aria-hidden="true"] { display: none; }
+}
 .study-catalogue .studio-visit {
   color: var(--color-fg);
   background: var(--color-bg);

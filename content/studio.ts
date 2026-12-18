@@ -74,3 +74,12 @@ export const studioVisit = {
   body: "Tour the studio or ask to use a facility.",
   action: { href: "/contact?topic=facilities" },
 };
+
+export const studioDetails: Photo[] = [
+  { src: "/photos/studio/3d-print-detail.webp", alt: "Detail of a 3D print" },
+  { src: "/photos/studio/cnc-spindle.webp", alt: "The CNC router spindle" },
+  { src: "/photos/studio/electronics-desk.webp", alt: "Equipment on the electronics workbench" },
+  { src: "/photos/studio/laser-front.webp", alt: "Front view of the laser cutter" },
+  { src: "/photos/studio/laser-head.webp", alt: "The cutting head inside the laser cutter" },
+  { src: "/photos/studio/oscilloscope-bench.webp", alt: "An oscilloscope on the electronics bench" },
+];

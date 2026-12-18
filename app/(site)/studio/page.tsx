@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { FacilityList, StudioHeading } from "@/components/sections/FacilityList";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { sharePhotos } from "@/content/seo";
-import { facilities, studioHero, studioMeta, studioVisit } from "@/content/studio";
+import { mediaGroups } from "@/content/media";
+import { studioDetails, facilities, studioHero, studioMeta, studioVisit } from "@/content/studio";
 import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbs } from "@/lib/structured-data";
@@ -20,7 +21,8 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
     <>
       <JsonLd data={breadcrumbs([{ name: studioHero.title, path: "/studio" }])} />
       <StudioHeading {...studioHero} />
-      <FacilityList facility={facility} mode={mode} items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
+      <FacilityList gallery={{ ...mediaGroups.studio, photos: [...mediaGroups.studio.photos, ...studioDetails].filter(available) }}
+        facility={facility} mode={mode} items={facilities.map((item) => ({ ...item, photo: available(item.photo) }))} visit={studioVisit} />
     </>
   );
 }
