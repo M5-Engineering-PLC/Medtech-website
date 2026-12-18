@@ -1,4 +1,5 @@
 import { HomeStories, HomePartners, HomeFlow } from "@/components/sections/HomeStories";
+import { FellowshipWarmup } from "@/components/chrome/FellowshipLink";
 import { services, whatWeDo } from "@/content/about";
 import type { Metadata } from "next";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
   const partnerList = partners.map((partner) => ({ ...partner, logo: available(partner.logo) }));
   return (
     <HomeFlow>
+      <FellowshipWarmup />
       <HomeHero {...homeHero} slideCopy={heroSlidesCopy} />
       <HomeStories heading={whatWeDo.eyebrow} services={services} lab={labCopy}
         tiles={labTiles.filter((tile) => available(tile))} railLabels={railCopy} />

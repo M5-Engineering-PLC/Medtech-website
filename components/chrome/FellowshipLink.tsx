@@ -1,7 +1,44 @@
 "use client";
 
-import { preconnect } from "react-dom";
+import { useEffect } from "react";
 import type { ComponentProps, MouseEvent } from "react";
+
+const destination = "https://eabiodesign.org/";
+
+export function FellowshipWarmup() {
+  useEffect(() => {
+    let cancel: (() => void) | undefined;
+    function warm() {
+      if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = destination;
+      document.head.append(link);
+
+      if (!HTMLScriptElement.supports?.("speculationrules")) return;
+      const rules = document.createElement("script");
+      rules.type = "speculationrules";
+      rules.textContent = JSON.stringify({ prefetch: [{ source: "list", urls: [destination] }] });
+      document.head.append(rules);
+    }
+    function schedule() {
+      if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(warm, { timeout: 2000 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(warm, 0);
+        cancel = () => window.clearTimeout(id);
+      }
+    }
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      cancel?.();
+    };
+  }, []);
+  return null;
+}
 
 let clearPending: (() => void) | undefined;
 
@@ -33,7 +70,7 @@ function handoff() {
   window.addEventListener("pagehide", clear);
 }
 
-export function FellowshipLink({ onClick, onFocus, onMouseEnter, ...props }: ComponentProps<"a">) {
+export function FellowshipLink({ onClick, ...props }: ComponentProps<"a">) {
   function open(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -41,7 +78,5 @@ export function FellowshipLink({ onClick, onFocus, onMouseEnter, ...props }: Com
     handoff();
   }
 
-  return <a {...props} onClick={open}
-    onFocus={(event) => { preconnect("https://eabiodesign.org"); onFocus?.(event); }}
-    onMouseEnter={(event) => { preconnect("https://eabiodesign.org"); onMouseEnter?.(event); }} />;
+  return <a {...props} onClick={open} />;
 }
