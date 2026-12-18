@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import type { ServiceCard } from "@/content/types";
+import { DiscoverLink } from "@/components/ui/DiscoverLink";
 import { PhotoFrame } from "@/components/blocks/PhotoFrame";
 
 export function ServiceCards({ items }: { items: ServiceCard[] }) {
@@ -21,9 +22,13 @@ export function ServiceCards({ items }: { items: ServiceCard[] }) {
             <div className="p-6 md:p-7">
               <h3 className="text-title font-extrabold">{item.title}</h3>
               <p className="mt-2 text-surface/85">{item.summary}</p>
-              <Link href={item.href} className="stretch link-arrow">
-                {item.action}
-              </Link>
+              {item.id === "prototype" ? (
+                <DiscoverLink href={item.href} className="stretch mt-4">{item.action}</DiscoverLink>
+              ) : (
+                <Link href={item.href} className="stretch link-arrow">
+                  {item.action}
+                </Link>
+              )}
             </div>
           </li>
         ))}

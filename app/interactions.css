@@ -1,0 +1,152 @@
+/*
+  Shared interaction primitives. Tokens live in app/globals.css (token block);
+  no raw colour, font or spacing value belongs here. Unlayered on purpose: it
+  must beat the older unlayered link rules in globals.css.
+
+  1. Discover link   components/ui/DiscoverLink.tsx
+  2. Plucked underline   components/ui/Pluck.tsx + PluckScript.tsx
+  3. Soft-well field   plain CSS, markup below
+*/
+
+/* 1. Discover link. The link is static so a `stretch` card link still covers its card. */
+.discover {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  color: var(--color-discover-text);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.discover-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--discover-size);
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--color-discover-surface);
+  backdrop-filter: blur(var(--reader-blur-phone));
+  box-shadow: inset 0 0 0 1px var(--color-mark-on-photo);
+}
+.discover-fill {
+  position: absolute;
+  inset: 0.125rem auto 0.125rem 0.125rem;
+  width: calc(var(--discover-size) - 0.25rem);
+  border-radius: inherit;
+  background: var(--color-discover-fill);
+  transition: width var(--motion-glide) var(--ease-out-expo);
+}
+.discover-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--discover-size);
+  height: var(--discover-size);
+  color: var(--color-discover-on-fill);
+  transition: transform var(--motion-glide) var(--ease-out-expo);
+}
+.discover-icon svg { width: 1.5rem; height: 1.5rem; }
+.discover-text {
+  position: relative;
+  padding: 0 1.5rem 0 0.25rem;
+  transition: color var(--motion-swift) var(--ease-glide);
+}
+@media (hover: hover) {
+  .discover:hover .discover-fill { width: calc(100% - 0.25rem); }
+  .discover:hover .discover-icon { transform: translateX(0.4rem); }
+  .discover:hover .discover-text { color: var(--color-discover-on-fill); }
+}
+.discover:focus-visible .discover-fill { width: calc(100% - 0.25rem); }
+.discover:focus-visible .discover-icon { transform: translateX(0.4rem); }
+.discover:focus-visible .discover-text { color: var(--color-discover-on-fill); }
+.discover:focus-visible { border-radius: var(--radius-pill); }
+@media (prefers-reduced-motion: reduce) {
+  .discover-fill, .discover-icon, .discover-text { transition: none; }
+  .discover:hover .discover-icon, .discover:focus-visible .discover-icon { transform: none; }
+}
+
+/*
+  2. Plucked underline. Markup: <a class="pluck"><Pluck>Label</Pluck></a>.
+  Keyboard focus shows the flat line at once. Hover plucks it at the pointer
+  (PluckScript sets data-plucked and data-ringing on the link, and --pluck-x).
+*/
+a.pluck { --pluck-x: 50%; --pluck-duration: 720ms; background-image: none; }
+.pluck-text { position: relative; display: inline-block; }
+.pluck-line {
+  position: absolute;
+  inset: auto 0 -0.4em;
+  width: 100%;
+  height: 0.5em;
+  overflow: visible;
+  pointer-events: none;
+  clip-path: inset(-4px calc(100% - var(--pluck-x)) -4px var(--pluck-x));
+  transition: clip-path var(--motion-quick) var(--pluck-ease-out);
+}
+.pluck-line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transform-origin: center;
+  transform-box: view-box;
+  transition: transform 0ms;
+}
+.pluck[data-plucked] .pluck-line { clip-path: inset(-4px -1px); transition-duration: var(--motion-quick); }
+.pluck[data-ringing] .pluck-line path {
+  transform: scaleY(0.001);
+  transition: transform var(--pluck-duration) var(--pluck-ease);
+}
+.pluck:focus-visible .pluck-line { clip-path: inset(-4px -1px); transition: none; }
+.pluck:focus-visible .pluck-line path { transform: scaleY(0.001); transition: none; }
+/* Without the script, hover still shows the flat line. */
+@media (hover: hover) {
+  html:not([data-pluck]) .pluck:hover .pluck-line { clip-path: inset(-4px -1px); }
+  html:not([data-pluck]) .pluck:hover .pluck-line path { transform: scaleY(0.001); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pluck-line, .pluck-line path { transition: none !important; }
+}
+
+/*
+  3. Soft-well field. A label above a control that sits in an inset well. The
+  ring shows on :focus-visible only. Markup (input, textarea or select):
+
+    <div class="well-field">
+      <label class="well-label" for="name">Name</label>
+      <input class="well-control" id="name" name="name" aria-describedby="name-hint">
+      <p class="well-hint" id="name-hint">Optional hint.</p>
+    </div>
+*/
+.well-field { display: grid; gap: 0.5rem; }
+.well-label { font-size: var(--text-fine); font-weight: 600; color: var(--color-fg); }
+.well-hint { font-size: var(--text-micro); color: var(--color-fg-subtle); }
+.well-control {
+  width: 100%;
+  min-height: var(--spacing-hit);
+  padding: 0.75rem var(--spacing-well-x);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-well);
+  color: var(--color-well-text);
+  font: inherit;
+  box-shadow: inset 0.3rem 0.3rem 0.6rem var(--color-well-shade), inset -0.3rem -0.3rem 0.6rem var(--color-well-glint);
+  transition: box-shadow var(--motion-swift) var(--ease-glide);
+}
+textarea.well-control { min-height: 8rem; resize: vertical; }
+.well-control::placeholder { color: var(--color-fg-subtle); }
+.well-control:focus { outline: none; }
+.well-control:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0.15rem 0.15rem 0.3rem var(--color-well-shade),
+    inset -0.15rem -0.15rem 0.3rem var(--color-well-glint),
+    0 0 0 0.125rem var(--color-bg),
+    0 0 0 0.25rem var(--color-focus);
+}
+.well-control:disabled { cursor: not-allowed; color: var(--color-fg-subtle); }
+@media (prefers-reduced-motion: reduce) {
+  .well-control { transition: none; }
+}

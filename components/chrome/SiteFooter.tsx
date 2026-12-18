@@ -8,6 +8,7 @@
 
 import { ReviewPalette } from "./ReviewPalette";
 import { NavAnchor } from "@/components/chrome/NavAnchor";
+import { Pluck } from "@/components/ui/Pluck";
 import Image from "next/image";
 
 import type { SocialId } from "@/content/site";
@@ -48,8 +49,8 @@ export function SiteFooter({ items, contact, longName, institution, wordmark, ma
             <ul className="footer-pages">
               {items.map((item) => (
                 <li key={item.href}>
-                  <NavAnchor href={item.href} newTab={item.newTab} className="footer-link">
-                    {item.label}
+                  <NavAnchor href={item.href} newTab={item.newTab} className="footer-link pluck">
+                    <Pluck>{item.label}</Pluck>
                   </NavAnchor>
                 </li>
               ))}

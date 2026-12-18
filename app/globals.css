@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./interactions.css";
 
 /*
   The single token declaration. No hex value, font stack or spacing number
@@ -169,6 +170,21 @@
   --media-counter: 2rem;
   --reader-start: .97;
   --darkroom-veil: color-mix(in srgb, var(--color-photo-scrim) 20%, transparent);
+
+  /* Shared interaction primitives (components/ui, app/interactions.css). */
+  --radius-pill: 999px;
+  --color-discover-surface: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --color-discover-text: var(--color-ink);
+  --color-discover-fill: var(--color-green-deep);
+  --color-discover-on-fill: var(--color-on-dark);
+  --discover-size: 3.5rem;
+  --pluck-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pluck-ease: linear(0, 0.157, 0.424, 0.741, 1.051, 1.304, 1.471, 1.536, 1.506, 1.401, 1.247, 1.078, 0.923, 0.804, 0.734, 0.718, 0.749, 0.815, 0.9, 0.989, 1.065, 1.119, 1.146, 1.146, 1.122, 1.083, 1.036, 0.991, 0.954, 0.931, 0.922, 0.926, 0.942, 0.965, 0.989, 1.012, 1);
+  --color-well: light-dark(var(--color-raise), #1a1b18);
+  --color-well-shade: light-dark(rgb(14 19 17 / 0.16), rgb(0 0 0 / 0.55));
+  --color-well-glint: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.05));
+  --color-well-text: var(--color-fg);
+  --spacing-well-x: 1.125rem;
 }
 
 @layer base {
