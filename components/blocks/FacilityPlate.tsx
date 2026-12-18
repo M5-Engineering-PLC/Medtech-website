@@ -38,8 +38,9 @@ export function FacilityPlate({ items, initial }: { items: readonly Facility[]; 
   useEffect(() => {
     function followAnchor() {
       const index = items.findIndex((item) => item.id === location.hash.slice(1));
-      setActiveId(items[index]?.id ?? initial);
-      if (index >= 0) list.current?.setAttribute("data-snap", "");
+      if (index < 0) return;
+      setActiveId(items[index].id);
+      list.current?.setAttribute("data-snap", "");
     }
     followAnchor();
     window.addEventListener("hashchange", followAnchor);

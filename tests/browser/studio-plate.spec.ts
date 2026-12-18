@@ -101,6 +101,17 @@ test("query selection survives arrow focus and rapid switches settle on the last
   await expect(page.locator("#robotics-panel .plate-copy")).toHaveCSS("opacity", "1");
 });
 
+test("query selection stays open when a later hash is not a facility", async ({ page }) => {
+  await page.goto("/studio?facility=robotics");
+  const robot = row(page, "Robotics");
+  await expect(robot).toHaveAttribute("aria-expanded", "true");
+
+  await row(page, "Woodworking Workshop").click();
+  await expect(row(page, "Woodworking Workshop")).toHaveAttribute("aria-expanded", "true");
+  await page.evaluate(() => { location.hash = "main"; });
+  await expect(row(page, "Woodworking Workshop")).toHaveAttribute("aria-expanded", "true");
+});
+
 test("step shows static mixed photos under reduced motion and advances in view", async ({ page }) => {
   await page.goto("/studio");
   const grid = page.locator(".studio-grid");

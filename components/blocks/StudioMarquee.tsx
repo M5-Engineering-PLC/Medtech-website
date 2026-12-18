@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Photo } from "@/content/types";
 
 // Obsidian UI draggable marquee, with native pointer capture and frame-time friction.
-export function StudioMarquee({ photos, running }: { photos: Photo[]; running: boolean }) {
+export function StudioMarquee({ photos, running, title }: { photos: Photo[]; running: boolean; title: string }) {
   const track = useRef<HTMLDivElement>(null);
   const offset = useRef(0);
 
@@ -71,13 +71,13 @@ export function StudioMarquee({ photos, running }: { photos: Photo[]; running: b
   }, [running, photos.length]);
 
   return (
-    <div className="studio-marquee" tabIndex={0}>
+    <div className="studio-marquee" tabIndex={0} role="region" aria-label={title}>
       <div ref={track}>
         {[false, true].map((duplicate) => (
           <div key={String(duplicate)} aria-hidden={duplicate}>
             {photos.map((photo) => (
               <div key={photo.src}>
-                <Image src={photo.src} alt={photo.alt} fill draggable={false} sizes="(max-width: 40rem) 74vw, 34vw" />
+                <Image src={photo.src} alt={photo.alt} fill draggable={false} loading="eager" sizes="(max-width: 40rem) 74vw, 34vw" />
               </div>
             ))}
           </div>

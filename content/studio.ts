@@ -72,7 +72,7 @@ export const facilities = facilityCopy.map((item) => ({ ...item, photo: facility
 export const studioVisit = {
   title: "See it for yourself",
   body: "Tour the studio or ask to use a facility.",
-  action: { label: "Book a visit", href: "/contact?topic=facilities" },
+  action: { href: "/contact?topic=facilities" },
 };
 
 export const studioDetails: Photo[] = [

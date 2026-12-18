@@ -54,11 +54,12 @@ export function StudioGallery({ photos, title }: Gallery) {
   if (!count) return null;
   return (
     <section className="studio-gallery" ref={root} aria-label={title}>
-      {marquee ? <StudioMarquee photos={photos} running={visible && !reduce} /> : (
+      {marquee ? <StudioMarquee photos={photos} running={visible && !reduce} title={title} /> : (
         <div className="studio-grid" data-moving={moving && running || undefined}>
           {photos.slice(0, count).map((_, index) => (
             <div className="studio-tile" key={index}>
-              <div className="studio-push" onTransitionEnd={index === count - 1 ? () => {
+              <div className="studio-push" onTransitionEnd={index === count - 1 ? (event) => {
+                if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
                 if (!moving || !running) return;
                 setStart((start + count) % photos.length);
                 setMoving(false);
