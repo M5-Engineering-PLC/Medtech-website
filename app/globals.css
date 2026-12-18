@@ -1837,7 +1837,7 @@ html[data-pouring][data-v-theme-pour="curtain"]::view-transition-new(root) {
   to { clip-path: circle(var(--pour-radius) at var(--pour-x) var(--pour-y)); }
 }
 @keyframes theme-curtain {
-  from { clip-path: inset(var(--pour-y) calc(100% - var(--pour-x)) calc(100% - var(--pour-y)) var(--pour-x)); }
+  from { clip-path: inset(var(--pour-y) 0 100% 0); }
   to { clip-path: inset(0); }
 }
 

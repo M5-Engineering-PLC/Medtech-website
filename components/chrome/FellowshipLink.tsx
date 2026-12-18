@@ -9,10 +9,10 @@ export function FellowshipWarmup() {
   useEffect(() => {
     let cancel: (() => void) | undefined;
     function warm() {
+      if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
       const link = document.createElement("link");
       link.rel = "preconnect";
       link.href = destination;
-      link.crossOrigin = "anonymous";
       document.head.append(link);
 
       if (!HTMLScriptElement.supports?.("speculationrules")) return;

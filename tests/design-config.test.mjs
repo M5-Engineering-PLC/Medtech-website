@@ -56,6 +56,12 @@ test("the logo spins in place, around its centre", () => {
   assert.ok(existsSync("public/brand/medtech-mark.png"));
 });
 
+test("the curtain pour starts full width at the logo line and reveals downward", () => {
+  assert.match(css, /@keyframes theme-curtain \{\n  from \{ clip-path: inset\(var\(--pour-y\) 0 100% 0\); \}\n  to \{ clip-path: inset\(0\); \}/);
+  assert.match(css, /@keyframes theme-circle \{\n  from \{ clip-path: circle\(0 at var\(--pour-x\) var\(--pour-y\)\); \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
 // M5, 2026-12-12: the hero uses the client's "Hero page" folder; its Medtech Article 3 is 2048 px, so the hero floor is 2048.
 test("hero photographs are at least 2048 px wide and studio photographs at least 1600 px", async () => {
   const home = read("content/home.ts");

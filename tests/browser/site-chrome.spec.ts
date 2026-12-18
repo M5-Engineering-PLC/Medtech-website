@@ -67,6 +67,26 @@ test("the home page opens without a splash or dock", async ({ page }) => {
   await expect(page.locator(".splash, .mobile-dock")).toHaveCount(0);
 });
 
+test("the fellowship connection warms only on Home and keeps the preconnected navigation reusable", async ({ page }) => {
+  await page.goto("/about");
+  await page.waitForTimeout(100);
+  await expect(page.locator('link[rel="preconnect"][href="https://eabiodesign.org/"]')).toHaveCount(0);
+
+  await page.goto("/");
+  const preconnect = page.locator('link[rel="preconnect"][href="https://eabiodesign.org/"]');
+  await expect(preconnect).toHaveCount(1);
+  await expect(preconnect).not.toHaveAttribute("crossorigin");
+});
+
+test("the fellowship warm-up skips visitors who enable data saver", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "connection", { configurable: true, value: { saveData: true } });
+  });
+  await page.goto("/");
+  await page.waitForTimeout(100);
+  await expect(page.locator('link[rel="preconnect"][href="https://eabiodesign.org/"]')).toHaveCount(0);
+});
+
 // 2026-12-12 (M5): the bar broke labels over two lines as it condensed past the hero.
 for (const width of [1024, 1280, 1440]) {
   test(`nav labels stay on one line while the bar condenses at ${width}px`, async ({ page }) => {

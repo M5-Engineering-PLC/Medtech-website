@@ -1,6 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
 
-import { FellowshipWarmup } from "@/components/chrome/FellowshipLink";
 import { FellowshipStatus } from "@/components/chrome/FellowshipStatus";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
@@ -51,7 +50,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         wordmark={wordmarkCopy}
         socialAccounts={socialAccounts}
       />
-      <FellowshipWarmup />
       <FellowshipStatus message={navCopy.fellowshipStatus} />
       {reviewVariantsEnabled && <ReviewVariants />}
       <Analytics />
