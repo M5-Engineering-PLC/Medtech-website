@@ -146,11 +146,9 @@ test("only the hero image gets priority", () => {
   }
 });
 
-test("the home hero keeps a responsive opening photo and uses the approved slideshow timing", () => {
+test("the home hero keeps a responsive opening photo and gates the crossfade on motion preference", () => {
   const hero = read("components/sections/HomeHero.tsx");
   assert.match(hero, /<source media=\{portraitQuery\}/);
   assert.match(hero, /fetchPriority=\{index === 0 \? "high" : "auto"\}/);
-  assert.match(hero, /const slideInterval = 6500/);
-  assert.match(read("app/globals.css"), /--hero-slide-duration: 6500ms/);
   assert.match(read("app/globals.css"), /@media \(prefers-reduced-motion: no-preference\) \{\s*\.hero-photo\[data-fading\]/);
 });

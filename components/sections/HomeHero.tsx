@@ -4,10 +4,12 @@ import { focalStyle } from "@/components/blocks/focal";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { NavItem, Photo } from "@/content/types";
+import { heroSlideDuration, useHeroSlideTimer } from "./useHeroSlideTimer";
 
-const slideInterval = 6500;
 const portraitQuery = "(max-width: 50rem), (orientation: portrait)";
+const slideStyle = { "--hero-slide-duration": `${heroSlideDuration}ms` } as CSSProperties;
 type Props = {
   title: string;
   slides: Photo[];
@@ -25,6 +27,7 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const requested = useRef(0);
   const ready = useRef(new Set<number>());
@@ -48,6 +51,9 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
     const updateMotion = () => setReducedMotion(motion.matches);
     updateMotion();
     motion.addEventListener("change", updateMotion);
+    const updateVisibility = () => setHidden(document.visibilityState === "hidden");
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
 
     const warm = () => {
       setMounted(slides.map((_, index) => index));
@@ -59,17 +65,15 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
       : window.setTimeout(warm, 1200);
     return () => {
       motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
       if (hasIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
     };
   }, [slides]);
 
-  const running = warmed && playing && !hovered && !focused && !reducedMotion && slides.length > 1;
-  useEffect(() => {
-    if (!running) return;
-    const timeout = window.setTimeout(() => choose((selection + 1) % slides.length), slideInterval);
-    return () => window.clearTimeout(timeout);
-  }, [choose, running, selection, slides.length]);
+  const autoplay = warmed && !reducedMotion && slides.length > 1;
+  const running = autoplay && playing && !hovered && !focused && !hidden;
+  useHeroSlideTimer(running, selection, slides.length, choose);
 
   return (
     <section className="liquid-hero pull-under-nav">
@@ -105,15 +109,16 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
           </div>
         </div>
         {slides.length > 1 && (
-          <div role="group" aria-label={slideCopy.controls} className="hero-slide-controls"
+          <div role="group" aria-label={slideCopy.controls} className="hero-slide-controls" style={slideStyle}
             onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}
-            onFocus={() => setFocused(true)} onBlur={(event) => {
+            onFocus={(event) => setFocused(event.target.matches(":focus-visible"))} onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
             }}>
             {slides.map((option, index) => (
               <button key={option.src} type="button" className="hero-slide-dot"
                 aria-current={index === frame.active || undefined}
-                data-running={index === frame.active && running || undefined}
+                data-progress={index === selection && autoplay || undefined}
+                data-running={index === selection && running || undefined}
                 aria-label={`${slideCopy.dot}${index + 1}${slideCopy.countSeparator}${slides.length}`}
                 onClick={() => choose(index)}>
                 <span aria-hidden="true" />
@@ -121,8 +126,11 @@ export function HomeHero({ title, slides, portrait, primary, secondary, slideCop
             ))}
             {!reducedMotion && (
               <button type="button" className="hero-slide-button" aria-label={playing ? slideCopy.pause : slideCopy.play}
-                onClick={() => setPlaying(!playing)}>
-                <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+                onClick={() => {
+                  if (!playing) setFocused(false);
+                  setPlaying(!playing);
+                }}>
+                <span aria-hidden="true">{playing ? "❚❚" : "▶\uFE0E"}</span>
               </button>
             )}
           </div>

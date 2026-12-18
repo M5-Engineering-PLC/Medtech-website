@@ -119,7 +119,6 @@
   --spacing-cta-copy: 52ch;
 
   /* Home carousel controls, matched to the deployed site. */
-  --hero-slide-duration: 6500ms;
   --hero-dot-size: 0.5rem;
   --hero-dot-active: 1.75rem;
   --hero-dot-hit: 1.25rem;
@@ -1986,7 +1985,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 }
 .hero-slide-dot:hover > span { background: var(--color-hero-dot-hover); }
 .hero-slide-dot[aria-current] > span { width: var(--hero-dot-active); background: var(--color-hero-dot-active); }
-.hero-slide-dot[aria-current] > span::after {
+.hero-slide-dot:is([aria-current], [data-progress]) > span::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1994,6 +1993,7 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
   background: var(--color-on-dark);
   transform-origin: left;
 }
+.hero-slide-dot:not([aria-current]) > span::after { visibility: hidden; }
 .hero-slide-dot:focus-visible { outline: none; }
 .hero-slide-dot:focus-visible > span { outline: 2px solid var(--color-on-dark); outline-offset: 3px; }
 .hero-slide-button {
@@ -2010,7 +2010,11 @@ html[data-theme="dark"] #mobile-nav { color-scheme: dark; }
 .hero-slide-button:hover { background: var(--color-hero-control-hover); }
 .hero-slide-button:focus-visible { outline-color: var(--color-on-dark); box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-slide-dot[data-running] > span::after { animation: hero-dot-fill var(--hero-slide-duration) linear both; }
+  .hero-slide-dot[aria-current] > span::after { transform: scaleX(0); }
+  .hero-slide-dot[data-progress] > span::after {
+    animation: hero-dot-fill var(--hero-slide-duration) linear both paused;
+  }
+  .hero-slide-dot[data-running] > span::after { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide-button { display: none; }
