@@ -1072,25 +1072,45 @@
     border-radius: 999px;
   }
 
-  /* Values list beside the wheel. */
-  .value-item {
-    position: relative;
-    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
-    border: 1px solid var(--color-border-soft);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-raised);
-    box-shadow: var(--shadow-1);
+  .values-stage {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: minmax(0, 34rem);
+    row-gap: 1.5rem;
   }
-
-  .value-item::before {
-    content: "";
-    position: absolute;
-    top: 1.25rem;
-    bottom: 1.25rem;
-    left: 0;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: currentColor;
+  .values-wheel { width: 100%; }
+  .values-wheel g { cursor: pointer; }
+  .values-wheel g[aria-pressed="true"] path:first-child {
+    stroke: currentColor;
+    stroke-width: 5;
+  }
+  .values-wheel g:focus-visible path:nth-child(2) {
+    stroke: var(--color-focus);
+    stroke-width: 6;
+  }
+  /* Overlay the six descriptions to reserve the tallest one's space. */
+  .values-details { display: grid; text-align: center; }
+  .value-detail { grid-area: 1 / 1; }
+  .value-detail p { margin-top: .75rem; }
+  .value-detail[aria-hidden="true"] { visibility: hidden; }
+  @media (width < 48rem) {
+    .values-wheel { justify-self: center; width: 90%; }
+    .values-stage[data-open] .values-wheel { transform: translateX(-5%); }
+  }
+  @media (width >= 48rem) {
+    .values-stage { grid-template-columns: repeat(2, minmax(0, 34rem)); }
+    .values-stage:not([data-open]) .values-wheel { transform: translateX(50%); }
+    .values-details { padding-inline-start: clamp(2rem, 6vw, 6rem); text-align: left; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .values-wheel { transition: transform var(--motion-glide) var(--ease-out-expo); }
+    .value-detail { transition: opacity var(--motion-swift) var(--ease-glide); }
+    .value-detail[aria-hidden="true"] { opacity: 0; }
+    .values-stage:not([data-open]) .values-details { opacity: 0; }
+    .values-stage[data-open] .values-details {
+      transition: opacity var(--motion-swift) var(--ease-glide) var(--motion-intent);
+    }
   }
 
   /* Contact details panel. */
