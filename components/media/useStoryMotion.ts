@@ -49,10 +49,10 @@ export function useStoryMotion() {
     };
   }, [settle]);
 
-  function track(animations: Animation[], clean: () => void, extra?: Partial<Active>, ready?: Promise<unknown>) {
+  function track(animations: Animation[], clean: () => void, extra?: Partial<Active>) {
     const entry = { ...extra, stop: () => { animations.forEach((animation) => animation.cancel()); clean(); } };
     active.current = entry;
-    void Promise.all([...animations.map(({ finished }) => finished), ready]).then(() => {
+    void Promise.all(animations.map(({ finished }) => finished)).then(() => {
       if (active.current === entry) settle();
     }, () => {});
   }
@@ -73,8 +73,6 @@ export function useStoryMotion() {
     const moving = flight(dialog, origin.photo, from, dialogueFrame(photo));
     const visible = origin.visual.style.opacity;
     const hideSource = requestAnimationFrame(() => { origin.visual.style.opacity = "0"; });
-    const destination = photo.querySelector("img");
-    const ready = destination?.decode().catch(() => {});
     track([
       moving.animation,
       play(paper, [
@@ -86,7 +84,7 @@ export function useStoryMotion() {
       cancelAnimationFrame(hideSource);
       origin.visual.style.opacity = visible;
       moving.image.remove();
-    }, { returning: moving, id }, ready);
+    }, { returning: moving, id });
   }
 
   function exit(dialog: HTMLDialogElement, id: string, visual: HTMLElement | undefined, animated: boolean) {

@@ -6,6 +6,9 @@ import { useStoryReader } from "@/components/media/StoryReaderProvider";
 import type { StoryCaption } from "@/lib/media-stories";
 import { useShelf } from "./useShelf";
 
+// A 16:9 photo needs a third more pixels across when cropped to a 4:3 cover.
+const coverSizes = "(min-width: 64rem) min(calc(32vw - 3rem), 22rem), (min-width: 40rem) calc(48vw - 2.5rem), calc(102vw - 3rem)";
+
 export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
   const row = useRef<HTMLDivElement>(null);
   const open = useStoryReader();
@@ -36,8 +39,7 @@ export function NewsletterGrid({ items }: { items: StoryCaption[] }) {
               }}>
               <span className="book-cover" aria-hidden="true">
                 {post.image ? (
-                  <Image draggable={false} src={post.image.src} alt="" fill
-                    sizes="(min-width: 1248px) 242px, (min-width: 1024px) 20vw, (min-width: 832px) 25vw, (min-width: 640px) 34vw, (min-width: 425px) 304px, 73vw" />
+                  <Image draggable={false} src={post.image.src} alt="" fill sizes={coverSizes} />
                 ) : (
                   <Image className="book-mark" draggable={false} src="/brand/medtech-mark.png" alt="" fill sizes="10rem" />
                 )}
