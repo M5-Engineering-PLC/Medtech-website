@@ -12,13 +12,13 @@
   - "What we do" moves here from the navigation and the home page.
 */
 
-import { externshipColleagues, externshipLab } from "./photos";
+import { externshipColleagues } from "./photos";
 import type { Person, ServiceCard, Value } from "./types";
 
 export const aboutHero = {
-  eyebrow: "About us",
-  title: "MedTech Accelerator, Kenyatta University",
-  image: externshipLab,
+  title: "About",
+  lead: "MedTech Accelerator, Kenyatta University",
+  image: { src: "/photos/revamp/laptop-demo.webp", alt: "MedTech innovators demonstrating a project on a laptop to visiting guests", focus: "59% 50%" },
   standfirst:
     "MedTech Accelerator is a Kenyatta University project building East Africa's capacity to design, develop and deliver its own medical technologies. We work with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda to train innovators, incubate ideas and open our facilities.",
 };
@@ -36,14 +36,6 @@ export const vision = {
 export const whatWeDo = {
   eyebrow: "What we do",
   title: "Prototype, train, and grow innovators",
-  /*
-    2026-12-12 (old-site text review, REPORT.md): replaces the old second
-    "What is our mission?" paragraph. Drafted for review; not yet in the
-    client's final document. The "2.5-year" and "2024" phrasing is dropped,
-    as the final document asks.
-  */
-  standfirst:
-    "Our aim is a lasting health technology innovation ecosystem in East Africa. With Stanford Biodesign, the University of Global Health Equity and the University of Rwanda, we bring academic, local and international partners together to train the people who teach innovation, run the East Africa Biodesign Fellowship, and give innovators the space and tools to turn ideas into working devices, in service of global health equity.",
 };
 
 export const services: ServiceCard[] = [
@@ -89,7 +81,8 @@ export const fellowshipDetail = {
     "Fellows work in two teams, at Kenyatta University in Nairobi and the University of Global Health Equity in Kigali, immersed in the East African healthcare system.",
     "Identify: fellows work inside clinical settings to find and validate unmet needs. Invent: needs become concepts, prototyped in the Accelerator's facilities. Implement: fellows plan the path to adoption, from regulation and business to reaching patients.",
   ],
-  image: externshipLab,
+  // Opening slide at eabiodesign.org/images/photo-team.jpg, 2026-12-18.
+  image: { src: "/photos/fellows/eab-team.webp", alt: "EAB fellows and faculty in front of the East Africa Biodesign banners" },
 };
 
 /*
