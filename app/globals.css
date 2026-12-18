@@ -1811,6 +1811,36 @@ body:has(.site-nav) {
   color: var(--color-ink);
   background: #0b6b4712;
 }
+html[data-pouring] .site-nav .logo-spin { view-transition-name: medtech; }
+html[data-pouring]::view-transition { pointer-events: none; }
+html[data-pouring]::view-transition-group(medtech) { z-index: 1; }
+html[data-pouring]::view-transition-old(root),
+html[data-pouring]::view-transition-new(root),
+html[data-pouring]::view-transition-old(medtech),
+html[data-pouring]::view-transition-new(medtech) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-pouring]::view-transition-old(medtech) { display: none; }
+html[data-pouring]::view-transition-new(medtech) {
+  animation: theme-turn var(--motion-glide) var(--ease-out-expo) both;
+}
+html[data-pouring]::view-transition-new(root) {
+  animation: theme-circle var(--motion-glide) var(--ease-out-expo) both;
+}
+html[data-pouring][data-v-theme-pour="curtain"]::view-transition-new(root) {
+  animation-name: theme-curtain;
+}
+@keyframes theme-turn { to { rotate: 1turn; } }
+@keyframes theme-circle {
+  from { clip-path: circle(0 at var(--pour-x) var(--pour-y)); }
+  to { clip-path: circle(var(--pour-radius) at var(--pour-x) var(--pour-y)); }
+}
+@keyframes theme-curtain {
+  from { clip-path: inset(var(--pour-y) calc(100% - var(--pour-x)) calc(100% - var(--pour-y)) var(--pour-x)); }
+  to { clip-path: inset(0); }
+}
+
 .theme-toggle svg { width: 1.2rem; }
 .theme-toggle .sun, html[data-theme="dark"] .moon { display: none; }
 html[data-theme="dark"] .sun { display: block; }
