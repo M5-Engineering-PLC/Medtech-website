@@ -26,7 +26,7 @@ for (const width of [320, 390, 800, 1440]) {
     await expect(page.locator("#fellows .fellows-set")).toHaveCount(0);
     await expect(page.locator(".inner-fellowship img")).toHaveAttribute("src", /eab-team/);
     const grid = page.locator(".team-grid").last();
-    await expect(grid.getByRole("img", { name: /Fidelis Kilonzo/ })).toHaveAttribute("src", /hero-7i4a0365/);
+    await expect(grid.getByRole("img", { name: /Fidelis Kilonzo/ })).toHaveAttribute("src", /fidelis-kilonzo/);
     expect(await grid.evaluate((el) => {
       const cards = Array.from(el.children, (child) => child.getBoundingClientRect());
       const last = cards.at(-1)!;

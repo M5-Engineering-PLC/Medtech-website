@@ -54,6 +54,7 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
               className={tone.text}
               role="button"
               tabIndex={0}
+              data-value={value.id}
               aria-label={value.name}
               aria-pressed={selected?.id === value.id}
               onPointerMove={(event) => {
@@ -72,7 +73,7 @@ export function ValuesWheel({ values, centre }: { values: Value[]; centre: strin
               <path d={arc(RIM, INNER, from, to)} className={tone.body} />
               <path d={arc(OUTER, RIM + 4, from, to)} className={tone.rim} />
               <ValueIcon icon={value.icon} x={ix} y={iy - 18} />
-              <text x={ix} y={iy + 30} textAnchor="middle" className="fill-current font-display text-[17px] font-bold">
+              <text x={ix} y={iy + 30} textAnchor="middle" className="values-wheel-label fill-current font-display font-bold">
                 {value.name}
               </text>
             </g>

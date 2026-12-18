@@ -137,9 +137,8 @@ export const leadership: Person[] = [
     name: "Dr. Eng. Fidelis Kilonzo",
     role: "Principal Investigator",
     portrait: {
-      src: "/photos/revamp/hero-7i4a0365.webp",
+      src: "/team/fidelis-kilonzo.webp",
       alt: "Dr. Eng. Fidelis Kilonzo speaking beside an East Africa Biodesign banner",
-      focus: "20% 50%",
     },
   },
   { id: "june-madete", name: "Dr. June Madete", role: "Principal Investigator", portrait: portrait("june-madete", "Dr. June Madete"), linkedin: "https://www.linkedin.com/in/junemadete/" },

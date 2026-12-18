@@ -1127,6 +1127,7 @@
     row-gap: 1.5rem;
   }
   .values-wheel { width: 100%; }
+  .values-wheel-label { font-size: 17px; }
   .values-wheel g { cursor: pointer; }
   .values-wheel g[aria-pressed="true"] path:first-child {
     stroke: currentColor;
@@ -1143,6 +1144,10 @@
   .value-detail[aria-hidden="true"] { visibility: hidden; }
   @media (width < 48rem) {
     .values-wheel { justify-self: center; width: 90%; }
+    .values-wheel-label { font-size: 24px; }
+    .values-wheel [data-value="commitment"] .values-wheel-label,
+    .values-wheel [data-value="sustainability"] .values-wheel-label { font-size: 21px; }
+    .values-wheel [data-value="commitment"] .values-wheel-label { translate: 10px -4px; }
     .values-stage[data-open] .values-wheel { transform: translateX(-5%); }
   }
   @media (width >= 48rem) {
