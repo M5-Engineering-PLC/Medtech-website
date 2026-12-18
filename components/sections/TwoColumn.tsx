@@ -3,14 +3,11 @@
 
 import type { ReactNode } from "react";
 
-export function TwoColumn({ title, main, aside }: { title: string; main: ReactNode; aside: ReactNode }) {
+export function TwoColumn({ main, aside }: { main: ReactNode; aside: ReactNode }) {
   return (
-    <section className="shell contact-entry" aria-labelledby="contact-title">
-      <h1 id="contact-title" className="text-head text-fg">{title}</h1>
-      <div className="two-col">
-        {main}
-        {aside}
-      </div>
-    </section>
+    <div className="shell contact-entry two-col">
+      {main}
+      {aside}
+    </div>
   );
 }

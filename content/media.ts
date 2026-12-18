@@ -1,39 +1,20 @@
 // Media page content, 2026-12-12 (drafted by Astra, after the CDIE media page). Alt text names no people.
 
 import { bootcampRoom, conferenceLawn, externshipColleagues, externshipCourtyard, externshipLab, fellowsPark, fellowsSet, gardenGroup, meetingDiscussion, stanfordBanner, worldMapGroup } from "./photos";
-import type { EventCard, Photo } from "./types";
+import type { EventCard } from "./types";
 
 export const mediaCopy = {
   eyebrow: "MedTech",
   title: "Media",
-  description: "Read the newsletters and browse photographs from MedTech events and the studio.",
+  description: "Read the newsletters and browse photographs from MedTech events.",
+  image: bootcampRoom,
   /* 2026-12-12 (M5): the Newsletters page merged into Media. */
   stories: "Newsletters",
   events: "Events",
   back: "All newsletters",
 };
 
-function photographs(folder: string, entries: [string, string][]): Photo[] {
-  return entries.map(([file, alt]) => ({ src: `/photos/${folder}/${file}.webp`, alt }));
-}
-
 export const mediaGroups = {
-  studio: {
-    title: "Studio",
-    photos: photographs("revamp", [
-      ["building", "A stone building under a blue sky"],
-      ["sign", "Blue MED TECH letters on a stone wall"],
-      ["coworking", "Shared wooden tables facing a wall screen"],
-      ["high-bench", "Tall stools along a wooden bench"],
-      ["lounge", "A dark sofa and round tables"],
-      ["meeting-room", "Black chairs around a long table"],
-      ["workshop-benches", "Tools on a bench beneath a window"],
-      ["workstations", "Desks with laptops and shelves"],
-      ["building-corner", "A stone building and a tree under a blue sky"],
-      ["electronics-bench", "A bench drill and instruments on a timber bench"],
-      ["coworking-lounge", "Sofas and round tables beside a sink"],
-    ]),
-  },
   fellowship: {
     title: "East Africa Biodesign Fellowship",
     lockup: "FELLOWSHIP",

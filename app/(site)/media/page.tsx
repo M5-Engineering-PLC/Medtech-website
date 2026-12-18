@@ -4,8 +4,8 @@ import { FellowshipPhotoGallery } from "@/components/blocks/FellowshipPhotoGalle
 import { MediaPhotoGrid } from "@/components/blocks/MediaPhotoGrid";
 import { NewsletterGrid } from "@/components/blocks/NewsletterGrid";
 import { StoryReaderProvider } from "@/components/media/StoryReaderProvider";
+import { InnerHero } from "@/components/sections/InnerHero";
 import { LinkedInPosts } from "@/components/sections/LinkedInPosts";
-import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/sections/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { events, mediaCopy, mediaGroups } from "@/content/media";
@@ -31,7 +31,7 @@ export default async function MediaPage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: mediaCopy.title, path: "/media" }])} />
-      <PageHero eyebrow={mediaCopy.title} title={mediaCopy.title} />
+      <InnerHero layout="editorial" title={mediaCopy.title} lead={mediaCopy.description} image={available(mediaCopy.image)} />
       <StoryReaderProvider stories={[...newsletterStories, ...eventStories]}>
         <Section id="newsletters" title={mediaCopy.stories}>
           <NewsletterGrid items={newsletters} />

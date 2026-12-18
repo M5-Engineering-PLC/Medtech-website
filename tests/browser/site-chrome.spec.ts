@@ -44,7 +44,7 @@ test("Book a visit opens the facilities enquiry page", async ({ page }) => {
   await expect(visit).toHaveAttribute("href", "/contact?topic=facilities");
   await visit.click();
   await expect(page).toHaveURL("/contact?topic=facilities");
-  await expect(page.getByRole("heading", { level: 1, name: "Talk to the team" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
 });
 
 for (const path of ["/", "/about", "/studio", "/media", "/contact"]) {

@@ -28,7 +28,7 @@ test("the bar has no What we do, an EAB Fellowship item through the redirect, an
 test("the Studio gallery precedes the visit section after round three", () => {
   const route = read("app/(site)/studio/page.tsx");
   assert.match(route, /<FacilityList[\s\S]*visit=\{studioVisit\}/);
-  assert.match(route, /mediaGroups\.studio\.photos/);
+  assert.match(route, /studioGallery\.photos/);
   assert.match(read("components/sections/FacilityList.tsx"), /<StudioGallery[\s\S]*studio-visit/);
 });
 
@@ -141,7 +141,7 @@ test("app/ declares no styles of its own", () => {
 });
 
 test("only the hero image gets priority", () => {
-  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("PageHero.tsx") && !f.endsWith("InnerHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
+  for (const file of walk("components").filter((f) => !f.endsWith("HomeHero.tsx") && !f.endsWith("InnerHero.tsx") && !f.endsWith("PhotoFrame.tsx"))) {
     assert.doesNotMatch(read(file), /\bpriority\b(?!\?)(?=[\s=}])/, file);
   }
 });
