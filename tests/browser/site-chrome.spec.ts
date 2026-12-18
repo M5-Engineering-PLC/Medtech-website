@@ -91,12 +91,57 @@ test("the hero moves between photographs with dots, not a counter or arrows", as
   await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
 });
 
+test("hero progress advances on the live timing and holds for hover, focus and pause", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.clock.install();
+  await page.goto("/");
+  const controls = page.getByRole("group", { name: "Choose a photograph" });
+  const dots = controls.getByRole("button", { name: /^Photograph \d of \d$/ });
+  const current = controls.locator('[aria-current="true"]');
+  await expect(dots.first()).toHaveAttribute("data-running", "true");
+  await expect(dots.first().locator("span")).toHaveCSS("width", "28px");
+  await expect(dots.nth(1).locator("span")).toHaveCSS("width", "8px");
+  expect(await dots.first().locator("span").evaluate((dot) => {
+    const fill = getComputedStyle(dot, "::after");
+    return [fill.animationName, fill.animationDuration];
+  })).toEqual(["hero-dot-fill", "6.5s"]);
+
+  await page.clock.fastForward(5600);
+  await expect(current).toHaveAccessibleName("Photograph 1 of 4");
+  await page.clock.fastForward(1000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+
+  await dots.nth(1).hover();
+  await expect(current).not.toHaveAttribute("data-running");
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+
+  await dots.nth(1).focus();
+  await page.mouse.move(2, 2);
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+
+  await controls.getByRole("button", { name: "Pause the slider" }).press("Enter");
+  await page.getByRole("heading", { level: 1 }).click();
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+  await controls.getByRole("button", { name: "Play the slider" }).click();
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(6600);
+  await expect(current).toHaveAccessibleName("Photograph 3 of 4");
+});
+
 test("portrait hero opens with the building and gives all four live-site photographs tap-sized controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
   await expect(dots).toHaveCount(4);
+  await page.clock.fastForward(14000);
+  await expect(dots.first()).toHaveAttribute("aria-current", "true");
+  await expect(dots.first()).not.toHaveAttribute("data-running");
   const active = page.locator('.hero-photo[data-layer="active"] img');
   await expect.poll(() => active.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
   for (const dot of await dots.all()) {
@@ -129,7 +174,7 @@ test("a slow hero image cannot interrupt a newer selection", async ({ page }) =>
   } finally {
     release();
   }
-  await expect.poll(() => page.locator(".hero-photo img").nth(1).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator('.hero-photo img[src*="hero-fra4851"]').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(dots.last()).toHaveAttribute("aria-current", "true");
 });
 

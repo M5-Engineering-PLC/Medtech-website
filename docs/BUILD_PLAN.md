@@ -159,6 +159,7 @@ Checked on every preview with Speed Insights and a Lighthouse run.
 | 2026-12-12 | Fellows and How to Apply | The final document asks for a Meet the Fellows strip and an always-present How to Apply block with window dates on an East Africa Biodesign page (C3, open) | M5 decided: the four Class of 2025 Kenya-based fellows show on About with the portraits the old EAB page showed; M5 ruled that the consent given for the old site carries over. How to Apply stays off. Both are on the client review list, `docs/MEETING_2026-12-12.md` |
 | 2026-12-15 | Home lab photos | The live comparison shows 12 images. The owner requested the 11 tiles in this branch | Home v2 uses all 11 records in `content/home.ts`. No additional live images were imported |
 | 2026-12-17 | Media event links | The 12 December decision sent event cards to social posts. The Launchpad specification calls for reading in place | Event photographs and captions open the shared Media reader. It shows the stored summary and opens the LinkedIn post in the same tab |
+| 2026-12-18 | Home hero dots and autoplay | The review branch used manual dots; the live MedTech site used an active pill with progress, a 6.5-second timer, and a pause control | The owner chose the live controls. Rotation holds while the group is hovered or focused, and is off with reduced motion. The responsive building photo still opens the hero |
 
 ## 10. Design system v2
 
@@ -166,7 +167,8 @@ Owner decision, 2026-12-14: Liquid replaces the drawing-sheet motif on the
 home page and shared chrome. The following earlier rules remain a record
 for inner pages. System colour preference replaces forced dark mode. The
 phone sheet and search replace the dock. What we do returns to the home
-page as well as About. Visitors choose the hero photo instead of a timer.
+page as well as About. The hero was manual in this round. The 18 December
+decision in section 9 restores autoplay.
 Headings, body and media enter once on arrival, not in proportion to scroll.
 Only the logo turns with scroll. Reduced motion shows everything at once.
 
