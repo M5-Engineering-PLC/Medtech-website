@@ -36,6 +36,7 @@ test("the home page has the fellowship container and no About or studio band", (
   const page = read("app/(site)/page.tsx");
   assert.match(page, /FellowshipPanel/);
   assert.doesNotMatch(page, /ServiceCards|TeamGrid|Gallery/);
+  assert.match(read("components/sections/HomeStories.tsx"), /<ServiceCards items=\{services\}/);
   assert.match(home, /eabiodesign\.org/);
 });
 
@@ -145,10 +146,9 @@ test("only the hero image gets priority", () => {
   }
 });
 
-test("the home hero requests one responsive photograph and never advances on a timer", () => {
+test("the home hero keeps a responsive opening photo and gates the crossfade on motion preference", () => {
   const hero = read("components/sections/HomeHero.tsx");
   assert.match(hero, /<source media=\{portraitQuery\}/);
   assert.match(hero, /fetchPriority=\{index === 0 \? "high" : "auto"\}/);
-  assert.doesNotMatch(hero, /setInterval|setTimeout/);
   assert.match(read("app/globals.css"), /@media \(prefers-reduced-motion: no-preference\) \{\s*\.hero-photo\[data-fading\]/);
 });

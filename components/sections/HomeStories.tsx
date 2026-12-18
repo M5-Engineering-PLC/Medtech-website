@@ -1,5 +1,5 @@
 import { PartnerStrip } from "./PartnerStrip";
-import Link from "next/link";
+import { ServiceCards } from "./ServiceCards";
 import { Rail, type RailLabels } from "@/components/blocks/Rail";
 import type { Partner, LabTile, ServiceCard } from "@/content/types";
 import { PhotoFrame } from "@/components/blocks/PhotoFrame";
@@ -15,15 +15,7 @@ export function HomeStories({ heading, services, lab, tiles, railLabels }: {
     <>
       <section className="liquid-band" id="what-we-do">
         <h2 className="story-heading">{heading}</h2>
-        <ul className="story-cards">
-          {services.map((item) => (
-            <li key={item.id}>
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-              <Link href={item.href} className="story-link">{item.action}<span aria-hidden="true"> &rarr;</span></Link>
-            </li>
-          ))}
-        </ul>
+        <ServiceCards items={services} />
       </section>
       <section className="liquid-band" id="lab">
         <div className="lab-heading">

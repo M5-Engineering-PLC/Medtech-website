@@ -20,6 +20,8 @@ export const heroSlidesCopy = {
   controls: "Choose a photograph",
   /** Each dot reads "Photograph 2 of 4". 2026-12-12 (M5): dots, no counter or arrows. */
   dot: "Photograph ",
+  pause: "Pause the slider",
+  play: "Play the slider",
   countSeparator: " of ",
 };
 

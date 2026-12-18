@@ -12,7 +12,7 @@
   - "What we do" moves here from the navigation and the home page.
 */
 
-import { externshipColleagues, externshipLab } from "./photos";
+import { bootcampRoom, externshipLab, fellowsPark } from "./photos";
 import type { Person, ServiceCard, Value } from "./types";
 
 export const aboutHero = {
@@ -51,7 +51,7 @@ export const services: ServiceCard[] = [
     id: "prototype",
     title: "Prototype",
     summary: "Eight specialist facilities, from 3D printing to CNC machining, to take your device from sketch to field-ready prototype.",
-    image: { src: "/photos/prototype.jpg", alt: "A workshop bench with a bench drill and tools in the MedTech studio" },
+    image: { src: "/photos/studio/3d-print-detail.webp", alt: "An orange anatomical model inside a 3D printer", focus: "50% 35%" },
     href: "/studio",
     action: "See the studio",
   },
@@ -59,15 +59,15 @@ export const services: ServiceCard[] = [
     id: "train",
     title: "Train",
     summary: "Practical, hands-on training that builds local capacity in design, fabrication and the Biodesign method.",
-    image: { src: "/photos/train.jpg", alt: "Two trainees working together at a laptop" },
+    image: bootcampRoom,
     href: "/contact?topic=training",
     action: "Ask about training",
   },
   {
     id: "fellowship",
     title: "Fellowship",
-    summary: "An intensive ten-month programme with Stanford Biodesign, the University of Global Health Equity and the University of Rwanda that trains innovators to identify, invent and implement solutions to real clinical needs.",
-    image: externshipColleagues,
+    summary: "An intensive ten-month programme to identify, invent and implement solutions to real clinical needs.",
+    image: fellowsPark,
     href: "/about#fellowship",
     action: "About the fellowship",
   },

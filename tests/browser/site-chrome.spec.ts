@@ -111,19 +111,127 @@ test("the hero moves between photographs with dots, not a counter or arrows", as
   await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
 });
 
+test("hero progress advances on the live timing and holds for hover, focus and pause", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.clock.install();
+  await page.goto("/");
+  const controls = page.getByRole("group", { name: "Choose a photograph" });
+  const dots = controls.getByRole("button", { name: /^Photograph \d of \d$/ });
+  const current = controls.locator('[aria-current="true"]');
+  await expect(dots.first()).toHaveAttribute("data-running", "true");
+  await expect(dots.first().locator("span")).toHaveCSS("width", "28px");
+  await expect(dots.nth(1).locator("span")).toHaveCSS("width", "8px");
+  expect(await dots.first().locator("span").evaluate((dot) => {
+    const fill = getComputedStyle(dot, "::after");
+    return [fill.animationName, fill.animationDuration];
+  })).toEqual(["hero-dot-fill", "6.5s"]);
+
+  const heading = page.getByRole("heading", { level: 1 });
+  const headingBefore = await heading.boundingBox();
+  await page.clock.fastForward(5600);
+  await expect(current).toHaveAccessibleName("Photograph 1 of 4");
+  await page.clock.fastForward(1000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+  expect(await heading.boundingBox()).toEqual(headingBefore);
+
+  await dots.nth(1).hover();
+  await expect(current).not.toHaveAttribute("data-running");
+  await expect.poll(() => current.locator("span").evaluate((dot) =>
+    getComputedStyle(dot, "::after").animationPlayState)).toBe("paused");
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+
+  await dots.nth(1).focus();
+  await page.mouse.move(2, 2);
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+
+  await controls.getByRole("button", { name: "Pause the slider" }).press("Enter");
+  await page.getByRole("heading", { level: 1 }).click();
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+  await controls.getByRole("button", { name: "Play the slider" }).click();
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(6600);
+  await expect(current).toHaveAccessibleName("Photograph 3 of 4");
+});
+
+test("pointer selection and keyboard Play both allow hero autoplay", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.clock.install();
+  await page.goto("/");
+  const controls = page.getByRole("group", { name: "Choose a photograph" });
+  const dots = controls.getByRole("button", { name: /^Photograph \d of \d$/ });
+  const current = controls.locator('[aria-current="true"]');
+  await expect(dots.first()).toHaveAttribute("data-running", "true");
+
+  await dots.nth(1).click();
+  await expect(dots.nth(1)).toBeFocused();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+  await page.mouse.move(2, 2);
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(6500);
+  await expect(current).toHaveAccessibleName("Photograph 3 of 4");
+
+  for (let index = 0; index < 3; index++) await page.keyboard.press("Tab");
+  const pause = controls.getByRole("button", { name: "Pause the slider" });
+  await expect(pause).toBeFocused();
+  await page.keyboard.press("Enter");
+  const play = controls.getByRole("button", { name: "Play the slider" });
+  await expect(play).toBeFocused();
+  await page.clock.fastForward(6500);
+  await expect(current).toHaveAccessibleName("Photograph 3 of 4");
+
+  await page.keyboard.press("Enter");
+  await expect(pause).toBeFocused();
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(6500);
+  await expect(current).toHaveAccessibleName("Photograph 4 of 4");
+});
+
+test("hero autoplay holds while the tab is hidden and resumes at the same point", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.clock.install();
+  await page.goto("/");
+  const controls = page.getByRole("group", { name: "Choose a photograph" });
+  const current = controls.locator('[aria-current="true"]');
+  const setVisibility = (state: DocumentVisibilityState) => page.evaluate((visibilityState) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: visibilityState });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, state);
+
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(4000);
+  await setVisibility("hidden");
+  await expect.poll(() => current.locator("span").evaluate((dot) =>
+    getComputedStyle(dot, "::after").animationPlayState)).toBe("paused");
+  await page.clock.fastForward(7000);
+  await expect(current).toHaveAccessibleName("Photograph 1 of 4");
+
+  await setVisibility("visible");
+  await expect(current).toHaveAttribute("data-running", "true");
+  await page.clock.fastForward(2800);
+  await expect(current).toHaveAccessibleName("Photograph 2 of 4");
+});
+
 test("portrait hero opens with the building and gives all four live-site photographs tap-sized controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
   await expect(dots).toHaveCount(4);
+  await page.clock.fastForward(14000);
+  await expect(dots.first()).toHaveAttribute("aria-current", "true");
+  await expect(dots.first()).not.toHaveAttribute("data-running");
   const active = page.locator('.hero-photo[data-layer="active"] img');
   await expect.poll(() => active.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("hero-building-front");
   for (const dot of await dots.all()) {
     const box = await dot.boundingBox();
     expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
     await dot.click();
-    await expect(dot).toHaveAttribute("aria-current", "true");
+    await expect(dot).toHaveAttribute("aria-current", "true", { timeout: 10000 });
     await expect(active).toHaveCSS("object-fit", "cover");
     await expect(active.locator("..")).toHaveCSS("animation-name", "none");
   }
@@ -138,7 +246,7 @@ test("a slow hero image cannot interrupt a newer selection", async ({ page }) =>
     await route.continue();
   });
   await page.goto("/");
-  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button");
+  const dots = page.getByRole("group", { name: "Choose a photograph" }).getByRole("button", { name: /^Photograph \d of \d$/ });
   const active = page.locator('.hero-photo[data-layer="active"] img');
   try {
     await dots.nth(1).click();
@@ -149,7 +257,7 @@ test("a slow hero image cannot interrupt a newer selection", async ({ page }) =>
   } finally {
     release();
   }
-  await expect.poll(() => page.locator(".hero-photo img").nth(1).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator('.hero-photo img[src*="hero-fra4851"]').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(dots.last()).toHaveAttribute("aria-current", "true");
 });
 
