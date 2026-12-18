@@ -5,9 +5,8 @@
   - Core values become a wheel graphic with all six values. The old block
     talked mostly about the Biodesign programme and its buttons led nowhere,
     so it is gone.
-  - Leadership photos for June Madete, Kenneth Iloka and Jacqueline Muitungu
-    come from the CDIE site. Others show initials until a photo with consent
-    is supplied.
+  - Leadership cards use approved portraits where available and initials
+    elsewhere.
   - The partner strip and the studio gallery are removed from this page.
   - "What we do" moves here from the navigation and the home page.
 */
@@ -133,7 +132,16 @@ const portrait = (id: string, name: string) => ({ src: `/team/${id}.jpg`, alt: `
   Iloka pointed to Noel Waithaka's profile, so it is left out.
 */
 export const leadership: Person[] = [
-  { id: "fidelis-kilonzo", name: "Dr. Eng. Fidelis Kilonzo", role: "Principal Investigator" },
+  {
+    id: "fidelis-kilonzo",
+    name: "Dr. Eng. Fidelis Kilonzo",
+    role: "Principal Investigator",
+    portrait: {
+      src: "/photos/revamp/hero-7i4a0365.webp",
+      alt: "Dr. Eng. Fidelis Kilonzo speaking beside an East Africa Biodesign banner",
+      focus: "20% 50%",
+    },
+  },
   { id: "june-madete", name: "Dr. June Madete", role: "Principal Investigator", portrait: portrait("june-madete", "Dr. June Madete"), linkedin: "https://www.linkedin.com/in/junemadete/" },
   { id: "anthony-wanyoro", name: "Prof. Anthony Wanyoro", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("anthony-wanyoro", "Prof. Anthony Wanyoro"), linkedin: "https://www.linkedin.com/in/anthony-wanyoro-37839512a/" },
   { id: "kenneth-iloka", name: "Dr. Kenneth Iloka", role: "East Africa Biodesign Fellowship Faculty", portrait: portrait("kenneth-iloka", "Dr. Kenneth Iloka"), linkedin: "https://www.linkedin.com/in/kenneth-iloka-phd-b781a416/" },
