@@ -7,6 +7,25 @@ import { reviewVariants, type ReviewVariantKey } from "@/lib/review-variants";
 const storageKey = "medtech-review-variants";
 type Choices = Partial<Record<ReviewVariantKey, string>>;
 const keys = Object.keys(reviewVariants) as ReviewVariantKey[];
+let sessionChoices: string | undefined;
+
+function readChoices() {
+  if (sessionChoices !== undefined) return sessionChoices;
+  try {
+    return localStorage.getItem(storageKey) ?? "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+function rememberChoices(raw: string) {
+  sessionChoices = raw;
+  try {
+    localStorage.setItem(storageKey, raw);
+  } catch {
+    return;
+  }
+}
 
 function apply(choices: Choices) {
   const root = document.documentElement;
@@ -26,20 +45,20 @@ function subscribe(onChange: () => void) {
 
 function parse(raw: string): Choices {
   try {
-    return JSON.parse(raw) as Choices;
+    return (JSON.parse(raw) ?? {}) as Choices;
   } catch {
     return {};
   }
 }
 
 export function ReviewVariants() {
-  const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(storageKey) ?? "{}", () => "{}");
+  const raw = useSyncExternalStore(subscribe, readChoices, () => "{}");
   const choices = parse(raw);
 
   useEffect(() => apply(parse(raw)), [raw]);
 
   function choose(key: ReviewVariantKey, value: string) {
-    localStorage.setItem(storageKey, JSON.stringify({ ...choices, [key]: value }));
+    rememberChoices(JSON.stringify({ ...parse(readChoices()), [key]: value }));
     window.dispatchEvent(new Event(changeEvent));
   }
 

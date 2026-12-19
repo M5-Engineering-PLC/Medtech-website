@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseReviewVariant } from "./review-variant";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -120,9 +121,18 @@ test("step shows static mixed photos under reduced motion and advances in view",
   const lead = grid.locator("img").first();
   const initial = await lead.getAttribute("alt");
   expect((await lead.boundingBox())!.width).toBeGreaterThan((await grid.locator("img").nth(1).boundingBox())!.width);
+  await page.getByRole("button", { name: "Next photos" }).click();
+  await expect(lead).not.toHaveAttribute("alt", initial!);
+  await page.getByRole("button", { name: "Previous photos" }).click();
+  await expect(lead).toHaveAttribute("alt", initial!);
+  await expect(page.getByRole("button", { name: "Pause gallery" })).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(grid.locator("img")).toHaveCount(10);
   await expect(lead).not.toHaveAttribute("alt", initial!, { timeout: 10000 });
+  await page.getByRole("button", { name: "Pause gallery" }).click();
+  await expect(grid.locator("img")).toHaveCount(5);
+  await page.getByRole("button", { name: "Play gallery" }).click();
+  await expect(grid.locator("img")).toHaveCount(10);
   await page.evaluate(() => {
     Object.defineProperty(document, "hidden", { value: true, configurable: true });
     document.dispatchEvent(new Event("visibilitychange"));
@@ -140,7 +150,7 @@ test("step shows static mixed photos under reduced motion and advances in view",
 test("review marquee responds to dragging and releases with momentum", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/studio");
-  await page.evaluate(() => document.documentElement.setAttribute("data-v-studio-photos", "marquee"));
+  await chooseReviewVariant(page, "studio-photos", "marquee");
   const rail = page.locator(".studio-marquee");
   await rail.scrollIntoViewIfNeeded();
   const strip = rail.locator(":scope > div");
@@ -154,6 +164,6 @@ test("review marquee responds to dragging and releases with momentum", async ({ 
   const dragged = (await strip.boundingBox())!.x;
   await page.mouse.up();
   await expect.poll(async () => (await strip.boundingBox())!.x).toBeLessThan(dragged);
-  await page.evaluate(() => document.documentElement.setAttribute("data-v-studio-photos", "step"));
+  await chooseReviewVariant(page, "studio-photos", "step");
   await expect(page.locator(".studio-grid")).toBeVisible();
 });

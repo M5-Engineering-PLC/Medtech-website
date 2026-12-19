@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { chooseReviewVariant } from "./review-variant";
 
 async function expectOneCardRow(stack: Locator) {
   const extraHeight = await stack.evaluate((list: HTMLUListElement) => {
@@ -9,11 +10,11 @@ async function expectOneCardRow(stack: Locator) {
   expect(Math.abs(extraHeight)).toBeLessThanOrEqual(1);
 }
 
-for (const variant of ["spread", "drop"]) {
+for (const variant of ["spread", "drop"] as const) {
   test(`recent events ${variant} without moving older stories`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/media");
-    await page.evaluate((value) => document.documentElement.dataset.vEvents = value, variant);
+    await chooseReviewVariant(page, "events", variant);
     const stack = page.getByRole("list", { name: "Recent events" });
     const buttons = stack.getByRole("button");
     await expect(buttons).toHaveCount(3);
@@ -69,7 +70,7 @@ test.describe("touch", () => {
 
   test("drop occupies one row and folds on an outside touch pointerdown", async ({ page }) => {
     await page.goto("/media");
-    await page.evaluate(() => { document.documentElement.dataset.vEvents = "drop"; });
+    await chooseReviewVariant(page, "events", "drop");
     const stack = page.getByRole("list", { name: "Recent events" });
     const buttons = stack.getByRole("button");
     const heading = page.locator("#events").getByRole("heading").first();

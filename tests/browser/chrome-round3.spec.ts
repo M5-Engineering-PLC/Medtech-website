@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chooseReviewVariant } from "./review-variant";
 
 test("the complete mark clears the round badges and the footer keeps all contact links", async ({ page }) => {
   await page.goto("/");
@@ -51,18 +52,18 @@ test("mobile footer keeps the final links paired and contact details in bounds",
   }
 });
 
-for (const variant of ["circle", "curtain"]) {
+for (const variant of ["circle", "curtain"] as const) {
   test(`theme ${variant} reveals from the logo and accepts a second toggle`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
     await page.goto("/");
-    await page.evaluate((value) => {
+    await chooseReviewVariant(page, "theme-pour", variant);
+    await page.evaluate(() => {
       const root = document.documentElement;
-      root.dataset.vThemePour = value;
       root.dataset.seen = "";
       document.addEventListener("animationstart", (event) => {
         if (event.animationName.startsWith("theme-")) root.dataset.seen += event.animationName;
       });
-    }, variant);
+    });
     const toggle = page.locator(".nav-island-inner > .theme-toggle");
     await toggle.click();
     const root = page.locator("html");
@@ -84,4 +85,26 @@ test("EAB gets a single connection and document hint after load", async ({ page 
   const rules = page.locator('script[type="speculationrules"]');
   await expect(rules).toHaveCount(1);
   expect(JSON.parse(await rules.innerText()).prefetch[0].urls).toEqual(["https://eabiodesign.org/"]);
+});
+
+
+test("review options fit a short screen and work when storage is blocked", async ({ page }) => {
+  test.skip(process.env.NEXT_PUBLIC_REVIEW_VARIANTS !== "1", "Local review build only");
+  await page.setViewportSize({ width: 667, height: 320 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage is disabled", "SecurityError"); },
+    });
+  });
+  await page.goto("/about");
+  const panel = page.locator(".review-variants");
+  const summary = panel.getByText("Review options", { exact: true });
+  await summary.click();
+  const bounds = await panel.boundingBox();
+  expect(bounds!.y).toBeGreaterThanOrEqual(0);
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(320);
+  expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await summary.click();
+  await chooseReviewVariant(page, "hero-texture", "second");
+  await chooseReviewVariant(page, "hero-texture", "first");
 });

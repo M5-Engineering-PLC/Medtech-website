@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chooseReviewVariant } from "./review-variant";
 
 for (const width of [320, 390, 800, 1440]) {
   test(`About hero and team at ${width}px`, async ({ page }) => {
@@ -11,7 +12,7 @@ for (const width of [320, 390, 800, 1440]) {
     await expect(hero.getByText("MedTech Accelerator, Kenyatta University")).toBeVisible();
     await expect(hero.getByRole("img")).toHaveAttribute("src", /laptop-demo/);
     for (const size of [180, 240]) {
-      if (size === 240) await page.evaluate(() => document.documentElement.dataset.vHeroTexture = "second");
+      if (size === 240) await chooseReviewVariant(page, "hero-texture", "second");
       const texture = await hero.evaluate((el) => {
         const style = getComputedStyle(el, "::after");
         return [style.backgroundSize, style.backgroundImage];
@@ -54,7 +55,7 @@ test("the existing introduction follows the mission and vision cards", async ({ 
 for (const mode of ["hover", "click"]) {
   test(`Core values with ${mode} selection`, async ({ page }) => {
     await page.goto("/about");
-    if (mode === "click") await page.evaluate(() => document.documentElement.dataset.vValues = "click");
+    if (mode === "click") await chooseReviewVariant(page, "values", "click");
     const wheel = page.getByRole("group", { name: "Core values" });
     const first = wheel.getByRole("button", { name: "Inclusivity" });
     const second = wheel.getByRole("button", { name: "Diligence" });

@@ -80,6 +80,7 @@ export const studioVisit = {
 
 export const studioGallery = {
   title: "Studio",
+  controls: { previous: "Previous photos", next: "Next photos", pause: "Pause gallery", play: "Play gallery" },
   photos: [
     { src: "/photos/revamp/building.webp", alt: "A stone building under a blue sky" },
     { src: "/photos/revamp/sign.webp", alt: "Blue MED TECH letters on a stone wall" },

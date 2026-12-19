@@ -67,7 +67,8 @@ for (const width of [375, 1280]) {
     expect(lines.length).toBeGreaterThan(10);
 
     await page.addStyleTag({ content: "footer *{color:transparent!important;border-color:transparent!important} footer svg{visibility:hidden}" });
-    const { data, info } = await sharp(await footer.screenshot()).raw().toBuffer({ resolveWithObject: true });
+    const sample = await footer.screenshot({ style: ".review-variants { visibility: hidden; }" });
+    const { data, info } = await sharp(sample).raw().toBuffer({ resolveWithObject: true });
     const failures = lines.flatMap((line) => {
       let ground = [0, 0, 0];
       for (let y = Math.floor(line.y); y < Math.ceil(line.y + line.h); y++) {

@@ -5,17 +5,23 @@ import { useEffect, useRef, useState } from "react";
 import type { Photo } from "@/content/types";
 import { StudioMarquee } from "./StudioMarquee";
 
-export type Gallery = { title: string; photos: Photo[] };
+export type Gallery = {
+  title: string;
+  photos: Photo[];
+  controls: { previous: string; next: string; pause: string; play: string };
+};
 
-export function StudioGallery({ photos, title }: Gallery) {
+export function StudioGallery({ photos, title, controls }: Gallery) {
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [marquee, setMarquee] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [start, setStart] = useState(0);
   const [moving, setMoving] = useState(false);
+  const [paused, setPaused] = useState(false);
   const count = Math.min(5, photos.length);
-  const running = visible && !reduce && !marquee && photos.length > count;
+  const hasMore = photos.length > count;
+  const running = visible && !reduce && !marquee && !paused && hasMore;
 
   useEffect(() => {
     const node = root.current;
@@ -49,7 +55,17 @@ export function StudioGallery({ photos, title }: Gallery) {
     if (!running || moving) return;
     const timer = setTimeout(() => setMoving(true), 4000);
     return () => clearTimeout(timer);
-  }, [running, moving]);
+  }, [running, moving, start]);
+
+  function changeSet(direction: number) {
+    setMoving(false);
+    setStart((current) => (current + direction * count + photos.length) % photos.length);
+  }
+
+  function togglePlayback() {
+    setMoving(false);
+    setPaused(!paused);
+  }
 
   if (!count) return null;
   return (
@@ -61,8 +77,7 @@ export function StudioGallery({ photos, title }: Gallery) {
               <div className="studio-push" onTransitionEnd={index === count - 1 ? (event) => {
                 if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
                 if (!moving || !running) return;
-                setStart((start + count) % photos.length);
-                setMoving(false);
+                changeSet(1);
               } : undefined}>
                 {[0, ...(running ? [count] : [])].map((offset) => {
                   const photo = photos[(start + index + offset) % photos.length];
@@ -76,6 +91,13 @@ export function StudioGallery({ photos, title }: Gallery) {
               </div>
             </div>
           ))}
+        </div>
+      )}
+      {!marquee && hasMore && (
+        <div className="studio-gallery-controls">
+          <button type="button" onClick={() => changeSet(-1)}>{controls.previous}</button>
+          {!reduce && <button type="button" onClick={togglePlayback}>{paused ? controls.play : controls.pause}</button>}
+          <button type="button" onClick={() => changeSet(1)}>{controls.next}</button>
         </div>
       )}
     </section>

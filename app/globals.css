@@ -2761,6 +2761,19 @@ html[data-v-events="drop"] .media-event-stack > li:last-child { --open: translat
 .study-index > li > a { display: grid; place-items: center; flex: none; width: var(--spacing-hit); height: var(--spacing-hit); }
 .studio-gallery { margin-block: clamp(2rem, 5vw, 5rem); }
 .studio-gallery img { object-fit: cover; }
+.studio-gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  margin-block-start: .75rem;
+}
+.studio-gallery-controls button {
+  min-block-size: var(--spacing-hit);
+  padding-inline: .5rem;
+  color: var(--color-accent-strong);
+}
+.studio-gallery-controls button:hover { text-decoration: underline; }
 .studio-grid {
   display: grid;
   grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
@@ -3369,12 +3382,14 @@ html:has(.story-dialog[open]) body { padding-inline-end: var(--story-scrollbar, 
 /* Dev review panel: rendered only when NEXT_PUBLIC_REVIEW_VARIANTS=1 */
 .review-variants {
   position: fixed; inset-inline-start: 1rem; inset-block-end: 1rem; z-index: 90;
-  max-inline-size: 18rem; padding: .75rem 1rem; border-radius: var(--radius-md);
+  max-inline-size: min(18rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
+  padding: .25rem 1rem; border-radius: var(--radius-md);
   background: var(--color-bg-raised); color: var(--color-fg);
   box-shadow: 0 .5rem 2rem color-mix(in srgb, var(--color-fg) 18%, transparent);
   font-size: .8125rem;
 }
-.review-variants summary { cursor: pointer; font-weight: 700; }
+.review-variants summary { min-block-size: var(--spacing-hit); align-content: center; cursor: pointer; font-weight: 700; }
 .review-variants fieldset { margin-block-start: .5rem; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 .review-variants legend { font-weight: 600; inline-size: 100%; }
-.review-variants label { display: inline-flex; gap: .35rem; align-items: center; }
+.review-variants label { display: inline-flex; min-block-size: var(--spacing-hit); gap: .35rem; align-items: center; }
