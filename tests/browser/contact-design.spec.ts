@@ -34,6 +34,8 @@ test("contact icons align with their headings on desktop and mobile", async ({ p
 test("contact form controls sit in soft wells and show a ring on keyboard focus", async ({ page }) => {
   await page.goto("/contact");
 
+  await expect(page.locator(".page-intro img")).toHaveCount(0);
+  await expect(page.getByLabel("Your email")).toHaveAttribute("placeholder", "name@gmail.com");
   const form = page.locator("form");
   await expect(form.locator(".well-field")).toHaveCount(4);
   await expect(form.locator(".well-label")).toHaveCount(4);

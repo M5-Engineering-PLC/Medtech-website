@@ -8,10 +8,8 @@ import { InnerHero } from "@/components/sections/InnerHero";
 import { TwoColumn } from "@/components/sections/TwoColumn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contactHero, formCopy, topics } from "@/content/contact";
-import { meetingDiscussion } from "@/content/photos";
 import { searchDescriptions, sharePhotos } from "@/content/seo";
 import { contact } from "@/content/site";
-import { available } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbs } from "@/lib/structured-data";
 
@@ -25,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
-      <InnerHero layout="compact" title={contactHero.title} lead={contactHero.standfirst} image={available(meetingDiscussion)} />
+      <InnerHero layout="compact" title={contactHero.title} lead={contactHero.standfirst} />
       <TwoColumn
         main={<EnquiryForm topics={[...topics]} routeTopic={{ query: asked, value: defaultTopic }} email={contact.email} {...formCopy} />}
         aside={<ContactDetails details={contact} />}

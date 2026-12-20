@@ -2,9 +2,14 @@
 
 type Statement = { title: string; body: string };
 
-export function MissionVision({ items, introduction }: { items: Statement[]; introduction: string }) {
+export function MissionVision({ items, introduction, highlights }: { items: Statement[]; introduction: string; highlights: string[] }) {
   return (
     <>
+      <p className="about-introduction">
+        {introduction.split(new RegExp(`(${highlights.join("|")})`)).map((part, index) =>
+          highlights.includes(part) ? <strong key={index}>{part}</strong> : part
+        )}
+      </p>
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
         {items.map((item) => (
           <article key={item.title} className="statement-card p-8 md:p-11">
@@ -13,7 +18,6 @@ export function MissionVision({ items, introduction }: { items: Statement[]; int
           </article>
         ))}
       </div>
-      <p className="about-introduction">{introduction}</p>
     </>
   );
 }

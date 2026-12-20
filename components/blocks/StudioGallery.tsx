@@ -16,8 +16,9 @@ export function StudioGallery({ photos, title, controls }: Gallery) {
   const [visible, setVisible] = useState(false);
   const [marquee, setMarquee] = useState(false);
   const [reduce, setReduce] = useState(false);
-  const [start, setStart] = useState(0);
-  const [moving, setMoving] = useState(false);
+  const [{ start, previous }, setFrame] = useState({ start: 0, previous: 0 });
+  const [requested, setRequested] = useState(0);
+  const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
   const [paused, setPaused] = useState(false);
   const count = Math.min(5, photos.length);
   const hasMore = photos.length > count;
@@ -51,44 +52,48 @@ export function StudioGallery({ photos, title, controls }: Gallery) {
     };
   }, []);
 
+  const next = (requested + count) % photos.length;
+  const waiting = requested !== start;
+  const target = waiting ? requested : next;
+  const ready = photos.slice(0, count).every((_, i) => loaded.has(photos[(target + i) % photos.length].src));
+
   useEffect(() => {
-    if (!running || moving) return;
-    const timer = setTimeout(() => setMoving(true), 4000);
+    if (waiting && ready) {
+      const frame = requestAnimationFrame(() => setFrame({ start: requested, previous: reduce ? requested : start }));
+      return () => cancelAnimationFrame(frame);
+    }
+    if (!running || waiting) return;
+    const timer = setTimeout(() => setRequested(next), 4000);
     return () => clearTimeout(timer);
-  }, [running, moving, start]);
+  }, [running, waiting, ready, requested, next, reduce, start]);
 
   function changeSet(direction: number) {
-    setMoving(false);
-    setStart((current) => (current + direction * count + photos.length) % photos.length);
+    setRequested((current) => (current + direction * count + photos.length) % photos.length);
   }
 
-  function togglePlayback() {
-    setMoving(false);
-    setPaused(!paused);
-  }
-
+  const fading = !reduce && previous !== start;
+  const layers = [start, ...(fading ? [previous] : waiting || running ? [target] : [])];
   if (!count) return null;
   return (
     <section className="studio-gallery" ref={root} aria-label={title}>
       {marquee ? <StudioMarquee photos={photos} running={visible && !reduce} title={title} /> : (
-        <div className="studio-grid" data-moving={moving && running || undefined}>
+        <div className="studio-grid">
           {photos.slice(0, count).map((_, index) => (
             <div className="studio-tile" key={index}>
-              <div className="studio-push" onTransitionEnd={index === count - 1 ? (event) => {
-                if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
-                if (!moving || !running) return;
-                changeSet(1);
-              } : undefined}>
-                {[0, ...(running ? [count] : [])].map((offset) => {
-                  const photo = photos[(start + index + offset) % photos.length];
-                  return (
-                    <div key={photo.src} aria-hidden={offset > 0}>
-                      <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? "(max-width: 40rem) 94vw, 46vw" : "(max-width: 40rem) 46vw, 23vw"}
-                        loading={visible ? "eager" : "lazy"} draggable={false} />
-                    </div>
-                  );
-                })}
-              </div>
+              {layers.map((offset) => {
+                const photo = photos[(offset + index) % photos.length];
+                const active = offset === start;
+                return (
+                  <div key={photo.src} className="hero-photo" data-layer={active ? "active" : fading ? "previous" : undefined}
+                    data-fading={active && fading || undefined}
+                    onAnimationEnd={active && !index ? () => setFrame({ start, previous: start }) : undefined}>
+                    <Image src={photo.src} alt={active ? photo.alt : ""} fill
+                      sizes={index === 0 ? "(max-width: 40rem) 94vw, 46vw" : "(max-width: 40rem) 46vw, 23vw"}
+                      loading={visible || waiting ? "eager" : "lazy"} draggable={false}
+                      onLoad={() => setLoaded((current) => new Set(current).add(photo.src))} />
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>
@@ -96,7 +101,7 @@ export function StudioGallery({ photos, title, controls }: Gallery) {
       {!marquee && hasMore && (
         <div className="studio-gallery-controls">
           <button type="button" onClick={() => changeSet(-1)}>{controls.previous}</button>
-          {!reduce && <button type="button" onClick={togglePlayback}>{paused ? controls.play : controls.pause}</button>}
+          {!reduce && <button type="button" onClick={() => setPaused(!paused)}>{paused ? controls.play : controls.pause}</button>}
           <button type="button" onClick={() => changeSet(1)}>{controls.next}</button>
         </div>
       )}

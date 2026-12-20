@@ -38,16 +38,18 @@ for (const width of [320, 390, 800, 1440]) {
   });
 }
 
-test("the existing introduction follows the mission and vision cards", async ({ page }) => {
+test("the existing introduction precedes the mission and vision cards", async ({ page }) => {
   await page.goto("/about");
   const mission = page.getByRole("heading", { name: "Our mission" });
   const vision = page.getByRole("heading", { name: "Our vision" });
-  const intro = page.getByText(/^MedTech Accelerator is a Kenyatta University project/);
+  const intro = page.locator(".about-introduction");
+  await expect(intro.locator("strong")).toHaveCount(4);
   await expect(intro).toBeVisible();
   for (const heading of [mission, vision]) {
     const card = heading.locator("..");
     const box = (await card.boundingBox())!;
-    expect((await intro.boundingBox())!.y).toBeGreaterThan(box.y + box.height);
+    const paragraph = (await intro.boundingBox())!;
+    expect(paragraph.y + paragraph.height).toBeLessThan(box.y);
   }
   await expect(page.getByText(/^Our aim is a lasting health technology/)).toHaveCount(0);
 });
@@ -67,6 +69,8 @@ for (const mode of ["hover", "click"]) {
     if (mode === "click") {
       await expect(detail).toHaveCount(0);
       await first.getByText("Inclusivity").click();
+      await expect(first).toHaveCSS("outline-style", "none");
+      await expect(first).toHaveCSS("box-shadow", "none");
       await page.mouse.move(1, 1);
     }
     await expect(first).toHaveAttribute("aria-pressed", "true");
@@ -83,6 +87,7 @@ for (const mode of ["hover", "click"]) {
     await page.keyboard.press("Escape");
     await expect(detail).toHaveCount(0);
     await expect(second).toBeFocused();
+    await expect(second.locator(":scope > path").nth(1)).toHaveCSS("stroke-width", "6px");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(wheel).toHaveCSS("transition-duration", /^(0s|1e-05s)$/);
     await page.keyboard.press("Enter");

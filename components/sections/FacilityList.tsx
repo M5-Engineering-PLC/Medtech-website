@@ -17,7 +17,7 @@ export function FacilityList({ items, visit, mode, facility, gallery }: Props) {
     <div className="shell study-catalogue">
       {mode === "plate" ? <FacilityPlate initial={facility} items={items} /> : <PhotoStudy mode={mode} items={entries} />}
       <StudioGallery {...gallery} />
-      <div className="cta-panel studio-visit">
+      <div className="studio-visit">
         <h2><DiscoverLink href={visit.action.href}>{visit.title}</DiscoverLink></h2>
         <p>{visit.body}</p>
       </div>

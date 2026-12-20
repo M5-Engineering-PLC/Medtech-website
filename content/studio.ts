@@ -4,7 +4,7 @@ import type { Photo } from "./types";
 export const studioHero = {
   title: "Studio",
   standfirst: "Launchpad, our design studio: sketching tools and CAD workstations at Kenyatta University.",
-  image: externshipLab,
+  image: { ...externshipLab, focus: "50% 4%", focusNarrow: externshipLab.focus },
 };
 
 export const studioMeta = {

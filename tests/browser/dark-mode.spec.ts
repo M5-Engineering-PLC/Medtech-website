@@ -94,6 +94,21 @@ async function expectTextContrast(page: Page, selectors: string[]) {
 }
 
 for (const scheme of ["light", "dark"] as const) {
+  for (const width of [320, 1440]) {
+    test(`static photo headings and leads have contrast over the ${scheme} photos at ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height: 850 });
+      for (const route of ["/about", "/studio", "/media"]) {
+        await page.goto(route);
+        const photo = page.locator(".page-intro img");
+        await expect(photo).toHaveCount(1);
+        await photo.evaluate((image: HTMLImageElement) => image.decode());
+        expect((await photo.boundingBox())!.width).toBe(width);
+        await expectTextContrast(page, [".page-intro h1", ".page-intro-lead"]);
+      }
+    });
+  }
+
   test(`system ${scheme} scheme renders the matching page colors and readable chrome`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -115,8 +130,8 @@ for (const scheme of ["light", "dark"] as const) {
     ]);
 
     await page.goto("/studio");
-    await page.locator(".cta-panel").scrollIntoViewIfNeeded();
-    await expectTextContrast(page, [".cta-panel h2", ".cta-panel p"]);
+    await page.locator(".studio-visit").scrollIntoViewIfNeeded();
+    await expectTextContrast(page, [".studio-visit h2", ".studio-visit p"]);
   });
 }
 

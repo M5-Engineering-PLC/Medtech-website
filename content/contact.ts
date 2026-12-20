@@ -22,6 +22,7 @@ export const topics = [
 ] as const;
 
 export const formCopy = {
+  emailExample: "name@gmail.com",
   labels: { name: "Your name", email: "Your email", reason: "What is your enquiry about?", message: "Message" },
   submit: "Send enquiry",
   sending: "Sending…",

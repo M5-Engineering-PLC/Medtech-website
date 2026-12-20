@@ -65,48 +65,52 @@ test("reduced motion keeps both interactions, without transitions", async ({ pag
   await expect(link.locator(".discover-text")).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
-for (const path of ["/", "/about"]) {
-  test(`all service cards on ${path} reveal copy without moving the links or zooming the photo`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(path);
-    const cards = page.locator("#what-we-do .service-card");
-    await expect(cards).toHaveCount(3);
-    for (const [index, photo] of ["3d-print-detail", "bootcamp-room", "park-standing"].entries()) {
-      const card = cards.nth(index);
-      const copy = card.locator("p");
-      const image = card.locator("img");
-      const link = card.getByRole("link");
-      await expect(link).toBeVisible();
-      await expect(link).toHaveClass(/discover/);
-      await expect(image).toHaveAttribute("src", new RegExp(photo));
-      await link.scrollIntoViewIfNeeded();
-      await page.mouse.move(2, 2);
-      await expect(copy).toHaveCSS("opacity", "0");
-      const before = await link.boundingBox();
-      await card.hover();
-      await expect(copy).toHaveCSS("opacity", "1");
-      expect(await copy.evaluate(async (paragraph) => {
-        await document.fonts.ready;
-        const range = document.createRange();
-        range.selectNodeContents(paragraph);
-        return range.getClientRects().length;
-      })).toBe(3);
-      await expect(image).toHaveCSS("transform", "none");
-      await expect(image).toHaveCSS("scale", "none");
-      expect(await link.boundingBox()).toEqual(before);
-      await page.mouse.move(2, 2);
-      await link.focus();
-      await expect(copy).toHaveCSS("opacity", "1");
-      await link.blur();
-      await expect(copy).toHaveCSS("opacity", "0");
-    }
-  });
-}
+test("Home links to the service cards on About", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#what-we-do")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "What we do" })).toHaveAttribute("href", "/about#what-we-do");
+});
+
+test(`all service cards on About reveal copy without moving the links or zooming the photo`, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/about");
+  const cards = page.locator("#what-we-do .service-card");
+  await expect(cards).toHaveCount(3);
+  for (const [index, photo] of ["3d-print-detail", "bootcamp-room", "park-standing"].entries()) {
+    const card = cards.nth(index);
+    const copy = card.locator("p");
+    const image = card.locator("img");
+    const link = card.getByRole("link");
+    await expect(link).toBeVisible();
+    await expect(link).toHaveClass(/discover/);
+    await expect(image).toHaveAttribute("src", new RegExp(photo));
+    await link.scrollIntoViewIfNeeded();
+    await page.mouse.move(2, 2);
+    await expect(copy).toHaveCSS("opacity", "0");
+    const before = await link.boundingBox();
+    await card.hover();
+    await expect(copy).toHaveCSS("opacity", "1");
+    expect(await copy.evaluate(async (paragraph) => {
+      await document.fonts.ready;
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      return range.getClientRects().length;
+    })).toBe(3);
+    await expect(image).toHaveCSS("transform", "none");
+    await expect(image).toHaveCSS("scale", "none");
+    expect(await link.boundingBox()).toEqual(before);
+    await page.mouse.move(2, 2);
+    await link.focus();
+    await expect(copy).toHaveCSS("opacity", "1");
+    await link.blur();
+    await expect(copy).toHaveCSS("opacity", "0");
+  }
+});
 
 test("service card copy is immediately available on touch screens", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
-    await page.goto("/");
+    await page.goto("/about");
     for (const copy of await page.locator(".service-card-copy p").all()) {
       await expect(copy).toHaveCSS("opacity", "1");
     }

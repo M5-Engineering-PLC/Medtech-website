@@ -9,6 +9,7 @@ type RouteTopic = { query: string | undefined; value: string };
 export type EnquiryFormProps = {
   topics: Topic[];
   routeTopic: RouteTopic;
+  emailExample: string;
   labels: { name: string; email: string; reason: string; message: string };
   submit: string;
   sending: string;
@@ -23,6 +24,7 @@ export function EnquiryForm({
   topics,
   routeTopic,
   labels,
+  emailExample,
   submit,
   sending,
   honeypot,
@@ -66,7 +68,7 @@ export function EnquiryForm({
           </div>
           <div className="well-field">
             <label htmlFor="enquiry-email" className="well-label">{labels.email}</label>
-            <input id="enquiry-email" type="email" name="email" autoComplete="email" required maxLength={200} className="well-control" />
+            <input id="enquiry-email" type="email" name="email" autoComplete="email" placeholder={emailExample} required maxLength={200} className="well-control" />
           </div>
         </div>
 
